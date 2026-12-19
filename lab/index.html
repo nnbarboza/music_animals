@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Music Animals · Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--mid:#22243A;--ele:#F4B942;--cor:#EE6658;--min:#55B9A5;--pap:#E9E5DC}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;background:var(--pap);color:var(--mid);padding:16px env(safe-area-inset-right) 40px env(safe-area-inset-left)}
+h1{font-family:'Lilita One',sans-serif;font-size:28px;margin:0 16px 4px}
+.sub{margin:0 16px 14px;opacity:.7;font-size:14px}
+.card{background:#fff;border:2.5px solid var(--mid);border-radius:18px;margin:0 16px 14px;padding:14px}
+.card h2{font-family:'Lilita One',sans-serif;font-size:18px;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-weight:800;font-size:15px;border:2.5px solid var(--mid);border-radius:999px;padding:9px 16px;background:var(--ele);color:var(--mid);box-shadow:0 3px 0 var(--mid);cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--mid)}
+button.sec{background:#fff}
+.st{font-size:14px;line-height:1.5}
+.ok{color:#1f8a6f;font-weight:800}.ko{color:var(--cor);font-weight:800}
+#kb{position:relative;height:190px;margin:0 16px 14px;user-select:none;-webkit-user-select:none;touch-action:none}
+.w,.b{position:absolute;top:0;border:2.5px solid var(--mid);border-radius:0 0 12px 12px}
+.w{height:100%;background:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;font-weight:800;font-size:12px}
+.w .dot{width:22px;height:22px;border-radius:50%;margin-bottom:4px;border:2px solid var(--mid)}
+.b{height:60%;background:var(--mid);z-index:2;border-radius:0 0 8px 8px}
+.on.w{background:var(--ele)}.on.b{background:var(--cor)}
+#big{font-family:'Lilita One',sans-serif;font-size:44px;text-align:center;min-height:56px}
+#meter{height:10px;background:var(--pap);border-radius:6px;overflow:hidden;margin-top:6px}
+#meter i{display:block;height:100%;width:0;background:var(--min)}
+#log{font:12px/1.4 ui-monospace,monospace;max-height:140px;overflow:auto;background:var(--pap);border-radius:10px;padding:8px;white-space:pre-wrap}
+#reto{font-size:20px;font-weight:800}
+small{opacity:.65}
+</style>
+</head>
+<body>
+<h1>Music Animals · Lab</h1>
+<p class="sub">Prueba técnica: teclado en pantalla, MIDI y micrófono. v0.0.1</p>
+
+<div class="card">
+  <h2>Entorno</h2>
+  <div class="st" id="env"></div>
+</div>
+
+<div id="kb"></div>
+
+<div class="card">
+  <div id="big">—</div>
+  <div class="st" style="text-align:center" id="src">Tocá una tecla, el teclado MIDI o el piano con el micro activado</div>
+</div>
+
+<div class="card">
+  <h2>MIDI</h2>
+  <div class="row"><button id="bMidi">Conectar MIDI</button></div>
+  <div class="st" id="midiSt" style="margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <h2>Micrófono</h2>
+  <div class="row"><button id="bMic">Activar micrófono</button><button class="sec" id="bMicOff">Parar</button></div>
+  <div class="st" id="micSt" style="margin-top:8px"><small>Tocá notas sueltas en el piano, cerca del iPad.</small></div>
+  <div id="meter"><i></i></div>
+</div>
+
+<div class="card">
+  <h2>Reto rápido</h2>
+  <div class="row"><button id="bReto">Nuevo reto</button><span id="reto"></span></div>
+  <div class="st" id="retoSt" style="margin-top:8px"><small>Prueba de punta a punta: acertá con cualquier entrada.</small></div>
+</div>
+
+<div class="card">
+  <h2>Log</h2>
+  <div id="log"></div>
+</div>
+
+<script>
+'use strict';
+const APP_VERSION='0.0.1';
+// Notas y personajes (colores estándar tipo Boomwhackers)
+const NOTAS=['DO','DO#','RE','RE#','MI','FA','FA#','SOL','SOL#','LA','LA#','SI'];
+const PJ={DO:['Dominic','#E53935'],RE:['Renata','#FB8C00'],MI:['Miranda','#FDD835'],FA:['Fanny Bunny','#7CB342'],SOL:['MariSOL','#26A69A'],LA:['Lautaro','#7E57C2'],SI:['Simón','#EC407A']};
+const MIN=60,MAX=83; // C4..B5
+const $=id=>document.getElementById(id);
+const t0=performance.now();
+function log(m){const l=$('log');l.textContent=((performance.now()-t0)/1000).toFixed(2)+'s  '+m+'\n'+l.textContent;}
+function nombre(n){return NOTAS[n%12]+' '+(Math.floor(n/12)-1);}
+function base(n){return NOTAS[n%12];}
+
+// Entorno
+(function(){
+  const ua=navigator.userAgent, ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const midi=!!navigator.requestMIDIAccess, mic=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+  $('env').innerHTML=
+   'Dispositivo: '+(ios?'iOS/iPadOS':'otro')+'<br>'+
+   'Web MIDI: '+(midi?'<span class="ok">sí</span>':'<span class="ko">no</span>'+(ios?' <small>(normal en Safari; probá con la app Web MIDI Browser)</small>':''))+'<br>'+
+   'Micrófono: '+(mic?'<span class="ok">sí</span>':'<span class="ko">no</span>')+'<br>'+
+   '<small>'+ua+'</small>';
+  log('Lab v'+APP_VERSION+' · MIDI='+midi+' · mic='+mic);
+})();
+
+// Audio
+let ac=null;
+function audio(){ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();} if(ac.state==='suspended')ac.resume(); return ac;}
+function tocar(n,vel=0.8){
+  const a=audio(),t=a.currentTime,f=440*Math.pow(2,(n-69)/12);
+  const g=a.createGain();g.connect(a.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.35*vel,t+0.01);g.gain.exponentialRampToValueAtTime(0.001,t+1.4);
+  [[1,'triangle',1],[2,'sine',.25],[3,'sine',.08]].forEach(([m,tp,v])=>{const o=a.createOscillator(),gg=a.createGain();o.type=tp;o.frequency.value=f*m;gg.gain.value=v;o.connect(gg);gg.connect(g);o.start(t);o.stop(t+1.5);});
+}
+
+// Teclado en pantalla
+const teclas={};
+(function(){
+  const kb=$('kb'),blancas=[];for(let n=MIN;n<=MAX;n++)if(!NOTAS[n%12].includes('#'))blancas.push(n);
+  const W=100/blancas.length;
+  blancas.forEach((n,i)=>{const d=document.createElement('div');d.className='w';d.style.left=(i*W)+'%';d.style.width=W+'%';
+    const p=PJ[base(n)];d.innerHTML='<div class="dot" style="background:'+p[1]+'"></div>'+base(n);d.dataset.n=n;kb.appendChild(d);teclas[n]=d;});
+  for(let n=MIN;n<=MAX;n++)if(NOTAS[n%12].includes('#')){const i=blancas.indexOf(n-1);const d=document.createElement('div');d.className='b';d.style.left=((i+1)*W-W*0.3)+'%';d.style.width=(W*0.6)+'%';d.dataset.n=n;kb.appendChild(d);teclas[n]=d;}
+  kb.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-n]');if(!k)return;e.preventDefault();const n=+k.dataset.n;tocar(n);entrada(n,'pantalla');});
+})();
+function iluminar(n){const k=teclas[n];if(!k)return;k.classList.add('on');setTimeout(()=>k.classList.remove('on'),220);}
+
+// Entrada unificada (pantalla / midi / mic)
+function entrada(n,src,extra){
+  iluminar(n);const p=PJ[base(n)];
+  $('big').innerHTML=nombre(n)+(p?' <span style="font-size:22px;color:'+p[1]+'">· '+p[0]+'</span>':'');
+  $('src').textContent='Entrada: '+src+(extra?' · '+extra:'');
+  log(src+': '+nombre(n)+(extra?' ('+extra+')':''));
+  comprobarReto(n,src);
+}
+
+// MIDI
+$('bMidi').onclick=async()=>{
+  audio();
+  if(!navigator.requestMIDIAccess){$('midiSt').innerHTML='<span class="ko">Este navegador no tiene Web MIDI.</span> En iPad: abrí esta página con la app <b>Web MIDI Browser</b>. En Mac: Chrome.';return;}
+  try{
+    const m=await navigator.requestMIDIAccess({sysex:false});
+    const pintar=()=>{const ins=[...m.inputs.values()];
+      $('midiSt').innerHTML=ins.length?'<span class="ok">Conectado:</span> '+ins.map(i=>i.name).join(', '):'<span class="ko">Sin dispositivos.</span> Enchufá el teclado (o emparejá el FP-10 por Bluetooth) y volvé a tocar el botón.';
+      ins.forEach(i=>i.onmidimessage=msg);log('MIDI entradas: '+(ins.map(i=>i.name).join(', ')||'ninguna'));};
+    m.onstatechange=pintar;pintar();
+  }catch(err){$('midiSt').innerHTML='<span class="ko">Error: '+err.message+'</span>';log('MIDI error '+err.message);}
+};
+function msg(e){const [s,n,v]=e.data,c=s&0xf0;if(c===0x90&&v>0){tocarSiNoMic(n,v/127);entrada(n,'MIDI','vel '+v);}}
+function tocarSiNoMic(n,v){if(!micOn)tocar(n,v);} // evitar que el micro se escuche a sí mismo
+
+// Micrófono (autocorrelación)
+let micOn=false,stream=null,an=null,buf=null,raf=0,ultima=-1,cuenta=0,silencio=true;
+$('bMic').onclick=async()=>{
+  const a=audio();
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const s=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=2048;s.connect(an);buf=new Float32Array(an.fftSize);
+    micOn=true;$('micSt').innerHTML='<span class="ok">Escuchando</span> · sampleRate '+a.sampleRate;log('Mic ON sr='+a.sampleRate);loop();
+  }catch(err){$('micSt').innerHTML='<span class="ko">Error: '+err.message+'</span>';log('Mic error '+err.message);}
+};
+$('bMicOff').onclick=()=>{micOn=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());$('micSt').textContent='Parado';$('meter').firstChild.style.width=0;};
+function loop(){
+  if(!micOn)return;
+  an.getFloatTimeDomainData(buf);
+  let rms=0;for(const x of buf)rms+=x*x;rms=Math.sqrt(rms/buf.length);
+  $('meter').firstChild.style.width=Math.min(100,rms*600)+'%';
+  if(rms<0.01){silencio=true;cuenta=0;ultima=-1;raf=requestAnimationFrame(loop);return;}
+  const f=acf(buf,ac.sampleRate);
+  if(f>0){
+    const nf=69+12*Math.log2(f/440),n=Math.round(nf),cents=Math.round((nf-n)*100);
+    if(n===ultima)cuenta++;else{ultima=n;cuenta=1;}
+    // nota estable 4 frames y venimos de silencio/ataque -> una detección
+    if(cuenta===4&&silencio&&n>=36&&n<=96){silencio=false;entrada(n,'micro',f.toFixed(1)+' Hz, '+(cents>=0?'+':'')+cents+'¢');}
+  }
+  raf=requestAnimationFrame(loop);
+}
+// ACF2+ (Chris Wilson, MIT)
+function acf(b,sr){
+  let SIZE=b.length,r1=0,r2=SIZE-1,th=0.2;
+  for(let i=0;i<SIZE/2;i++)if(Math.abs(b[i])<th){r1=i;break;}
+  for(let i=1;i<SIZE/2;i++)if(Math.abs(b[SIZE-i])<th){r2=SIZE-i;break;}
+  b=b.slice(r1,r2);SIZE=b.length;
+  const L=Math.floor(SIZE/2),c=new Float32Array(L);
+  for(let i=0;i<L;i++)for(let j=0;j<SIZE-i;j++)c[i]+=b[j]*b[j+i];
+  let d=0;while(d<L-1&&c[d]>c[d+1])d++;
+  let mv=-1,mp=-1;for(let i=d;i<L;i++)if(c[i]>mv){mv=c[i];mp=i;}
+  if(mp<1||mp>=L-1)return -1;
+  let T0=mp;const x1=c[T0-1],x2=c[T0],x3=c[T0+1],a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;
+  if(a)T0=T0-bb/(2*a);
+  return sr/T0;
+}
+
+// Reto
+let objetivo=null;
+$('bReto').onclick=()=>{audio();const op=['DO','RE','MI','FA','SOL','LA','SI'];objetivo=op[Math.floor(Math.random()*7)];
+  const p=PJ[objetivo];$('reto').innerHTML='Tocá <span style="color:'+p[1]+'">'+objetivo+'</span> ('+p[0]+')';$('retoSt').innerHTML='<small>Cualquier '+objetivo+', en cualquier octava.</small>';};
+function comprobarReto(n,src){if(!objetivo)return;
+  if(base(n)===objetivo){$('retoSt').innerHTML='<span class="ok">¡Bien! '+objetivo+' encontrado por '+src+'.</span>';log('RETO ok '+objetivo+' via '+src);objetivo=null;$('reto').textContent='';}
+  else $('retoSt').innerHTML='Eso fue '+base(n)+'. Buscá otro.';}
+</script>
+</body>
+</html>
