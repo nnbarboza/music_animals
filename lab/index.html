@@ -36,7 +36,7 @@ small{opacity:.65}
 </head>
 <body>
 <h1>Music Animals · Lab</h1>
-<p class="sub">Prueba técnica: teclado en pantalla, MIDI y micrófono. v0.0.1</p>
+<p class="sub">Prueba técnica: teclado en pantalla, MIDI y micrófono. v0.0.2</p>
 
 <div class="card">
   <h2>Entorno</h2>
@@ -76,7 +76,7 @@ small{opacity:.65}
 
 <script>
 'use strict';
-const APP_VERSION='0.0.1';
+const APP_VERSION='0.0.2';
 // Notas y personajes (colores estándar tipo Boomwhackers)
 const NOTAS=['DO','DO#','RE','RE#','MI','FA','FA#','SOL','SOL#','LA','LA#','SI'];
 const PJ={DO:['Dominic','#E53935'],RE:['Renata','#FB8C00'],MI:['Miranda','#FDD835'],FA:['Fanny Bunny','#7CB342'],SOL:['MariSOL','#26A69A'],LA:['Lautaro','#7E57C2'],SI:['Simón','#EC407A']};
@@ -136,7 +136,7 @@ $('bMidi').onclick=async()=>{
   if(!navigator.requestMIDIAccess){$('midiSt').innerHTML='<span class="ko">Este navegador no tiene Web MIDI.</span> En iPad: abrí esta página con la app <b>Web MIDI Browser</b>. En Mac: Chrome.';return;}
   try{
     const m=await navigator.requestMIDIAccess({sysex:false});
-    const pintar=()=>{const ins=[...m.inputs.values()];
+    const pintar=()=>{const ins=[];m.inputs.forEach(i=>ins.push(i));
       $('midiSt').innerHTML=ins.length?'<span class="ok">Conectado:</span> '+ins.map(i=>i.name).join(', '):'<span class="ko">Sin dispositivos.</span> Enchufá el teclado (o emparejá el FP-10 por Bluetooth) y volvé a tocar el botón.';
       ins.forEach(i=>i.onmidimessage=msg);log('MIDI entradas: '+(ins.map(i=>i.name).join(', ')||'ninguna'));};
     m.onstatechange=pintar;pintar();
@@ -146,13 +146,18 @@ function msg(e){const [s,n,v]=e.data,c=s&0xf0;if(c===0x90&&v>0){tocarSiNoMic(n,v
 function tocarSiNoMic(n,v){if(!micOn)tocar(n,v);} // evitar que el micro se escuche a sí mismo
 
 // Micrófono (autocorrelación)
-let micOn=false,stream=null,an=null,buf=null,raf=0,ultima=-1,cuenta=0,silencio=true;
+let micOn=false,stream=null,an=null,buf=null,raf=0,ultima=-1,cuenta=0,silencio=true,maxR=0,tLog=0,media=0,reportada=-1;
+const UMBRAL=0.003;
 $('bMic').onclick=async()=>{
   const a=audio();
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    const s=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=2048;s.connect(an);buf=new Float32Array(an.fftSize);
-    micOn=true;$('micSt').innerHTML='<span class="ok">Escuchando</span> · sampleRate '+a.sampleRate;log('Mic ON sr='+a.sampleRate);loop();
+    // iPadOS: un AudioContext creado antes del micro puede recibir silencio; lo recreamos
+    try{await ac.close();}catch(e){} ac=new (window.AudioContext||window.webkitAudioContext)(); await ac.resume();
+    const tr=stream.getAudioTracks()[0],ts=tr.getSettings?tr.getSettings():{};
+    log('Pista: '+tr.label+' · '+(ts.sampleRate||'?')+'Hz · estado ctx '+ac.state);
+    const s=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=2048;s.connect(an);buf=new Float32Array(an.fftSize);
+    micOn=true;$('micSt').innerHTML='<span class="ok">Escuchando</span> · sampleRate '+ac.sampleRate;log('Mic ON sr='+ac.sampleRate);maxR=0;tLog=performance.now();loop();
   }catch(err){$('micSt').innerHTML='<span class="ko">Error: '+err.message+'</span>';log('Mic error '+err.message);}
 };
 $('bMicOff').onclick=()=>{micOn=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());$('micSt').textContent='Parado';$('meter').firstChild.style.width=0;};
@@ -160,14 +165,18 @@ function loop(){
   if(!micOn)return;
   an.getFloatTimeDomainData(buf);
   let rms=0;for(const x of buf)rms+=x*x;rms=Math.sqrt(rms/buf.length);
-  $('meter').firstChild.style.width=Math.min(100,rms*600)+'%';
-  if(rms<0.01){silencio=true;cuenta=0;ultima=-1;raf=requestAnimationFrame(loop);return;}
+  $('meter').firstChild.style.width=Math.min(100,Math.sqrt(rms)*250)+'%';
+  maxR=Math.max(maxR,rms);
+  if(performance.now()-tLog>1000){$('micSt').innerHTML='<span class="ok">Escuchando</span> · nivel máx '+maxR.toFixed(4)+' · sr '+ac.sampleRate;if(maxR>UMBRAL)log('nivel máx '+maxR.toFixed(4));maxR=0;tLog=performance.now();}
+  const ataque=rms>media*1.8&&rms>UMBRAL*2; media=media*0.9+rms*0.1;
+  if(ataque){silencio=true;cuenta=0;}
+  if(rms<UMBRAL){silencio=true;cuenta=0;ultima=-1;reportada=-1;raf=requestAnimationFrame(loop);return;}
   const f=acf(buf,ac.sampleRate);
   if(f>0){
     const nf=69+12*Math.log2(f/440),n=Math.round(nf),cents=Math.round((nf-n)*100);
     if(n===ultima)cuenta++;else{ultima=n;cuenta=1;}
     // nota estable 4 frames y venimos de silencio/ataque -> una detección
-    if(cuenta===4&&silencio&&n>=36&&n<=96){silencio=false;entrada(n,'micro',f.toFixed(1)+' Hz, '+(cents>=0?'+':'')+cents+'¢');}
+    if(cuenta===3&&(silencio||n!==reportada)&&n>=36&&n<=96){silencio=false;reportada=n;entrada(n,'micro',f.toFixed(1)+' Hz, '+(cents>=0?'+':'')+cents+'¢');}
   }
   raf=requestAnimationFrame(loop);
 }
