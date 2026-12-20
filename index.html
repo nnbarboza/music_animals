@@ -100,6 +100,9 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 #toast{position:fixed;left:50%;top:0;transform:translate(-50%,-120%);visibility:hidden;transition:transform .3s,visibility .3s;background:var(--mid);color:#fff;padding:10px 18px;border-radius:0 0 16px 16px;font-weight:700;z-index:60;max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 .ver{opacity:.4;font-size:12px;text-align:center;padding:8px}
+#nueva{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);transition:transform .35s;background:#fff;border:3px solid var(--mid);border-radius:22px;box-shadow:0 4px 0 var(--mid);padding:10px 12px 10px 18px;display:flex;gap:14px;align-items:center;font-weight:800;z-index:70}
+#nueva.on{transform:translate(-50%,0)}
+#nueva .btn{padding:8px 18px;font-size:16px}
 </style>
 </head>
 <body>
@@ -127,6 +130,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
     <div class="fila"><div>Micrófono<small>Para escuchar el piano, las palmas y la voz</small></div><div><span class="est" id="ajMic"></span> <button class="btn sec" id="bAjMic">Probar</button></div></div>
     <div class="fila"><div>Teclado MIDI<small>Chrome en el Mac o la app Web MIDI Browser</small></div><div><span class="est" id="ajMidi"></span> <button class="btn sec" id="bAjMidi">Conectar</button></div></div>
     <div class="fila"><div>Guardado en la nube<small id="ajSyncTxt"></small></div><span class="est" id="ajSync"></span></div>
+    <div class="fila"><div>Versión <span id="ajVer"></span><small id="ajVerTxt">Buscá si hay una versión nueva</small></div><button class="btn" id="bActualizar">🔄 Actualizar</button></div>
     <div class="fila"><div>Despertar a todos<small>Solo para probar</small></div><button class="btn sec" id="bTodos">Despertar</button></div>
     <div class="fila"><div>Borrar progreso<small>Empieza de cero en este dispositivo</small></div><button class="btn sec" id="bReset">Borrar</button></div>
   </div>
@@ -135,10 +139,11 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 <div class="velo" id="velo"><div class="modal" id="modal"></div></div>
 <div id="nivel"><i></i></div>
 <div id="toast"></div>
+<div id="nueva"><span>✨ ¡Hay una versión nueva!</span><button class="btn" id="bNueva">Actualizar</button></div>
 
 <script>
 'use strict';
-const APP_VERSION='0.2.1';
+const APP_VERSION='0.2.2';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -513,7 +518,7 @@ function pintarAjustes(){
   $('bAjMic').textContent=E.prefs.micro?'Apagar':'Activar';
   const mn=Midi.nombres.length;$('ajMidi').textContent=Midi.acc?(mn?Midi.nombres.join(', '):'Sin teclado'):(navigator.requestMIDIAccess?'Sin conectar':'No disponible aquí');
   $('ajMidi').className='est '+(mn?'ok':'');
-  $('ajSync').textContent=CONFIG.API?(cola().length?cola().length+' pendientes':'Al día'):'Sin configurar';
+  $('ajVer').textContent='v'+APP_VERSION;$('ajSync').textContent=CONFIG.API?(cola().length?cola().length+' pendientes':'Al día'):'Sin configurar';
   $('ajSyncTxt').textContent=CONFIG.API?'Google Sheet':'Falta la URL del Apps Script';
 }
 $('bAjustes').onclick=()=>{A.ctx();pintarAjustes();ir('s-ajustes');};
@@ -528,10 +533,23 @@ $('bTodos').onclick=()=>{PJ.forEach(p=>{if(!E.despiertos.includes(p.id))E.despie
 $('bReset').onclick=()=>{if(confirm('¿Borrar todo el progreso en este dispositivo?')){E=estadoNuevo();guardar();toast('Progreso borrado');}};
 $('bSalir').onclick=salirJuego;
 
+/* ============ ACTUALIZACIONES ============ */
+async function versionRemota(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/APP_VERSION='([\d.]+)'/);return m?m[1]:null;}catch(e){return null;}}
+async function comprobarVersion(){const v=await versionRemota();if(v&&v!==APP_VERSION)$('nueva').classList.add('on');return v;}
+async function actualizar(){
+  toast('Actualizando…');
+  try{const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}catch(e){}
+  try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(e){}
+  location.replace(location.pathname+'?v='+Date.now());
+}
+$('bNueva').onclick=actualizar;
+$('bActualizar').onclick=async()=>{const v=await versionRemota();if(v&&v!==APP_VERSION)actualizar();else{$('ajVerTxt').textContent=v?'Ya tenés la última':'Sin conexión';actualizar();}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')comprobarVersion();});
+
 /* ============ ARRANQUE ============ */
 // Desbloqueo de audio en iOS al primer toque
 document.addEventListener('pointerdown',function un(){A.ctx();if(E.prefs.midi&&!Midi.acc&&navigator.requestMIDIAccess)Midi.conectar().catch(()=>{});document.removeEventListener('pointerdown',un);},{once:true});
-pintarInicio();bajarEstado();vaciar();
+pintarInicio();bajarEstado();vaciar();setTimeout(comprobarVersion,1500);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

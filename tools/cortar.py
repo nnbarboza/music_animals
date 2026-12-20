@@ -22,14 +22,14 @@ for idx, nombre in enumerate(nombres):
     x1 = max(stats[i, 0] + stats[i, 2] for i in sel); y1 = max(stats[i, 1] + stats[i, 3] for i in sel)
     m = 6; x0, y0, x1, y1 = max(0, x0 - m), max(0, y0 - m), min(W, x1 + m), min(H, y1 + m)
     crop = im[y0:y1, x0:x1].copy()
-    keep = np.isin(lab[y0:y1, x0:x1], sel)
+    labc = lab[y0:y1, x0:x1]; keep = np.isin(labc, sel); ajeno = (labc > 0) & ~keep  # restos de celdas vecinas
     # fondo = blanco conectado al borde (relleno desde el borde)
     blanco = (crop.min(axis=2) >= 232).astype(np.uint8)
     h, w = blanco.shape
     ff = np.zeros((h + 2, w + 2), np.uint8); fondo = blanco.copy()
     for (yy, xx) in [(0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1)] + [(0, x) for x in range(0, w, 7)] + [(h - 1, x) for x in range(0, w, 7)] + [(y, 0) for y in range(0, h, 7)] + [(y, w - 1) for y in range(0, h, 7)]:
         if fondo[yy, xx] == 1: cv2.floodFill(fondo, ff, (xx, yy), 2)
-    alpha = np.where((fondo == 2) | (~keep), 0, 255).astype(np.uint8)
+    alpha = np.where((fondo == 2) | ajeno, 0, 255).astype(np.uint8)
     alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
     rgba = np.dstack([crop, alpha])
     img = Image.fromarray(rgba, 'RGBA')
