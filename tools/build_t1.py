@@ -4,8 +4,9 @@ Notas: [midi, pulsos]; midi 0 = silencio. DO central = 60.
 """
 import json, os
 
-def P(pj, txt, cara='feliz', sonar=None, img=None):
+def P(pj, txt, cara='feliz', sonar=None, img=None, abajo=False):
     d = {'pj': pj, 'cara': cara, 'txt': txt}
+    if abajo: d['abajo'] = True  # texto debajo de la imagen (cuando la ilustración no tiene hueco)
     if sonar: d['sonar'] = sonar
     if img: d['img'] = img  # ilustración de cómic en img/comic/ (si falta, se arma con stickers)
     return d
@@ -36,7 +37,7 @@ UNIDADES = [
       P('renata', '¡Hola! Soy Renata. Mi caparazón es un tambor… ¡PUM!', 'risa', img='u2_1.webp'),
       P('renata', 'La música tiene un corazón que late siempre igual: se llama PULSO.', 'escucha', img='u2_2.webp'),
       P('renata', 'TA es un paso: la negra ♩. TAA es un paso largo que dura dos: la blanca 𝅗𝅥.', 'piensa', img='u2_3.webp'),
-      P('renata', 'Y el silencio también cuenta: es un paso en el que… ¡shhh! no tocamos.', 'feliz', img='u2_4.webp'),
+      P('renata', 'Y el silencio también cuenta: es un paso en el que… ¡shhh! no tocamos.', 'feliz', img='u2_4.webp', abajo=True),
     ],
     'recordatorio': P('renata', 'TA = un paso. TAA = dos pasos. Silencio = shhh.', 'feliz'),
     'cancion': {'titulo': 'La marcha de Renata', 'pj': 'renata', 'bpm': 88,

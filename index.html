@@ -280,6 +280,9 @@ body.connav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .vineta.ilus img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vineta.ilus .vtxt{position:absolute;left:4%;right:30%;bottom:5%;margin:0;font-size:clamp(20px,2.3vw,28px)}
 .vineta.ilus .vtxt:before{display:none}
+.vineta.ilus.abajo{aspect-ratio:auto;max-height:none;width:min(100%,calc(min(62vh,560px)*1.6))}
+.vineta.ilus.abajo img{position:relative;display:block;height:auto;aspect-ratio:16/10;max-height:min(52vh,480px)}
+.vineta.ilus.abajo .vtxt{position:static;margin:0;border-radius:0;border:0;border-top:3px solid var(--mid)}
 .vsonar{position:absolute;right:18px;bottom:16px;width:60px;height:60px;border-radius:50%;border:3px solid var(--mid);background:#fff;box-shadow:0 3px 0 var(--mid);display:grid;place-items:center}
 .vsonar .ic{width:34px;height:34px}
 .vnum{position:absolute;left:16px;top:12px;font-family:'Lilita One';opacity:.5}
@@ -501,7 +504,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 
 <script>
 'use strict';
-const APP_VERSION='0.7.4';
+const APP_VERSION='0.7.5';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -1422,7 +1425,7 @@ function vineta(cont,pan,i,total){
 // viñeta con ilustración de cómic a pantalla completa y bocadillo encima; si falta la imagen, usa la de stickers
 function vinetaIlustrada(cont,pan,i,total){
   const p=pjId(pan.pj);
-  cont.innerHTML='<div class="vineta ilus" style="--c:'+p.color+'"><img src="img/comic/'+pan.img+'" alt=""><div class="vtxt"><b>'+p.nombre+'</b>'+pan.txt+'</div>'+(pan.sonar?'<button class="vsonar" aria-label="Escuchar">'+IC.sonido+'</button>':'')+'<span class="vnum">'+(i+1)+'/'+total+'</span></div>';
+  cont.innerHTML='<div class="vineta ilus'+(pan.abajo?' abajo':'')+'" style="--c:'+p.color+'"><img src="img/comic/'+pan.img+'" alt=""><div class="vtxt"><b>'+p.nombre+'</b>'+pan.txt+'</div>'+(pan.sonar?'<button class="vsonar" aria-label="Escuchar">'+IC.sonido+'</button>':'')+'<span class="vnum">'+(i+1)+'/'+total+'</span></div>';
   const v=cont.firstChild;v.querySelector('img').onerror=()=>{const q=Object.assign({},pan);delete q.img;vineta(cont,q,i,total);};
   if(pan.sonar){v.querySelector('.vsonar').onclick=()=>sonarSpec(pan.sonar);setTimeout(()=>sonarSpec(pan.sonar),500);}
 }
