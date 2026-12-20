@@ -1,76 +1,102 @@
-# Prompts · Lote 1 (3D)
+# Music Animals · Prompts de personajes
 
-Un chat de ChatGPT por personaje: primero **vistas**, después **expresiones** en el mismo chat. Formato 1536×1024.
+**Orden:** 1 line-up 2D → 2 hoja de cada personaje en 2D → 3 stickers de expresiones → 4 versión 3D desde el 2D.
+Todo en el **mismo chat** de ChatGPT, adjuntando siempre la imagen de referencia indicada.
 
-## 1 · Dominic — vistas
+Si sale brillante o "3D de ChatGPT", respondé:
 ```
-Premium 3D character render like a soft vinyl collectible toy. Chibi proportions (head about 45% of total height), rounded chunky shapes, large glossy dark eyes with two white catchlights, small blush on cheeks, soft-touch matte material with gentle subsurface scattering, fur suggested by soft texture (no realistic strands). Warm soft studio lighting from top-left, gentle rim light, soft contact shadow. Cute and friendly, for children aged 8.
-
-Character turnaround sheet of ONE character, 4 views in a single row, evenly spaced, same size: front, three-quarter, side, back. Neutral relaxed standing pose. Plain solid white background, no grid, no text, no letters, no logos.
-
-Character: Dominic, a young male tabby cat. Light grey fur with darker grey tiger stripes on head, back and tail, white chest and white paws, amber eyes, small pink nose, long curved tail. Wears a red collar (#E53935) with a small golden bell. Curious, confident leader expression.
+Too glossy and realistic. Flatter, bolder outlines, flat colours, less shading, like the attached reference.
 ```
-
-## 2 · Renata — vistas
-```
-Premium 3D character render like a soft vinyl collectible toy. Chibi proportions (head about 45% of total height), rounded chunky shapes, large glossy dark eyes with two white catchlights, small blush on cheeks, soft-touch matte material with gentle subsurface scattering. Warm soft studio lighting from top-left, gentle rim light, soft contact shadow. Cute and friendly, for children aged 8.
-
-Character turnaround sheet of ONE character, 4 views in a single row, evenly spaced, same size: front, three-quarter, side, back. Neutral relaxed standing pose. Plain solid white background, no grid, no text, no letters, no logos.
-
-Character: Renata, a young female turtle walking upright. Soft olive-green skin, round friendly face, rounded caramel-brown shell with a simple hexagon pattern. Wears an orange bandana (#FB8C00) tied on her head like a drummer, knot on the side. Calm, patient, warm smile.
-```
-
-## 3 · Miranda — vistas
-```
-Premium 3D character render like a soft vinyl collectible toy. Chibi proportions (head about 45% of total height), rounded chunky shapes, large glossy dark eyes with two white catchlights, small blush on cheeks, soft-touch matte material with gentle subsurface scattering. Warm soft studio lighting from top-left, gentle rim light, soft contact shadow. Cute and friendly, for children aged 8.
-
-Character turnaround sheet of ONE character, 4 views in a single row, evenly spaced, same size: front, three-quarter, side, back. Neutral floating pose. Plain solid white background, no grid, no text, no letters, no logos.
-
-Character: Miranda, a cute female jellyfish that floats in the air. Rounded bell-shaped head made of pearly white iridescent jelly with soft aqua and pink reflections (NOT purple, NOT lilac), slightly translucent, big eyes on the bell. Six to eight soft wavy ribbon tentacles whose tips glow sunny yellow (#FDD835). Small yellow star-shaped hair clip (#FDD835) on top of her bell. Dreamy, gentle expression. No legs.
-```
-
-## 4 · Fanny Bunny — vistas
-```
-Premium 3D character render like a soft vinyl collectible toy. Chibi proportions (head about 45% of total height), rounded chunky shapes, large glossy dark eyes with two white catchlights, small blush on cheeks, soft-touch matte material with gentle subsurface scattering, fur suggested by soft texture (no realistic strands). Warm soft studio lighting from top-left, gentle rim light, soft contact shadow. Cute and friendly, for children aged 8.
-
-Character turnaround sheet of ONE character, 4 views in a single row, evenly spaced, same size, ears fully visible and not cropped: front, three-quarter, side, back. Neutral relaxed standing pose. Plain solid white background, no grid, no text, no letters, no logos.
-
-Character: Fanny Bunny, a young female rabbit. Cream-colored fur, white belly, very long upright ears with light pink inner ears, two big front teeth when smiling, fluffy round tail. Wears a big green bow tie (#7CB342). Playful, mischievous, inventive expression.
-```
-
-## 5 · MariSOL — vistas
-```
-Premium 3D character render like a soft vinyl collectible toy. Chibi proportions (head about 45% of total height), rounded chunky shapes, large glossy dark eyes with two white catchlights, small blush on cheeks, soft-touch matte material with gentle subsurface scattering, feathers suggested by soft texture. Warm soft studio lighting from top-left, gentle rim light, soft contact shadow. Cute and friendly, for children aged 8.
-
-Character turnaround sheet of ONE character, 4 views in a single row, evenly spaced, same size: front, three-quarter, side, back. Neutral relaxed standing pose. Plain solid white background, no grid, no text, no letters, no logos.
-
-Character: MariSOL, a young female duck. Bright butter-yellow feathers, orange beak and orange webbed feet, a small curly tuft of feathers on top of her head. Wears a short turquoise raincoat (#26A69A) with big round buttons, open at the front. Expressive, theatrical, cheerful.
-```
-
-## 6 · Lautaro — vistas
-```
-Premium 3D character render like a soft vinyl collectible toy. Chibi proportions (head about 45% of total height), rounded chunky shapes, large glossy dark eyes with two white catchlights, small blush on cheeks, soft-touch matte material with gentle subsurface scattering, fur suggested by soft texture (no realistic strands). Warm soft studio lighting from top-left, gentle rim light, soft contact shadow. Cute and friendly, for children aged 8.
-
-Character turnaround sheet of ONE character, 4 views in a single row, evenly spaced, same size, tail fully visible and not cropped: front, three-quarter, side, back. Neutral relaxed standing pose. Plain solid white background, no grid, no text, no letters, no logos.
-
-Character: Lautaro, a young male fox. Bright orange fur, white chest and white muzzle, dark brown lower legs, big fluffy tail with a white tip, pointed ears with dark tips. Wears a violet neckerchief (#7E57C2) and a small violet backpack. Smart, adventurous, confident smile.
-```
-
-## 7 · Simón — vistas
-```
-Premium 3D character render like a soft vinyl collectible toy. Chibi proportions (head about 45% of total height), rounded chunky shapes, large glossy dark eyes with two white catchlights, small blush on cheeks, soft-touch matte material with gentle subsurface scattering. Warm soft studio lighting from top-left, gentle rim light, soft contact shadow. Cute and friendly, for children aged 8.
-
-Character turnaround sheet of ONE character, 4 views in a single row, evenly spaced, same size: front, three-quarter, side, back. Neutral relaxed standing pose. Plain solid white background, no grid, no text, no letters, no logos.
-
-Character: Simón, a young male penguin. Black back and head, white belly and white face patch, orange beak and orange feet, round chubby body, short flippers. Wears a pink knitted scarf (#EC407A) with fringed ends. Friendly, tidy, clever expression.
-```
-
-## Expresiones (todos, en el mismo chat)
-```
-Using EXACTLY the same character design as the image above (same proportions, colors, accessory, materials, 3D style), create an expression sheet: 2 rows x 3 columns, each cell a waist-up portrait, front-facing, same size, plain white background, lots of white space between cells so nothing touches or overlaps. Expressions: 1 happy smile, 2 big celebration with arms up and small sparkles, 3 surprised, 4 thinking with hand on chin, 5 encouraging wink, 6 sleeping peacefully with eyes closed. No text, no letters.
-```
-
-## Corrección puntual
+Si sale bien salvo un detalle:
 ```
 Keep everything exactly identical, only change: 
+```
+
+---
+
+## 1 · Line-up de los 7 en 2D (adjuntá la guía de estilo)
+
+```
+Create a character line-up of 7 cartoon animal friends standing side by side, full body, on a plain flat white background, same height scale, evenly spaced with white space between them, nothing cropped, no text, no names, no logos.
+
+STYLE: modern European comic / graphic-novel style for pre-teens, 2D digital illustration. Clean, confident dark navy ink outlines (#22243A), slightly thick and uneven like a brush pen. Flat colours with ONE simple hard-edged shadow tone (cel shading), no gradients, no glossy highlights, no 3D render, no fur strands, no realistic lighting. Expressive manga-influenced faces: big round eyes with a small white shine, simple mouths, small blush marks. Stubby, chunky proportions, big heads, small bodies. Lively poses with personality, slightly cheeky and cool, not babyish.
+
+IMPORTANT COLOUR RULE: each character wears ONE accessory in a specific bright colour. Use exactly these accessory colours and do not use them anywhere else on that character.
+
+CHARACTERS, left to right:
+1. DOMINIC – grey tabby cat with darker grey stripes, white chest and paws, pink inner ears, amber eyes. Accessory: RED collar (#E53935) with a small golden bell. Confident cool smile.
+2. RENATA – olive-green turtle walking upright, caramel-brown shell with a simple hexagon pattern. Accessory: ORANGE bandana (#FB8C00) tied on her head like a drummer. Calm and kind, half-closed happy eyes.
+3. MIRANDA – floating jellyfish with a pearly white bell with soft aqua and pink reflections (NOT purple, NOT lilac). Accessory: tentacle tips and a small star hair clip in YELLOW (#FDD835). Dreamy smile.
+4. FANNY BUNNY – cream-coloured rabbit with very long ears (one ear bent), pink inner ears, pink nose, big front teeth. Accessory: big GREEN bow tie (#7CB342). Playful and funny.
+5. MARISOL – bright yellow duck with an orange beak, orange feet and a little curly tuft on her head. Accessory: short TURQUOISE raincoat (#26A69A), open at the front. Super cheerful, laughing.
+6. LAUTARO – orange fox with white muzzle, white chest and white tail tip, dark ear tips. Accessory: VIOLET neckerchief (#7E57C2) and a small violet backpack. Clever grin.
+7. SIMÓN – chubby black and white penguin, orange beak and feet. Accessory: PINK knitted scarf (#EC407A). Enthusiastic, waving.
+```
+
+---
+
+## 2 · Hoja de personaje 2D (adjuntá el line-up que te guste)
+
+Un prompt por personaje. Pegá el que toque.
+
+**Dominic**
+```
+Using the attached line-up as the exact reference, create a character turnaround sheet of DOMINIC the grey tabby cat only: front view, three-quarter view, side view and back view, full body, standing, evenly spaced, nothing cropped, plain flat white background, no text.
+Keep EXACTLY the same 2D comic style, outlines, flat colours, proportions, grey stripes, white chest and RED collar (#E53935) with golden bell as in the reference. Flat 2D, cel shading, no 3D render, no gradients, no glossy highlights.
+```
+
+**Renata**
+```
+Using the attached line-up as the exact reference, create a character turnaround sheet of RENATA the turtle only: front view, three-quarter view, side view and back view, full body, standing upright, evenly spaced, nothing cropped, plain flat white background, no text.
+Keep EXACTLY the same 2D comic style, outlines, flat colours, proportions, olive-green skin, caramel hexagon shell and ORANGE drummer bandana (#FB8C00) as in the reference. Flat 2D, cel shading, no 3D render, no gradients, no glossy highlights.
+```
+
+**Miranda**
+```
+Using the attached line-up as the exact reference, create a character turnaround sheet of MIRANDA the floating jellyfish only: front view, three-quarter view, side view and back view, full body, evenly spaced, tentacles not cropped, plain flat white background, no text.
+Keep EXACTLY the same 2D comic style, outlines, flat colours and proportions as in the reference. Pearly white bell with soft aqua and pink reflections (NOT purple, NOT lilac), YELLOW tentacle tips and YELLOW star hair clip (#FDD835). Flat 2D, cel shading, no 3D render, no gradients, no glossy highlights.
+```
+
+**Fanny Bunny**
+```
+Using the attached line-up as the exact reference, create a character turnaround sheet of FANNY BUNNY the rabbit only: front view, three-quarter view, side view and back view, full body, standing, evenly spaced, long ears fully visible and not cropped, plain flat white background, no text.
+Keep EXACTLY the same 2D comic style, outlines, flat colours, proportions, cream fur, one bent ear, big front teeth and big GREEN bow tie (#7CB342) as in the reference. Flat 2D, cel shading, no 3D render, no gradients, no glossy highlights.
+```
+
+**MariSOL**
+```
+Using the attached line-up as the exact reference, create a character turnaround sheet of MARISOL the yellow duck only: front view, three-quarter view, side view and back view, full body, standing, evenly spaced, nothing cropped, plain flat white background, no text.
+Keep EXACTLY the same 2D comic style, outlines, flat colours, proportions, curly head tuft and short TURQUOISE raincoat (#26A69A) as in the reference. Flat 2D, cel shading, no 3D render, no gradients, no glossy highlights.
+```
+
+**Lautaro**
+```
+Using the attached line-up as the exact reference, create a character turnaround sheet of LAUTARO the fox only: front view, three-quarter view, side view and back view, full body, standing, evenly spaced, tail fully visible and not cropped, plain flat white background, no text.
+Keep EXACTLY the same 2D comic style, outlines, flat colours, proportions, white tail tip, VIOLET neckerchief and small VIOLET backpack (#7E57C2) as in the reference. Flat 2D, cel shading, no 3D render, no gradients, no glossy highlights.
+```
+
+**Simón**
+```
+Using the attached line-up as the exact reference, create a character turnaround sheet of SIMÓN the penguin only: front view, three-quarter view, side view and back view, full body, standing, evenly spaced, nothing cropped, plain flat white background, no text.
+Keep EXACTLY the same 2D comic style, outlines, flat colours, proportions and PINK knitted scarf (#EC407A) as in the reference. Flat 2D, cel shading, no 3D render, no gradients, no glossy highlights.
+```
+
+---
+
+## 3 · Stickers de expresiones (adjuntá la hoja 2D del personaje)
+
+Cambiá solo el nombre `DOMINIC` por el del personaje.
+```
+Using the attached DOMINIC turnaround as the exact reference, create a 3x3 sheet of 9 separate stickers of DOMINIC, half body, plain flat white background, lots of white space between stickers so nothing touches, no text, same 2D comic style, flat colours, dark navy outlines, same accessory colour:
+1 happy smile, 2 laughing with eyes closed, 3 surprised, 4 thinking with paw on chin, 5 oops / embarrassed, 6 cheering with both arms up, 7 playing a small piano keyboard, 8 listening with headphones, 9 sleeping.
+```
+
+---
+
+## 4 · Versión 3D desde el 2D (adjuntá la hoja 2D del personaje)
+
+Cambiá solo el nombre.
+```
+Turn the attached 2D character DOMINIC into a soft stylised 3D version, like a matte vinyl collectible toy, keeping EXACTLY the same design, proportions, colours, face, markings and accessory colour.
+Look: matte clay / soft vinyl material, very simple smooth shapes, NO realistic fur, NO glossy plastic, NO subsurface glow, NO depth of field. Soft flat studio light with gentle shadows. Keep a thin dark navy toon outline around the silhouette so it matches the 2D comic art. Big head, stubby body, same cheeky expression. Front three-quarter view, full body, nothing cropped, plain white background, no text.
 ```
