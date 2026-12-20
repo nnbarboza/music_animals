@@ -204,7 +204,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 
 <script>
 'use strict';
-const APP_VERSION='0.4.0';
+const APP_VERSION='0.4.1';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -266,7 +266,8 @@ function ponerCara(d,cara,dormido){
   if(CARAS[p.id]===false)return ph();
   const img=new Image();img.alt=p.nombre;img.draggable=false;
   img.onload=()=>{CARAS[p.id]=true;};
-  img.onerror=()=>{if(cara!=='feliz'){img.onerror=()=>{CARAS[p.id]=false;ph();};img.src='img/pj/'+p.id+'/feliz.webp';}else{CARAS[p.id]=false;ph();}};
+  const sig={duerme3d:'duerme'}; // cadena de respaldo: duerme3d -> duerme -> feliz -> círculo
+  img.onerror=()=>{const nx=sig[cara]||(cara!=='feliz'?'feliz':null);if(nx){cara=nx;img.src='img/pj/'+p.id+'/'+nx+'.webp';}else{CARAS[p.id]=false;ph();}};
   img.src='img/pj/'+p.id+'/'+cara+'.webp';d.appendChild(img);
 }
 function cara(el,c){if(el&&el.dataset&&el.dataset.id)ponerCara(el,c);}
@@ -432,7 +433,7 @@ function pintarInicio(){
     const conoce=E.despiertos.includes(p.id),desp=conoce&&despiertoHoy(p.id),[x,y]=CAMAS[p.id];
     const c=document.createElement('button');c.className='spot '+(!conoce?'nueva':desp?'despierta':'dormida');
     c.style.left=x+'%';c.style.bottom=(desp?3:y-9)+'%';c.style.width=(desp?11.5:!conoce?8:12.5)+'%';
-    const el=pjEl(p,100,false,!conoce?'feliz':desp?'3d':'duerme');el.style.width='100%';el.style.height='auto';c.appendChild(el);
+    const el=pjEl(p,100,false,!conoce?'feliz':desp?'3d':'duerme3d');el.style.width='100%';el.style.height='auto';c.appendChild(el);
     c.insertAdjacentHTML('beforeend','<div class="accion">'+(!conoce?'?':desp?(p.juego?IC.play+p.nombre.split(' ')[0]:'Pronto'):IC.sol+'Despertar')+'</div>');
     c.onclick=()=>{A.ctx();
       if(!conoce){toast('Todavía no conocés a este amigo. ¡Jugá con los demás y aparecerá!');return;}
