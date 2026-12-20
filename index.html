@@ -199,8 +199,19 @@ h1,h2,h3{letter-spacing:.3px}
 .puInfo h3{font-family:'Lilita One';font-size:28px;margin:0}
 .barraP{height:14px;border:2.5px solid var(--mid);border-radius:10px;background:var(--pap);overflow:hidden}
 .barraP i{display:block;height:100%;border-radius:6px;transition:width .6s}
-#casa{width:min(100%,calc((100vh - 400px)*2),1200px)}
-#hola{max-width:1200px}#hola .bocadillo{font-family:'Nunito Sans';font-weight:800;font-size:18px;text-align:left;box-shadow:none}#holaPj{width:70px;height:70px}
+#casaWrap{position:relative;width:min(100%,calc((100vh - 290px)*2),1200px);margin:0 auto}
+#casa{width:100%}
+#hola{position:absolute;left:14px;top:12px;z-index:3;max-width:46%;display:flex;align-items:center;gap:8px}
+#hola .bocadillo{font-family:'Nunito Sans';font-weight:800;font-size:16px;text-align:left;box-shadow:0 3px 0 var(--mid);padding:8px 12px;border-width:2.5px}
+#holaPj{width:62px;height:62px;flex:none}
+.barra{padding:10px 20px 4px}.logo{height:52px}
+.cont{gap:12px}
+.panelU{padding:8px 14px}.panelU .puPj{width:70px;height:70px}.puInfo h3{font-size:24px}
+.panelU .btn.grande{font-size:20px;padding:10px 20px;box-shadow:0 4px 0 var(--mid)}
+#nav{padding:4px 10px calc(4px + env(safe-area-inset-bottom));border-top-width:2.5px}
+#nav button{font-size:12px;padding:3px 4px;max-width:120px}
+#nav button .ic{width:28px;height:28px}
+body.connav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 /* barra inferior */
 #nav{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--mid);z-index:45}
 #nav.on{display:flex}
@@ -238,6 +249,10 @@ h1,h2,h3{letter-spacing:.3px}
 .vtxt{position:relative;margin:24px 28px 24px 0;background:#fff;border:3.5px solid var(--mid);border-radius:26px;padding:22px 24px;font-family:'Lilita One';font-size:clamp(22px,2.6vw,32px);line-height:1.25;box-shadow:0 5px 0 var(--mid)}
 .vtxt b{display:block;font-size:.6em;color:var(--c);-webkit-text-stroke:.6px var(--mid);margin-bottom:4px}
 .vtxt:before{content:'';position:absolute;left:-22px;top:46%;border:14px solid transparent;border-right-color:var(--mid);border-left:0}
+.vineta.ilus{display:block;aspect-ratio:16/10;min-height:0;max-height:min(62vh,560px);margin:0 auto;background:#fff}
+.vineta.ilus img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vineta.ilus .vtxt{position:absolute;left:4%;right:30%;bottom:5%;margin:0;font-size:clamp(20px,2.3vw,28px)}
+.vineta.ilus .vtxt:before{display:none}
 .vsonar{position:absolute;right:18px;bottom:16px;width:60px;height:60px;border-radius:50%;border:3px solid var(--mid);background:#fff;box-shadow:0 3px 0 var(--mid);display:grid;place-items:center}
 .vsonar .ic{width:34px;height:34px}
 .vnum{position:absolute;left:16px;top:12px;font-family:'Lilita One';opacity:.5}
@@ -293,18 +308,23 @@ h1,h2,h3{letter-spacing:.3px}
 .subida{background:#FFF3D1;border:2.5px solid var(--mid);border-radius:14px;padding:8px 12px;font-weight:700}
 .ciU{font-weight:800;opacity:.7}
 /* camino */
-#mapa{position:relative;width:min(100%,1200px);aspect-ratio:1200/440;background:radial-gradient(rgba(85,185,165,.25) 2px,transparent 2.2px) 0 0/18px 18px,#fff;border:3px solid var(--mid);border-radius:26px;box-shadow:var(--sombra)}
+#mapa{position:relative;width:min(100%,1200px,calc((100vh - 200px)*2.5));aspect-ratio:1200/480;background:radial-gradient(rgba(85,185,165,.18) 2px,transparent 2.2px) 0 0/18px 18px,#fff;border:3px solid var(--mid);border-radius:26px;box-shadow:var(--sombra)}
 .ruta{position:absolute;inset:0;width:100%;height:100%}
-.parada{position:absolute;transform:translate(-50%,-55%);background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:'Lilita One';color:var(--mid);width:15%}
-.parada b{font-weight:400;font-size:clamp(13px,1.4vw,18px);text-align:center;line-height:1.1;background:#fff;padding:2px 8px;border-radius:10px}
-.pfig .pj{width:min(9vw,100px)!important;height:min(9vw,100px)!important}
-.pnum{position:absolute;top:-4px;left:12%;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--mid);color:#fff;display:grid;place-items:center;font-size:16px}
-.parada.cerrada .pfig{filter:grayscale(1);opacity:.55}
+.nota.actual ellipse{animation:latido 1.4s ease-in-out infinite}
+@keyframes latido{50%{stroke-width:7}}
+.parada{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0}
+.pfig .pj{width:min(8vw,96px)!important;height:min(8vw,96px)!important}
+.parada.cerrada .pfig{filter:grayscale(1);opacity:.5}
 .parada.actual .pfig{animation:flota 2s ease-in-out infinite}
 @keyframes flota{50%{transform:translateY(-8px)}}
-.estrellas{display:flex;gap:2px;font-size:13px;opacity:.85}
-.estrellas .ic{width:20px;height:20px}
-.estrellas .e0{display:inline-block;width:16px;height:16px;border:2px dashed var(--mid);border-radius:50%;opacity:.4;margin:2px}
+.petq{position:absolute;top:84%;transform:translateX(-50%);width:15%;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;text-align:center}
+.petq b{font-family:'Lilita One';font-weight:400;font-size:clamp(12px,1.3vw,17px);line-height:1.05}
+.petq.cerrada{opacity:.55}
+.pnum{font-family:'Lilita One';font-size:13px;color:#fff;border:2px solid var(--mid);border-radius:999px;padding:0 8px;line-height:20px}
+.estrellas{display:flex;gap:2px;font-size:12px;opacity:.85}
+.estrellas .ic{width:18px;height:18px}
+.estrellas .e0{display:inline-block;width:14px;height:14px;border:2px dashed var(--mid);border-radius:50%;opacity:.4;margin:2px}
+.tocarCamino{position:absolute;left:18px;top:14px;font-size:17px;padding:8px 16px}
 .checks{display:flex;flex-direction:column;gap:8px;text-align:left;font-weight:700}
 .checks div{opacity:.6}.checks .ok{opacity:1;color:#1d8a6d}
 .checks .ic{width:24px;height:24px}
@@ -379,8 +399,7 @@ h1,h2,h3{letter-spacing:.3px}
   <div class="barra"><img class="logo" src="img/logo.webp" alt="Music Animals" onerror="this.outerHTML='<h2 class=&quot;logoTxt&quot;>Music Animals</h2>'"><div class="semana" id="semana"></div><button class="redondo" id="bAjustes" aria-label="Ajustes"></button></div>
   <div class="cont">
     <div class="panelU" id="panelU"></div>
-    <div id="hola"><div class="pj" id="holaPj"></div><div class="bocadillo" id="holaTxt"></div></div>
-    <div id="casaWrap"><div id="casa"></div></div>
+    <div id="casaWrap"><div id="hola"><div class="pj" id="holaPj"></div><div class="bocadillo" id="holaTxt"></div></div><div id="casa"></div></div>
     <div class="ver" id="ver"></div>
   </div>
 </section>
@@ -428,7 +447,7 @@ h1,h2,h3{letter-spacing:.3px}
 
 <script>
 'use strict';
-const APP_VERSION='0.6.1';
+const APP_VERSION='0.6.2';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -684,10 +703,11 @@ function pintarInicio(){
   });
   // saludo
   const con=PJ.filter(p=>E.despiertos.includes(p.id)),dsp=con.filter(p=>despiertoHoy(p.id)),falta=con.length-dsp.length;
-  const quien=dsp.length?dsp[dsp.length-1]:PJ[0];
-  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(quien,96,false,dsp.length?'feliz':'duerme'));
-  $('holaTxt').textContent=!dsp.length?'Shhh… ¡están todos dormidos! Tocá a uno para despertarlo con música.':
-    falta?'¡Buenos días, '+(U?U.nombre:'')+'! '+(falta===1?'Falta 1':'Faltan '+falta)+' por despertar.':'¡Toda la banda despierta! ¿A qué jugamos?';
+  const quien=pjId(uActual().pj),sinConocer=PJ.length-con.length;
+  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(quien,62,false,despiertoHoy(quien.id)?'feliz':'duerme'));
+  $('holaTxt').textContent=!dsp.length?'Shhh… ¡todos duermen! Tocá a uno para despertarlo con música.':
+    falta?'¡Buenos días, '+(U?U.nombre:'')+'! '+(falta===1?'Falta 1':'Faltan '+falta)+' por despertar.':
+    sinConocer?'¡Despertaste a todos! Con el ensayo de hoy vas a conocer a '+(sinConocer===1?'1 amigo más':sinConocer+' amigos más')+'.':'¡Toda la banda despierta! ¿Ensayamos?';
   // semana
   const sem=$('semana');sem.innerHTML='';const hoy=new Date();const lun=new Date(hoy);lun.setDate(hoy.getDate()-((hoy.getDay()+6)%7));
   ['L','M','X','J','V','S','D'].forEach((l,i)=>{const d=new Date(lun);d.setDate(lun.getDate()+i);const ds=d.toLocaleDateString('sv');
@@ -1254,9 +1274,16 @@ function finEnsayo(parcial){
 /* ============ ACTIVIDAD: lección en viñetas ============ */
 function sonarSpec(s){if(!s)return;if(s[0]==='acorde'){s.slice(1).forEach(n=>A.nota(n,{dur:1.4,vel:.5}));return;}s.forEach((n,i)=>A.nota(n,{cuando:i*.55,dur:.7}));}
 function vineta(cont,pan,i,total){
-  const p=pjId(pan.pj);
+  const p=pjId(pan.pj);if(pan.img)return vinetaIlustrada(cont,pan,i,total);
   cont.innerHTML='<div class="vineta" style="--c:'+p.color+'"><div class="vpj"></div><div class="vtxt"><b>'+p.nombre+'</b>'+pan.txt+'</div>'+(pan.sonar?'<button class="vsonar" aria-label="Escuchar">'+IC.sonido+'</button>':'')+'<span class="vnum">'+(i+1)+'/'+total+'</span></div>';
   const v=cont.firstChild;v.querySelector('.vpj').appendChild(pjEl(p,220,false,pan.cara||'feliz'));
+  if(pan.sonar){v.querySelector('.vsonar').onclick=()=>sonarSpec(pan.sonar);setTimeout(()=>sonarSpec(pan.sonar),500);}
+}
+// viñeta con ilustración de cómic a pantalla completa y bocadillo encima; si falta la imagen, usa la de stickers
+function vinetaIlustrada(cont,pan,i,total){
+  const p=pjId(pan.pj);
+  cont.innerHTML='<div class="vineta ilus" style="--c:'+p.color+'"><img src="img/comic/'+pan.img+'" alt=""><div class="vtxt"><b>'+p.nombre+'</b>'+pan.txt+'</div>'+(pan.sonar?'<button class="vsonar" aria-label="Escuchar">'+IC.sonido+'</button>':'')+'<span class="vnum">'+(i+1)+'/'+total+'</span></div>';
+  const v=cont.firstChild;v.querySelector('img').onerror=()=>{const q=Object.assign({},pan);delete q.img;vineta(cont,q,i,total);};
   if(pan.sonar){v.querySelector('.vsonar').onclick=()=>sonarSpec(pan.sonar);setTimeout(()=>sonarSpec(pan.sonar),500);}
 }
 const Leccion={
@@ -1553,30 +1580,43 @@ function pintarPanelUnidad(){
   $('panelU').querySelector('.puPj').appendChild(pjEl(pjId(u.pj),96,false,'feliz'));
   $('bEnsayo').onclick=empezarEnsayo;
 }
+// El camino es una melodía: cada unidad es una nota que sube en el pentagrama (DO, RE, MI, FA, SOL, LA)
+const CAMINO={x:i=>250+i*165,y:i=>[370,345,320,295,270,245][i],midi:[60,62,64,65,67,69]};
 function pintarCamino(){
-  const c=$('mapa');c.innerHTML='<svg class="ruta" viewBox="0 0 1200 420" preserveAspectRatio="none"><path d="M96 319 C 180 319, 230 126, 312 126 S 460 294, 540 294 S 680 118, 744 118 S 860 302, 936 302 S 1060 134, 1116 134" fill="none" stroke="#22243A" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/></svg>';
-  const pos=[[7.5,78],[31.5,28],[54,72],[75,28],[93,70],[0,0]];
+  const c=$('mapa');let svg='<svg class="ruta" viewBox="0 0 1200 480">';
+  for(let k=0;k<5;k++)svg+='<line x1="40" x2="1170" y1="'+(120+k*50)+'" y2="'+(120+k*50)+'" stroke="#22243A" stroke-width="3" opacity=".55"/>';
+  svg+='<line x1="1160" x2="1160" y1="120" y2="320" stroke="#22243A" stroke-width="4"/><line x1="1170" x2="1170" y1="120" y2="320" stroke="#22243A" stroke-width="9"/>';
+  svg+='<text x="58" y="342" font-size="250" font-family="serif" fill="#22243A">𝄞</text>';
   T.unidades.forEach((u,i)=>{
-    const st=uEst(u.id),abierta=u.id<=E.unidad&&!u.pronto,actual=u.id===E.unidad,[x,y]=i<5?pos[i]:[50,50];
+    const st=uEst(u.id),abierta=u.id<=E.unidad&&!u.pronto,x=CAMINO.x(i),y=CAMINO.y(i),col=pjId(u.pj).color;
+    const relleno=st.hecha?col:abierta?col:'#fff',op=st.hecha?1:abierta?.55:1;
+    if(i===0)svg+='<line x1="'+(x-48)+'" x2="'+(x+48)+'" y1="370" y2="370" stroke="#22243A" stroke-width="3"/>';
+    svg+='<g class="nota'+(u.id===E.unidad?' actual':'')+'"><ellipse cx="'+x+'" cy="'+y+'" rx="31" ry="23" transform="rotate(-20 '+x+' '+y+')" fill="'+relleno+'" fill-opacity="'+op+'" stroke="#22243A" stroke-width="4"'+(u.pronto?' stroke-dasharray="7 6"':'')+'/>'+
+      '<line x1="'+(x+29)+'" x2="'+(x+29)+'" y1="'+(y-6)+'" y2="'+(y-118)+'" stroke="#22243A" stroke-width="4"/></g>';
+  });
+  svg+='</svg>';c.innerHTML=svg;
+  T.unidades.forEach((u,i)=>{
+    const st=uEst(u.id),abierta=u.id<=E.unidad&&!u.pronto,actual=u.id===E.unidad,x=CAMINO.x(i),y=CAMINO.y(i),p=pjId(u.pj);
     const b=document.createElement('button');b.className='parada'+(st.hecha?' hecha':'')+(actual?' actual':'')+(!abierta?' cerrada':'');
-    b.style.left=(i<5?x:96)+'%';b.style.top=(i<5?y:30)+'%';
-    if(i===5){b.style.left='50%';b.style.top='50%';}
-    const p=pjId(u.pj);const fig=document.createElement('div');fig.className='pfig';fig.appendChild(pjEl(p,90,false,abierta?(st.hecha?'festejo':'3d'):'duerme3d'));b.appendChild(fig);
-    b.insertAdjacentHTML('beforeend','<div class="pnum" style="background:'+(abierta?p.color:'#bbb')+'">'+u.id+'</div><b>'+u.titulo+'</b><span class="estrellas">'+(u.pronto?'Próximamente':[0,1,2,3].map(k=>k<Math.min(st.ensayos,4)?IC.estrella:'<i class="e0"></i>').join(''))+'</span>');
-    b.onclick=()=>{
+    b.style.left=(x/1200*100)+'%';b.style.top=((y-118)/480*100)+'%';
+    const fig=document.createElement('div');fig.className='pfig';fig.appendChild(pjEl(p,90,false,abierta?(st.hecha?'festejo':'3d'):'duerme3d'));b.appendChild(fig);
+    c.appendChild(b);
+    const et=document.createElement('div');et.className='petq'+(abierta?'':' cerrada');et.style.left=(x/1200*100)+'%';
+    et.innerHTML='<span class="pnum" style="background:'+(abierta?p.color:'#bbb')+'">'+NOTAS[[0,2,4,5,7,9][i]]+'</span><b>'+u.titulo+'</b><span class="estrellas">'+(u.pronto?'Próximamente':[0,1,2,3].map(k=>k<Math.min(st.ensayos,4)?IC.estrella:'<i class="e0"></i>').join(''))+'</span>';
+    c.appendChild(et);
+    const abrir=()=>{A.nota(CAMINO.midi[i],{dur:.8});
       if(u.pronto){toast('«'+u.titulo+'» llega en la próxima versión');return;}
       if(!abierta){toast('Primero completá la unidad '+(u.id-1));return;}
       const np=u.cancion.partes.length;
       modal([pjEl(p,150,false,'3d')],u.titulo,'<p>'+u.objetivo+'</p><div class="checks"><div class="'+(st.ensayos>=4?'ok':'')+'">'+IC.estrella+' Ensayos: '+Math.min(st.ensayos,4)+'/4</div><div class="'+(st.cancion?'ok':'')+'">'+IC.teclado+' Canción «'+u.cancion.titulo+'»: '+(st.cancion?'¡aprendida!':st.partes.filter(Boolean).length+'/'+np+' partes')+'</div></div>',
-        [{t:'Cerrar',sec:true,f:cerrarModal}]);
-    };
-    c.appendChild(b);
+        [{t:'Cerrar',sec:true,f:cerrarModal}]);};
+    b.onclick=abrir;et.onclick=abrir;
   });
-  // la parada 6 se ubica al final del camino
-  const ult=c.querySelectorAll('.parada')[5];if(ult){ult.style.left='93%';ult.style.top='70%';c.querySelectorAll('.parada')[4].style.left='75%';}
-  reubicarParadas();
+  const t=document.createElement('button');t.className='btn tocarCamino';t.innerHTML=IC.notas+' Tocar mi camino';
+  t.onclick=()=>{const n=T.unidades.filter(u=>u.id<=E.unidad&&!u.pronto).length;CAMINO.midi.slice(0,n).forEach((m,k)=>A.nota(m,{cuando:k*.45,dur:.6}));
+    const ps=c.querySelectorAll('.parada');for(let k=0;k<n;k++)setTimeout(()=>ps[k]&&anima(ps[k],'salta'),k*450);};
+  c.appendChild(t);
 }
-function reubicarParadas(){const P=[[8,76],[26,30],[45,70],[62,28],[78,72],[93,32]];document.querySelectorAll('#mapa .parada').forEach((b,i)=>{b.style.left=P[i][0]+'%';b.style.top=P[i][1]+'%';});}
 function pintarBanda(){
   const g=$('bandaGrid');g.innerHTML='';
   PJ.forEach(p=>{

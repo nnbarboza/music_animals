@@ -4,9 +4,10 @@ Notas: [midi, pulsos]; midi 0 = silencio. DO central = 60.
 """
 import json, os
 
-def P(pj, txt, cara='feliz', sonar=None):
+def P(pj, txt, cara='feliz', sonar=None, img=None):
     d = {'pj': pj, 'cara': cara, 'txt': txt}
     if sonar: d['sonar'] = sonar
+    if img: d['img'] = img  # ilustración de cómic en img/comic/ (si falta, se arma con stickers)
     return d
 
 UNIDADES = [
@@ -15,10 +16,10 @@ UNIDADES = [
     'objetivo': 'Encontrar las teclas negras de a 2 y de a 3, todos los DO, y distinguir agudo de grave.',
     'juegos': ['islas', 'escondite', 'agudograve'],
     'historia': [
-      P('dominic', '¡Hola! Soy Dominic. El teclado es un mapa lleno de islas.', 'feliz'),
-      P('dominic', '¿Ves las teclas negras? Van de a DOS y de a TRES, como islas en el mar.', 'piensa'),
-      P('dominic', 'Yo, DO, vivo siempre justo a la izquierda de las DOS negras. ¡Hay un DO en cada isla!', 'risa', [60]),
-      P('miranda', 'Y yo te enseño a escuchar: a la derecha los sonidos agudos… a la izquierda, los graves.', 'escucha', [84, 36]),
+      P('dominic', '¡Hola! Soy Dominic. El teclado es un mapa lleno de islas.', 'feliz', img='u1_1.webp'),
+      P('dominic', '¿Ves las teclas negras? Van de a DOS y de a TRES, como islas en el mar.', 'piensa', img='u1_2.webp'),
+      P('dominic', 'Yo, DO, vivo siempre justo a la izquierda de las DOS negras. ¡Hay un DO en cada isla!', 'risa', [60], img='u1_3.webp'),
+      P('miranda', 'Y yo te enseño a escuchar: a la derecha los sonidos agudos… a la izquierda, los graves.', 'escucha', [84, 36], img='u1_4.webp'),
     ],
     'recordatorio': P('dominic', 'Recordá: DO vive a la izquierda de las dos teclas negras.', 'feliz'),
     'cancion': {'titulo': 'El tren de Dominic', 'pj': 'dominic', 'bpm': 92,
@@ -32,10 +33,10 @@ UNIDADES = [
     'objetivo': 'Mantener el pulso y distinguir TA (negra), TAA (blanca) y el silencio.',
     'juegos': ['pulso', 'leerritmo', 'eco'],
     'historia': [
-      P('renata', '¡Hola! Soy Renata. Mi caparazón es un tambor… ¡PUM!', 'risa'),
-      P('renata', 'La música tiene un corazón que late siempre igual: se llama PULSO.', 'escucha'),
-      P('renata', 'TA es un paso: la negra ♩. TAA es un paso largo que dura dos: la blanca 𝅗𝅥.', 'piensa'),
-      P('renata', 'Y el silencio también cuenta: es un paso en el que… ¡shhh! no tocamos.', 'feliz'),
+      P('renata', '¡Hola! Soy Renata. Mi caparazón es un tambor… ¡PUM!', 'risa', img='u2_1.webp'),
+      P('renata', 'La música tiene un corazón que late siempre igual: se llama PULSO.', 'escucha', img='u2_2.webp'),
+      P('renata', 'TA es un paso: la negra ♩. TAA es un paso largo que dura dos: la blanca 𝅗𝅥.', 'piensa', img='u2_3.webp'),
+      P('renata', 'Y el silencio también cuenta: es un paso en el que… ¡shhh! no tocamos.', 'feliz', img='u2_4.webp'),
     ],
     'recordatorio': P('renata', 'TA = un paso. TAA = dos pasos. Silencio = shhh.', 'feliz'),
     'cancion': {'titulo': 'La marcha de Renata', 'pj': 'renata', 'bpm': 88,
