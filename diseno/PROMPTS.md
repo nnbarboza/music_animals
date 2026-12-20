@@ -93,10 +93,25 @@ Using the attached DOMINIC turnaround as the exact reference, create a 3x3 sheet
 
 ---
 
-## 4 · Versión 3D desde el 2D (adjuntá la hoja 2D del personaje)
+## 4 · Versión 3D: figura de vinilo (adjuntá la hoja 2D del personaje)
 
-Cambiá solo el nombre.
+Cambiá solo el nombre `DOMINIC`.
 ```
-Turn the attached 2D character DOMINIC into a soft stylised 3D version, like a matte vinyl collectible toy, keeping EXACTLY the same design, proportions, colours, face, markings and accessory colour.
-Look: matte clay / soft vinyl material, very simple smooth shapes, NO realistic fur, NO glossy plastic, NO subsurface glow, NO depth of field. Soft flat studio light with gentle shadows. Keep a thin dark navy toon outline around the silhouette so it matches the 2D comic art. Big head, stubby body, same cheeky expression. Front three-quarter view, full body, nothing cropped, plain white background, no text.
+Turn the attached 2D character DOMINIC into a 3D designer vinyl art toy figure, photographed like a collectible product shot.
+
+PROPORTIONS: super chibi. Oversized head about 50-55% of the total height, tiny chunky body, short stubby arms and legs, small simple paws. Keep the character instantly recognisable: same face shape, eye colour and eye style, markings and stripes, colours and the same accessory in the same colour.
+
+MATERIAL: smooth moulded vinyl / PVC plastic with a soft satin finish and gentle specular highlights. Markings and stripes are painted on the plastic, not fur. NO fur texture, NO fuzzy or felt or plush look, NO fabric texture on the body, NO black outline, NO cel shading, NO 2D lines.
+
+SCENE: standing on a small round dark grey display base, full body, front three-quarter view, slight low angle. Clean white studio background, soft diffused studio lighting, soft shadow under the base, shallow realistic reflections. No text, no logos, no packaging.
+```
+
+Si sale con pelo o peluche:
+```
+Wrong material. It must look like smooth moulded vinyl plastic with a satin finish, painted stripes, no fur, no plush, no outline. Make the head bigger and the body smaller, like a collectible vinyl figure.
+```
+
+Si cambia demasiado el personaje:
+```
+Keep the vinyl toy look, but match the attached 2D reference more closely: same face, same eyes, same markings and the same accessory colour.
 ```
