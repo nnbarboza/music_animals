@@ -121,6 +121,45 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 #toast{position:fixed;left:50%;top:0;transform:translate(-50%,-120%);visibility:hidden;transition:transform .3s,visibility .3s;background:var(--mid);color:#fff;padding:10px 18px;border-radius:0 0 16px 16px;font-weight:700;z-index:60;max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 .ver{opacity:.4;font-size:12px;text-align:center;padding:8px}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.redondo .ic{width:28px;height:28px}
+.btn .ic{margin-right:4px}
+.caras .ic{width:46px;height:46px}
+/* casa */
+#casaWrap{width:100%;display:flex;justify-content:center}
+#casa{position:relative;width:min(100%,calc((100vh - 190px)*2));aspect-ratio:2/1;border:3px solid var(--mid);border-radius:22px;overflow:hidden;background:#F2D9B8 url(img/casa.webp) center/cover no-repeat;box-shadow:0 5px 0 var(--mid)}
+.spot{position:absolute;transform:translateX(-50%);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.spot .pj{width:100%}
+.spot.dormida .pj{aspect-ratio:1.15/1}
+.spot.despierta .pj{aspect-ratio:.62/1}
+.spot.despierta .pj img{filter:drop-shadow(0 4px 3px rgba(34,36,58,.25))}
+.spot.nueva .pj{aspect-ratio:1/1}
+.spot.nueva .pj img,.spot.nueva .pj .ph{filter:brightness(0) opacity(.38)}
+.spot .accion{font-family:'Lilita One';font-size:clamp(10px,1.35vw,16px);padding:3px 10px;border-radius:999px;border:2.5px solid var(--mid);background:var(--ele);white-space:nowrap;display:flex;align-items:center;gap:4px;box-shadow:0 2px 0 var(--mid)}
+.spot.dormida .accion{background:#fff}
+.spot.nueva .accion{background:#E9E5DC;opacity:.85}
+.spot:active .accion{transform:translateY(2px);box-shadow:none}
+#arriba{display:flex;gap:16px;align-items:center;width:100%;max-width:1200px;flex-wrap:wrap;justify-content:center}
+#arriba #hola{flex:1;min-width:300px}
+/* canto */
+#afinador{position:relative;width:110px;height:min(46vh,300px);border:3px solid var(--mid);border-radius:20px;background:#fff;overflow:hidden}
+#afinador .banda{position:absolute;left:0;right:0;top:50%;height:22%;transform:translateY(-50%);background:#CDEBE4;border-top:2px dashed var(--min);border-bottom:2px dashed var(--min);transition:background .2s}
+#afinador .banda.on{background:#8ED7C6}
+#afinador .pj{position:absolute;left:50%;width:84px;height:84px;transform:translate(-50%,-50%);top:50%;transition:top .12s linear}
+#llenado{width:min(60vw,300px);height:18px;border:3px solid var(--mid);border-radius:12px;background:#fff;overflow:hidden}
+#llenado i{display:block;height:100%;width:0;background:var(--min);transition:width .1s}
+/* horizontal con poca altura (móvil) */
+@media (max-height:520px){
+  .barra{padding:6px 14px}.barra h2{font-size:20px}.redondo{width:42px;height:42px}
+  .cont{gap:8px;padding-top:2px}
+  .escena .pj,#oEsc .pj,#eEsc .pj{width:70px!important;height:70px!important}
+  .consigna{font-size:20px;min-height:0}.fb{font-size:15px;min-height:20px}
+  #tambor{width:150px}.flecha{width:90px;height:90px;font-size:40px}
+  #casa{width:min(100%,calc((100vh - 120px)*2))}
+  #arriba #hola{display:none}
+  .spot .accion{font-size:0;padding:3px 5px;gap:0}.spot .accion .ic{width:14px;height:14px;margin:0}
+  .spot.nueva .accion{font-size:11px}
+}
 #nueva{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);transition:transform .35s;background:#fff;border:3px solid var(--mid);border-radius:22px;box-shadow:0 4px 0 var(--mid);padding:10px 12px 10px 18px;display:flex;gap:14px;align-items:center;font-weight:800;z-index:70}
 #nueva.on{transform:translate(-50%,0)}
 #nueva .btn{padding:8px 18px;font-size:16px}
@@ -130,29 +169,28 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 
 <!-- INICIO -->
 <section class="scr on" id="s-inicio">
-  <div class="barra"><h2>Music Animals</h2><button class="redondo" id="bAjustes" aria-label="Ajustes">⚙️</button></div>
+  <div class="barra"><h2>Music Animals</h2><button class="redondo" id="bAjustes" aria-label="Ajustes"></button></div>
   <div class="cont">
-    <div id="hola"><div class="pj" id="holaPj"></div><div class="bocadillo" id="holaTxt"></div></div>
-    <div class="semana" id="semana"></div>
-    <div id="grid"></div>
+    <div id="arriba"><div id="hola"><div class="pj" id="holaPj"></div><div class="bocadillo" id="holaTxt"></div></div><div class="semana" id="semana"></div></div>
+    <div id="casaWrap"><div id="casa"></div></div>
     <div class="ver" id="ver"></div>
   </div>
 </section>
 
 <!-- JUEGO (contenedor común) -->
 <section class="scr" id="s-juego">
-  <div class="barra"><button class="redondo" id="bSalir" aria-label="Salir">✕</button><h2 id="jTit"></h2><div class="prog" id="jProg"></div></div>
+  <div class="barra"><button class="redondo" id="bSalir" aria-label="Salir"></button><h2 id="jTit"></h2><div class="prog" id="jProg"></div></div>
   <div class="cont" id="jCont"></div>
 </section>
 
 <!-- AJUSTES -->
 <section class="scr" id="s-ajustes">
-  <div class="barra"><button class="redondo" id="bVolverAj" aria-label="Volver">←</button><h2>Ajustes</h2></div>
+  <div class="barra"><button class="redondo" id="bVolverAj" aria-label="Volver"></button><h2>Ajustes</h2></div>
   <div class="cont">
     <div class="fila"><div>Micrófono<small>Para escuchar el piano, las palmas y la voz</small></div><div><span class="est" id="ajMic"></span> <button class="btn sec" id="bAjMic">Probar</button></div></div>
     <div class="fila"><div>Teclado MIDI<small>Chrome en el Mac o la app Web MIDI Browser</small></div><div><span class="est" id="ajMidi"></span> <button class="btn sec" id="bAjMidi">Conectar</button></div></div>
     <div class="fila"><div>Guardado en la nube<small id="ajSyncTxt"></small></div><span class="est" id="ajSync"></span></div>
-    <div class="fila"><div>Versión <span id="ajVer"></span><small id="ajVerTxt">Buscá si hay una versión nueva</small></div><button class="btn" id="bActualizar">🔄 Actualizar</button></div>
+    <div class="fila"><div>Versión <span id="ajVer"></span><small id="ajVerTxt">Buscá si hay una versión nueva</small></div><button class="btn" id="bActualizar">Actualizar</button></div>
     <div class="fila"><div>Conocer a todos<small>Solo para probar</small></div><button class="btn sec" id="bTodos">Conocer</button></div>
     <div class="fila"><div>Dormirlos otra vez<small>Para probar los despertares de hoy</small></div><button class="btn sec" id="bDormir">Dormir</button></div>
     <div class="fila"><div>Borrar progreso<small>Empieza de cero en este dispositivo</small></div><button class="btn sec" id="bReset">Borrar</button></div>
@@ -162,11 +200,11 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 <div class="velo" id="velo"><div class="modal" id="modal"></div></div>
 <div id="nivel"><i></i></div>
 <div id="toast"></div>
-<div id="nueva"><span>✨ ¡Hay una versión nueva!</span><button class="btn" id="bNueva">Actualizar</button></div>
+<div id="nueva"><span>¡Hay una versión nueva!</span><button class="btn" id="bNueva">Actualizar</button></div>
 
 <script>
 'use strict';
-const APP_VERSION='0.3.0';
+const APP_VERSION='0.4.0';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -175,15 +213,38 @@ const PJ=[
  {id:'dominic',nota:'DO',nombre:'Dominic',color:'#E53935',juego:'escondite',jn:'El escondite'},
  {id:'renata',nota:'RE',nombre:'Renata',color:'#FB8C00',juego:'eco',jn:'Eco rítmico'},
  {id:'miranda',nota:'MI',nombre:'Miranda',color:'#FDD835',juego:'subebaja',jn:'¿Sube o baja?'},
- {id:'fanny',nota:'FA',nombre:'Fanny Bunny',color:'#7CB342',juego:null,jn:'Crea canciones'},
- {id:'marisol',nota:'SOL',nombre:'MariSOL',color:'#26A69A',juego:null,jn:'Canta'},
+ {id:'fanny',nota:'FA',nombre:'Fanny Bunny',color:'#7CB342',juego:'crear',jn:'Inventá melodías'},
+ {id:'marisol',nota:'SOL',nombre:'MariSOL',color:'#26A69A',juego:'canto',jn:'Cantale a MariSOL'},
  {id:'lautaro',nota:'LA',nombre:'Lautaro',color:'#7E57C2',juego:null,jn:'Lee mapas'},
- {id:'simon',nota:'SI',nombre:'Simón',color:'#EC407A',juego:null,jn:'Simón dice'},
+ {id:'simon',nota:'SI',nombre:'Simón',color:'#EC407A',juego:'simondice',jn:'Simón dice'},
 ];
 const pjNota=n=>PJ.find(p=>p.nota===n);
 const pjId=id=>PJ.find(p=>p.id===id);
 // Quién se despierta al completar cada juego
-const DESPIERTA={escondite:'renata',eco:'miranda',subebaja:'fanny'};
+const DESPIERTA={escondite:'renata',eco:'miranda',subebaja:'fanny',crear:'marisol',canto:'simon',simondice:'lautaro'};
+
+/* ============ ICONOS (SVG propios, estilo de la app) ============ */
+const IC=(()=>{
+  const S='stroke="#22243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  const w=(c,vb='0 0 24 24')=>'<svg class="ic" viewBox="'+vb+'" aria-hidden="true">'+c+'</svg>';
+  let g='';for(let i=0;i<8;i++){const a=i*Math.PI/4;g+='<rect x="10.3" y="1.6" width="3.4" height="5" rx="1.2" fill="#F4B942" '+S+' transform="rotate('+(i*45)+' 12 12)"/>';}
+  const cara=(boca,ojos='<circle cx="9" cy="10" r="1.3" fill="#22243A"/><circle cx="15" cy="10" r="1.3" fill="#22243A"/>',col='#F4B942')=>w('<circle cx="12" cy="12" r="9.5" fill="'+col+'" '+S+'/>'+ojos+boca);
+  return{
+    ajustes:w(g+'<circle cx="12" cy="12" r="6.6" fill="#F4B942" '+S+'/><circle cx="12" cy="12" r="2.6" fill="#fff" '+S+'/>'),
+    cerrar:w('<path d="M6 6l12 12M18 6L6 18" fill="none" '+S+' stroke-width="3"/>'),
+    volver:w('<path d="M14.5 5L7.5 12l7 7" fill="none" '+S+' stroke-width="3"/>'),
+    otra:w('<path d="M19 12a7 7 0 1 1-2.1-5" fill="none" '+S+'/><path d="M19 4.5v4.5h-4.5" fill="none" '+S+'/>'),
+    pista:w('<path d="M12 3a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8V17h5v-1.3c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z" fill="#F4B942" '+S+'/><path d="M9.8 20h4.4" '+S+'/>'),
+    sol:w('<g '+S+'>'+[0,45,90,135,180,225,270,315].map(a=>'<path d="M12 1.8v2.6" transform="rotate('+a+' 12 12)"/>').join('')+'</g><circle cx="12" cy="12" r="5.6" fill="#F4B942" '+S+'/>'),
+    play:w('<path d="M8 5.5l11 6.5-11 6.5z" fill="#fff" '+S+'/>'),
+    nube:w('<path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z" fill="#fff" '+S+'/>'),
+    estrella:w('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="#F4B942" '+S+'/>'),
+    genial:cara('<path d="M7.5 13.5q4.5 5 9 0z" fill="#fff" '+S+'/>'),
+    bien:cara('<path d="M8.5 14.5q3.5 2.5 7 0" fill="none" '+S+'/>','<circle cx="9" cy="10" r="1.3" fill="#22243A"/><circle cx="15" cy="10" r="1.3" fill="#22243A"/>','#55B9A5'),
+    dificil:cara('<path d="M8.5 16q3.5-2.5 7 0" fill="none" '+S+'/>','<circle cx="9" cy="10" r="1.3" fill="#22243A"/><circle cx="15" cy="10" r="1.3" fill="#22243A"/>','#EE6658'),
+    mic:w('<rect x="9" y="3" width="6" height="11" rx="3" fill="#F4B942" '+S+'/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" '+S+'/>'),
+  };
+})();
 
 /* ============ UTIL ============ */
 const $=id=>document.getElementById(id);
@@ -276,6 +337,7 @@ const A={
 /* ============ ENTRADAS: teclado pantalla, MIDI, micro ============ */
 const Entrada={
   juego:null,
+  pitch(f){if(this.juego&&this.juego.onPitch)this.juego.onPitch(f);},
   nota(n,src){if(this.juego&&this.juego.onNota)this.juego.onNota(n,src);},
   golpe(t,src){if(this.juego&&this.juego.onGolpe)this.juego.onGolpe(t,src);},
 };
@@ -313,8 +375,8 @@ const Mic={
     if(ataque&&!ignora&&ahora-this.ultGolpe>110){this.ultGolpe=ahora;Entrada.golpe(ahora,'micro');}
     if(ataque){this.silencio=true;this.cuenta=0;}
     this.media=this.media*.9+rms*.1;
-    if(rms<this.UMBRAL||ignora){if(rms<this.UMBRAL){this.silencio=true;this.reportada=-1;}this.cuenta=0;this.ultima=-1;}
-    else{const f=acf(b,A.ac.sampleRate);
+    if(rms<this.UMBRAL||ignora){if(rms<this.UMBRAL){this.silencio=true;this.reportada=-1;}this.cuenta=0;this.ultima=-1;Entrada.pitch(0);}
+    else{const f=acf(b,A.ac.sampleRate);Entrada.pitch(f>0?f:0);
       if(f>0){const n=Math.round(69+12*Math.log2(f/440));
         if(n===this.ultima)this.cuenta++;else{this.ultima=n;this.cuenta=1;}
         if(this.cuenta===3&&(this.silencio||n!==this.reportada)&&n>=36&&n<=96){this.silencio=false;this.reportada=n;Entrada.nota(n,'micro');}}}
@@ -356,23 +418,25 @@ function teclado(el,{desde=60,hasta=83,etiquetas=true,colores=true}={}){
 /* ============ PANTALLAS ============ */
 function ir(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);}
 // Mini juego para despertar a cada personaje; cambia según el día
-const DESPERTAR={dominic:['escondite','oido'],renata:['eco','pulso'],miranda:['subebaja','quien'],fanny:['crear']};
+const DESPERTAR={dominic:['escondite','oido'],renata:['eco','pulso'],miranda:['subebaja','quien'],fanny:['crear'],marisol:['canto'],simon:['simondice']};
 function varianteHoy(id){const v=DESPERTAR[id];if(!v)return null;const d=Math.floor(Date.now()/864e5);const k=PJ.findIndex(p=>p.id===id);
   let x=v[(d+k)%v.length];if(x==='quien'&&conocidasNotas().length<2)x=v[0];return x;}
 function conocidasNotas(){return PJ.filter(p=>E.despiertos.includes(p.id)).map(p=>p.nota);}
 const despiertoHoy=id=>E.hoy.despiertos.includes(id);
+// Posición de la cama de cada personaje en la casa (% del ancho; base en % desde abajo)
+const CAMAS={dominic:[8.3,15],renata:[22,15],miranda:[35.8,16],fanny:[48.8,14],marisol:[62,14],lautaro:[76.2,15],simon:[92.3,15]};
 function pintarInicio(){
   normalizar();
-  const g=$('grid');g.innerHTML='';
+  const g=$('casa');g.innerHTML='';
   PJ.forEach(p=>{
-    const conoce=E.despiertos.includes(p.id),desp=conoce&&despiertoHoy(p.id),c=document.createElement('button');
-    c.className='carta'+(!conoce?' nueva':desp?'':' dormida');
-    c.appendChild(pjEl(p,110,false,!conoce?'feliz':desp?'3d':'duerme'));
-    c.insertAdjacentHTML('beforeend','<div class="nom">'+(conoce?p.nombre:'???')+'</div><span class="chip" style="background:'+(conoce?p.color:'#aaa')+'">'+(conoce?p.nota:'?')+'</span>'+
-      (!conoce?'<div class="jue">Por conocer</div>':desp?'<div class="accion">'+(p.juego?'▶ '+p.jn:'Pronto')+'</div>':'<div class="accion">☀️ Despertar</div>'));
+    const conoce=E.despiertos.includes(p.id),desp=conoce&&despiertoHoy(p.id),[x,y]=CAMAS[p.id];
+    const c=document.createElement('button');c.className='spot '+(!conoce?'nueva':desp?'despierta':'dormida');
+    c.style.left=x+'%';c.style.bottom=(desp?3:y-9)+'%';c.style.width=(desp?11.5:!conoce?8:12.5)+'%';
+    const el=pjEl(p,100,false,!conoce?'feliz':desp?'3d':'duerme');el.style.width='100%';el.style.height='auto';c.appendChild(el);
+    c.insertAdjacentHTML('beforeend','<div class="accion">'+(!conoce?'?':desp?(p.juego?IC.play+p.nombre.split(' ')[0]:'Pronto'):IC.sol+'Despertar')+'</div>');
     c.onclick=()=>{A.ctx();
       if(!conoce){toast('Todavía no conocés a este amigo. ¡Jugá con los demás y aparecerá!');return;}
-      if(!desp){const v=varianteHoy(p.id);if(!v){toast(p.nombre+' se despierta solito por ahora');E.hoy.despiertos.push(p.id);guardar();pintarInicio();return;}empezar(v,{mini:true,pj:p.id});return;}
+      if(!desp){const v=varianteHoy(p.id);if(!v){toast(p.nombre+' se despierta solito por ahora');E.hoy.despiertos.push(p.id);guardar();pintarInicio();setTimeout(avisosPendientes,300);return;}empezar(v,{mini:true,pj:p.id});return;}
       if(!p.juego){toast('El juego de '+p.nombre+' llega pronto');return;}empezar(p.juego);};
     g.appendChild(c);
   });
@@ -380,12 +444,12 @@ function pintarInicio(){
   const con=PJ.filter(p=>E.despiertos.includes(p.id)),dsp=con.filter(p=>despiertoHoy(p.id)),falta=con.length-dsp.length;
   const quien=dsp.length?dsp[dsp.length-1]:PJ[0];
   const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(quien,96,false,dsp.length?'feliz':'duerme'));
-  $('holaTxt').textContent=!dsp.length?'Shhh… ¡están todos dormidos! Tocá a uno para despertarlo con música ☀️':
+  $('holaTxt').textContent=!dsp.length?'Shhh… ¡están todos dormidos! Tocá a uno para despertarlo con música.':
     falta?'¡Buenos días, '+CONFIG.NOMBRE+'! Faltan '+falta+' por despertar.':'¡Toda la banda despierta! ¿A qué jugamos?';
   // semana
   const sem=$('semana');sem.innerHTML='';const hoy=new Date();const lun=new Date(hoy);lun.setDate(hoy.getDate()-((hoy.getDay()+6)%7));
   ['L','M','X','J','V','S','D'].forEach((l,i)=>{const d=new Date(lun);d.setDate(lun.getDate()+i);const ds=d.toLocaleDateString('sv');
-    const x=document.createElement('div');x.className='dia'+(E.dias.includes(ds)?' sol':'')+(ds===hoyStr()?' hoy':'');x.innerHTML='<b>'+(E.dias.includes(ds)?'☀️':'')+'</b>'+l;sem.appendChild(x);});
+    const x=document.createElement('div');x.className='dia'+(E.dias.includes(ds)?' sol':'')+(ds===hoyStr()?' hoy':'');x.innerHTML='<b>'+(E.dias.includes(ds)?IC.sol:'')+'</b>'+l;sem.appendChild(x);});
   $('ver').textContent='v'+APP_VERSION;
 }
 function avisosPendientes(){
@@ -400,7 +464,7 @@ function avisosPendientes(){
     E.hoy.premio=true;if(!E.dias.includes(hoyStr()))E.dias.push(hoyStr());guardar();pintarInicio();
     const fila=document.createElement('div');fila.style.cssText='display:flex;gap:4px;flex-wrap:wrap;justify-content:center';
     PJ.filter(p=>con.includes(p.id)).forEach(p=>fila.appendChild(pjEl(p,con.length>4?70:90,false,'festejo')));
-    modal([fila],'¡Buenos días, banda!','Despertaste a todos. Ganaste el ☀️ de hoy.',[{t:'¡A jugar!',f:cerrarModal}]);
+    modal([fila],'¡Buenos días, banda!','Despertaste a todos. Ganaste el sol de hoy.',[{t:'¡A jugar!',f:cerrarModal}]);
     [60,64,67,72,76,79,84].forEach((n,i)=>A.nota(n,{cuando:i*.09,dur:.5,vel:.45}));
   }
 }
@@ -443,7 +507,7 @@ function terminar(){
   guardar();
   const p=pjId(def.pj);A.acierto();
   const caras=document.createElement('div');caras.className='caras';
-  [['😄','genial'],['🙂','bien'],['😕','difícil']].forEach(([e,v])=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{ses.animo=v;caras.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};caras.appendChild(b);});
+  [[IC.genial,'genial'],[IC.bien,'bien'],[IC.dificil,'difícil']].forEach(([e,v])=>{const b=document.createElement('button');b.innerHTML=e;b.setAttribute('aria-label',v);b.onclick=()=>{ses.animo=v;caras.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};caras.appendChild(b);});
   const pre=document.createElement('div');pre.style.fontWeight='700';pre.textContent='¿Cómo te fue?';
   const resumen=def.resumen(J);
   modal([pjEl(p,150,false,'festejo')],'¡Lo lograste!',resumen,[{t:'Volver',f:()=>{encolar(ses);cerrarModal();Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);}}]);
@@ -455,7 +519,7 @@ const Escondite={
   titulo:'El escondite',pj:'dominic',rondas:5,
   iniciar(J){
     const c=$('jCont');
-    c.innerHTML='<div class="escena" id="eEsc"></div><div class="consigna" id="eCon"></div><div class="fb" id="eFb"></div><div id="eKb"></div><button class="btn sec" id="ePista">💡 Pista</button>';
+    c.innerHTML='<div class="escena" id="eEsc"></div><div class="consigna" id="eCon"></div><div class="fb" id="eFb"></div><div id="eKb"></div><button class="btn sec" id="ePista">Pista</button>';
     // Se buscan las notas de los personajes despiertos (DO, luego RE, MI...)
     this.pool=conocidasNotas().slice(0,3);
     this.kb=teclado($('eKb'),{desde:48,hasta:71,etiquetas:false,colores:false});
@@ -501,7 +565,7 @@ const PATRONES=[[1,1,1,1],[1,1,2],[2,1,1],[1,.5,.5,1,1],[.5,.5,1,.5,.5,1],[1,1,.
 const Eco={
   titulo:'Eco rítmico',pj:'renata',rondas:5,BPM:92,
   iniciar(J){
-    $('jCont').innerHTML='<div class="escena" id="rEsc"></div><div class="consigna" id="rCon"></div><div class="patron" id="rPat"></div><button id="tambor" class="apagado">¡PUM!</button><div class="fb" id="rFb"></div><div style="display:flex;gap:10px"><button class="btn sec" id="rOtra">🔁 Escuchar otra vez</button></div><small style="opacity:.6;text-align:center">Tocá el tambor'+(E.prefs.micro?', aplaudí':'')+' o cualquier tecla del piano MIDI</small>';
+    $('jCont').innerHTML='<div class="escena" id="rEsc"></div><div class="consigna" id="rCon"></div><div class="patron" id="rPat"></div><button id="tambor" class="apagado">¡PUM!</button><div class="fb" id="rFb"></div><div style="display:flex;gap:10px"><button class="btn sec" id="rOtra">Escuchar otra vez</button></div><small style="opacity:.6;text-align:center">Tocá el tambor'+(E.prefs.micro?', aplaudí':'')+' o cualquier tecla del piano MIDI</small>';
     $('rEsc').appendChild(pjEl(pjId('renata'),130));
     const t=$('tambor');t.onpointerdown=e=>{e.preventDefault();A.golpe();anima(t,'golpe');setTimeout(()=>t.classList.remove('golpe'),90);Entrada.golpe(performance.now(),'pantalla');};
     $('rOtra').onclick=()=>{if(!this.escuchando&&!this.sonando){J.pistas++;this.tocar();}};
@@ -554,7 +618,7 @@ const SALTOS=[12,9,7,5,4,3,2];
 const SubeBaja={
   titulo:'¿Sube o baja?',pj:'miranda',rondas:6,micro:false,
   iniciar(J){
-    $('jCont').innerHTML='<div class="consigna" id="mCon">Escuchá a Miranda…</div><div style="display:flex;align-items:center;gap:30px"><div id="miraEsc"></div><div class="flechas" style="flex-direction:column"><button class="flecha" id="mSube">⬆️</button><button class="flecha" id="mBaja">⬇️</button></div></div><div class="fb" id="mFb"></div><button class="btn sec" id="mOtra">🔁 Otra vez</button>';
+    $('jCont').innerHTML='<div class="consigna" id="mCon">Escuchá a Miranda…</div><div style="display:flex;align-items:center;gap:30px"><div id="miraEsc"></div><div class="flechas" style="flex-direction:column"><button class="flecha" id="mSube">⬆️</button><button class="flecha" id="mBaja">⬇️</button></div></div><div class="fb" id="mFb"></div><button class="btn sec" id="mOtra">Otra vez</button>';
     $('miraEsc').appendChild(pjEl(pjId('miranda'),120,false,'escucha'));
     $('mSube').onclick=()=>this.resp(1);$('mBaja').onclick=()=>this.resp(-1);
     $('mOtra').onclick=()=>{if(!this.sonando){this.tocar();}};
@@ -584,7 +648,7 @@ const SubeBaja={
 const Oido={
   titulo:'Oí y tocá',pj:'dominic',rondas:5,
   iniciar(J){
-    $('jCont').innerHTML='<div class="escena" id="oEsc"></div><div class="consigna" id="oCon"></div><div class="fb" id="oFb"></div><div id="oKb"></div><button class="btn sec" id="oOtra">🔁 Otra vez</button>';
+    $('jCont').innerHTML='<div class="escena" id="oEsc"></div><div class="consigna" id="oCon"></div><div class="fb" id="oFb"></div><div id="oKb"></div><button class="btn sec" id="oOtra">Otra vez</button>';
     $('oEsc').appendChild(pjEl(pjId('dominic'),120,false,'escucha'));
     this.kb=teclado($('oKb'),{desde:60,hasta:71,etiquetas:false,colores:true});
     $('oOtra').onclick=()=>{if(!this.bloq){J.pistas++;A.nota(this.n);}};
@@ -650,7 +714,7 @@ const Pulso={
 const Quien={
   titulo:'¿Quién canta?',pj:'miranda',rondas:5,micro:false,
   iniciar(J){
-    $('jCont').innerHTML='<div class="consigna" id="qCon">Escuchá…</div><div class="opciones" id="qOp"></div><div class="fb" id="qFb"></div><button class="btn sec" id="qOtra">🔁 Otra vez</button>';
+    $('jCont').innerHTML='<div class="consigna" id="qCon">Escuchá…</div><div class="opciones" id="qOp"></div><div class="fb" id="qFb"></div><button class="btn sec" id="qOtra">Otra vez</button>';
     $('qOtra').onclick=()=>{if(!this.bloq)A.nota(this.n,{dur:1.2});};
     this.ronda();
   },
@@ -678,7 +742,7 @@ const Quien={
 
 /* ============ MINI: Inventá una melodía (Fanny) ============ */
 const Crear={
-  titulo:'Inventá una melodía',pj:'fanny',rondas:1,rondasMini:1,
+  titulo:'Inventá melodías',pj:'fanny',rondas:3,rondasMini:1,
   iniciar(J){
     $('jCont').innerHTML='<div class="escena" id="cEsc"></div><div class="consigna" id="cCon">Inventá una melodía de 5 notas para Fanny</div><div class="prog" id="cNotas"></div><div id="cKb"></div><div class="fb" id="cFb">No hay notas equivocadas: ¡todo vale!</div>';
     $('cEsc').appendChild(pjEl(pjId('fanny'),120,false,'piano'));
@@ -694,12 +758,96 @@ const Crear={
     await espera(this.mel.length*450+600);if(!this.ok())return;
     E.canciones.push({t:Date.now(),notas:this.mel.slice(),pj:'fanny'});
     cara($('cEsc').firstChild,'festejo');$('cFb').className='fb ok';$('cFb').textContent='¡Qué linda! Fanny la guardó en su libreta.';
-    J.aciertos=1;marcarRonda();setTimeout(()=>this.ok()&&terminar(),1200);
+    J.aciertos++;marcarRonda();setTimeout(()=>{if(!this.ok())return;if(J.ronda>=J.total)return terminar();this.mel=[];this.bloq=false;[...$('cNotas').children].forEach(x=>x.classList.remove('si'));$('cCon').textContent='¡Otra! Inventá una melodía nueva';cara($('cEsc').firstChild,'piano');$('cFb').className='fb';$('cFb').textContent='Probá empezar y terminar en DO.';},1400);
   },
   resumenMini(J){return 'Inventaste una melodía nueva.';},
-  resumen(J){return this.resumenMini(J);},
+  resumen(J){return 'Inventaste '+J.aciertos+' melodías. Están en la libreta de Fanny.';},
 };
-const JUEGOS={escondite:Escondite,eco:Eco,subebaja:SubeBaja,oido:Oido,pulso:Pulso,quien:Quien,crear:Crear};
+/* ============ JUEGO: Simón dice ============ */
+const SimonDice={
+  titulo:'Simón dice',pj:'simon',rondas:6,
+  iniciar(J){
+    $('jCont').innerHTML='<div class="escena" id="sEsc"></div><div class="consigna" id="sCon"></div><div class="prog" id="sSec"></div><div class="fb" id="sFb"></div><div id="sKb"></div><button class="btn sec" id="sOtra">Otra vez</button>';
+    $('sEsc').appendChild(pjEl(pjId('simon'),120,false,'feliz'));
+    this.kb=teclado($('sKb'),{desde:60,hasta:71,etiquetas:false,colores:true});
+    $('sOtra').onclick=()=>{if(this.escuchando){J.pistas++;this.tocar();}};
+    this.len=Math.min(6,(J.mini?2:3)+Math.min(2,J.st.nivel||0));this.ronda();
+  },
+  ronda(){
+    if(J.ronda>=J.total){J.st.nivel=Math.max(J.st.nivel||0,this.len-3);return terminar();}
+    const pool=conocidasNotas().filter(n=>!n.includes('#'));this.seq=[];for(let i=0;i<this.len;i++)this.seq.push(60+NOTAS.indexOf(azar(pool)));
+    this.err=0;$('sFb').textContent='';$('sFb').className='fb';this.tocar();
+  },
+  async tocar(){
+    if(!this.ok())return;this.escuchando=false;this.pos=0;cara($('sEsc').firstChild,'piano');$('sCon').textContent='Simón dice… escuchá';
+    $('sSec').innerHTML='<i></i>'.repeat(this.seq.length);await espera(500);
+    for(const n of this.seq){if(!this.ok())return;A.nota(n,{dur:.55});this.kb.ilumina(n);await espera(620);}
+    if(!this.ok())return;this.escuchando=true;cara($('sEsc').firstChild,'escucha');$('sCon').textContent='¡Ahora vos! Repetila';
+  },
+  onNota(n){
+    if(!this.ok()||!this.escuchando)return;
+    if(base(n)===base(this.seq[this.pos])){$('sSec').children[this.pos].classList.add('si');this.pos++;
+      if(this.pos>=this.seq.length){this.escuchando=false;J.aciertos++;marcarRonda();A.acierto();cara($('sEsc').firstChild,'festejo');
+        $('sFb').className='fb ok';$('sFb').textContent=azar(['¡Memoria de pingüino!','¡Exacto!','¡Simón está feliz!'])+(this.len<6?' Ahora una nota más.':'');this.len=Math.min(7,this.len+1);setTimeout(()=>this.ok()&&this.ronda(),1500);}
+    }else{
+      this.escuchando=false;this.err++;cara($('sEsc').firstChild,'ups');
+      if(this.err>=2){J.pistas++;marcarRonda();this.len=Math.max(2,this.len-1);$('sFb').textContent='¡Casi! Probemos una más corta.';setTimeout(()=>this.ok()&&this.ronda(),1500);}
+      else{$('sFb').textContent='¡Casi! Ibas por la nota '+(this.pos+1)+'. Escuchá otra vez.';setTimeout(()=>this.ok()&&this.tocar(),1200);}
+    }
+  },
+  resumenMini(J){return 'Repetiste '+J.aciertos+' melodías de Simón.';},
+  resumen(J){return 'Repetiste '+J.aciertos+' melodías. ¡Llegaste a '+(this.len-1)+' notas seguidas!';},
+};
+
+/* ============ JUEGO: Cantale a MariSOL ============ */
+const Canto={
+  titulo:'Cantale a MariSOL',pj:'marisol',rondas:5,micro:false,
+  async iniciar(J){
+    $('jCont').innerHTML='<div class="consigna" id="kCon">Escuchá a MariSOL…</div><div style="display:flex;gap:26px;align-items:center"><div id="afinador"><div class="banda" id="kBanda"></div></div><div style="display:flex;flex-direction:column;gap:12px;align-items:center"><div id="llenado"><i></i></div><div class="fb" id="kFb"></div><button class="btn sec" id="kOtra">Otra vez</button><button class="btn" id="kYa" style="display:none">¡La canté!</button></div></div>';
+    this.pjEl=pjEl(pjId('marisol'),84,false,'escucha');$('afinador').appendChild(this.pjEl);
+    $('kOtra').onclick=()=>{if(!this.bloq)this.tocar();};$('kYa').onclick=()=>this.acierto(true);
+    this.conMic=false;
+    try{await Mic.iniciar();this.conMic=true;}catch(e){this.conMic=false;}
+    if(!this.ok())return;
+    if(!this.conMic){$('kYa').style.display='';$('kFb').textContent='Sin micrófono: cantá con MariSOL y tocá «¡La canté!»';}
+    this.ronda();
+  },
+  ronda(){
+    if(J.ronda>=J.total)return terminar();
+    const pool=['DO','RE','MI','FA','SOL'];this.n=60+NOTAS.indexOf(azar(pool));this.dentro=0;this.bloq=false;this.fallos=0;
+    $('llenado').firstChild.style.width='0';$('kFb').className='fb';if(this.conMic)$('kFb').textContent='';this.tocar();
+  },
+  async tocar(){
+    if(!this.ok())return;this.cantando=false;cara(this.pjEl,'piano');this.pjEl.style.top='50%';$('kCon').textContent='Escuchá a MariSOL…';
+    A.nota(this.n,{dur:1.4});A.nota(this.n+12,{dur:1.4,vel:.25});await espera(1500);if(!this.ok())return;
+    this.cantando=true;this.tIni=performance.now();this.ult=performance.now();cara(this.pjEl,'escucha');$('kCon').textContent='¡Ahora cantala vos! Aaaaa…';
+    clearTimeout(this.tMax);this.tMax=setTimeout(()=>this.ok()&&this.cantando&&this.tiempo(),7000);
+  },
+  onPitch(f){
+    if(!this.ok()||!this.cantando||!this.conMic)return;
+    const ahora=performance.now(),dt=Math.min(100,ahora-this.ult);this.ult=ahora;
+    if(!f){return;}
+    let c=1200*Math.log2(f/(440*Math.pow(2,(this.n-69)/12)));c=((c%1200)+1800)%1200-600; // misma nota en cualquier octava
+    const y=50+Math.max(-45,Math.min(45,-c/300*45));this.pjEl.style.top=y+'%';
+    const ok=Math.abs(c)<65;$('kBanda').classList.toggle('on',ok);
+    if(ok){this.dentro+=dt;$('llenado').firstChild.style.width=Math.min(100,this.dentro/900*100)+'%';if(this.dentro>=900)this.acierto();}
+    else $('kFb').textContent=c>0?'Un poquito más grave…':'Un poquito más agudo…';
+  },
+  acierto(manual){
+    if(this.bloq||!this.ok())return;this.bloq=true;this.cantando=false;clearTimeout(this.tMax);
+    J.aciertos++;marcarRonda();A.acierto();cara(this.pjEl,'festejo');this.pjEl.style.top='50%';$('kBanda').classList.add('on');
+    $('kFb').className='fb ok';$('kFb').textContent=manual?'¡Bravo! Cantaste con MariSOL.':azar(['¡Afinadísima!','¡Igualita a MariSOL!','¡Qué voz!']);
+    setTimeout(()=>this.ok()&&this.ronda(),1600);
+  },
+  tiempo(){
+    this.cantando=false;this.fallos++;cara(this.pjEl,'piensa');
+    if(this.fallos>=2){J.pistas++;this.bloq=true;marcarRonda();$('kFb').textContent='¡Buen intento! Vamos con otra nota.';setTimeout(()=>this.ok()&&this.ronda(),1600);}
+    else{$('kFb').textContent='Escuchá otra vez y cantá largo, como un fantasma: uuuu…';setTimeout(()=>this.ok()&&this.tocar(),1500);}
+  },
+  resumenMini(J){return 'Cantaste '+J.aciertos+' notas con MariSOL.';},
+  resumen(J){return 'Cantaste '+J.aciertos+' notas afinadas con MariSOL.';},
+};
+const JUEGOS={escondite:Escondite,eco:Eco,subebaja:SubeBaja,oido:Oido,pulso:Pulso,quien:Quien,crear:Crear,simondice:SimonDice,canto:Canto};
 // cada juego sabe si su sesión sigue viva (evita temporizadores huérfanos)
 Object.values(JUEGOS).forEach(g=>{g.ok=function(){return !!(J&&J.vivo&&J.sid===this.sid);};});
 
@@ -739,6 +887,14 @@ $('bActualizar').onclick=async()=>{const v=await versionRemota();if(v&&v!==APP_V
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){comprobarVersion();if($('s-inicio').classList.contains('on'))pintarInicio();}});
 
 /* ============ ARRANQUE ============ */
+function ponerIconos(){
+  $('bAjustes').innerHTML=IC.ajustes;$('bSalir').innerHTML=IC.cerrar;$('bVolverAj').innerHTML=IC.volver;
+  $('bActualizar').innerHTML=IC.otra+'Actualizar';$('nueva').firstChild.innerHTML=IC.estrella+' ¡Hay una versión nueva!';
+}
+// botones "otra vez" y "pista" creados por los juegos: se decoran al vuelo
+new MutationObserver(()=>{document.querySelectorAll('#jCont button.btn:not([data-ic])').forEach(b=>{b.dataset.ic=1;const t=b.textContent;
+  if(/otra vez/i.test(t))b.innerHTML=IC.otra+t;else if(/pista/i.test(t))b.innerHTML=IC.pista+t;else if(/micr/i.test(t))b.innerHTML=IC.mic+t;});}).observe(document.body,{childList:true,subtree:true});
+ponerIconos();
 // Desbloqueo de audio en iOS al primer toque
 document.addEventListener('pointerdown',function un(){A.ctx();if(E.prefs.midi&&!Midi.acc&&navigator.requestMIDIAccess)Midi.conectar().catch(()=>{});document.removeEventListener('pointerdown',un);},{once:true});
 pintarInicio();bajarEstado();vaciar();setTimeout(comprobarVersion,1500);
