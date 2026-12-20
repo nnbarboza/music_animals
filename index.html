@@ -390,16 +390,41 @@ body.connav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   .pasos .paso b{display:none}
 }
 @media (max-height:520px){.panelU .puPj{display:none}.puInfo h3{font-size:20px}.vineta{min-height:0}.vpj .pj{width:120px!important;height:120px!important}}
+
+/* ===== v0.6.3 ajustes de inicio, barra y avatares ===== */
+@media (max-height:520px){#hola{display:none}}
+body.connav{padding-bottom:0}
+body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
+#s-inicio.on{height:100dvh;overflow:hidden;padding-bottom:0!important}
+#s-inicio .cont{flex:1;min-height:0;padding-bottom:calc(var(--navH,60px) + 10px)}
+#casaWrap{flex:1;min-height:0;width:100%;max-width:1200px;position:relative;display:flex;justify-content:center;align-items:flex-start;container-type:size}
+#casa{width:min(100cqw,200cqh);height:auto;aspect-ratio:2/1}
+#hola{position:absolute;left:2%;top:3%;z-index:3;max-width:44%;font-family:'Nunito Sans';font-weight:800;font-size:clamp(13px,1.5vw,17px);text-align:left;padding:8px 14px;border-width:2.5px;box-shadow:0 3px 0 var(--mid);width:auto}
+#hola:after{display:none}
+.panelU .puPj{width:64px!important;height:64px!important;overflow:visible}
+.panelU .puPj .pj{width:64px!important;height:64px!important}
+.panelU{min-height:0}
+#nav{padding:3px 8px calc(3px + env(safe-area-inset-bottom))!important;gap:2px}
+#nav button{font-size:11px!important;padding:2px!important;gap:0!important;max-width:110px!important;font-family:'Nunito Sans'!important;font-weight:800}
+#nav button .ic{width:26px!important;height:26px!important}
+.avatar{border-radius:50%;border:3px solid var(--mid);background:var(--c);overflow:hidden;display:grid;place-items:center;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar span{font-family:'Lilita One';color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.avBtn{padding:0;overflow:hidden;width:56px;height:56px}
+.ucard .avatar{margin:6px 0}
+.eligeColor{display:flex;gap:10px;justify-content:center}
+.eligeColor button{width:46px;height:46px;border-radius:50%;border:3px solid var(--mid)}
+.eligeColor button.sel{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--mid)}
 </style>
 </head>
 <body>
 
 <!-- INICIO -->
 <section class="scr on" id="s-inicio">
-  <div class="barra"><img class="logo" src="img/logo.webp" alt="Music Animals" onerror="this.outerHTML='<h2 class=&quot;logoTxt&quot;>Music Animals</h2>'"><div class="semana" id="semana"></div><button class="redondo" id="bAjustes" aria-label="Ajustes"></button></div>
+  <div class="barra"><img class="logo" src="img/logo.webp" alt="Music Animals" onerror="this.outerHTML='<h2 class=&quot;logoTxt&quot;>Music Animals</h2>'"><div class="semana" id="semana"></div><button class="redondo avBtn" id="bAjustes" aria-label="Perfil"></button></div>
   <div class="cont">
     <div class="panelU" id="panelU"></div>
-    <div id="casaWrap"><div id="hola"><div class="pj" id="holaPj"></div><div class="bocadillo" id="holaTxt"></div></div><div id="casa"></div></div>
+    <div id="casaWrap"><div id="casa"></div></div>
     <div class="ver" id="ver"></div>
   </div>
 </section>
@@ -447,7 +472,7 @@ body.connav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 
 <script>
 'use strict';
-const APP_VERSION='0.6.2';
+const APP_VERSION='0.6.3';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -679,7 +704,7 @@ function teclado(el,{desde=60,hasta=83,etiquetas=true,colores=true}={}){
 
 /* ============ PANTALLAS ============ */
 function ir(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);
-  const nav=$('nav');if(nav){const en=['s-inicio','s-camino','s-banda','s-estudio','s-perfil'].includes(id);nav.classList.toggle('on',en);document.body.classList.toggle('connav',en);
+  const nav=$('nav');if(nav){requestAnimationFrame(()=>document.documentElement.style.setProperty('--navH',nav.offsetHeight+'px'));const en=['s-inicio','s-camino','s-banda','s-estudio','s-perfil'].includes(id);nav.classList.toggle('on',en);document.body.classList.toggle('connav',en);
     nav.querySelectorAll('button').forEach(b=>b.classList.toggle('act',b.dataset.s===id));}}
 // Mini juego para despertar a cada personaje; cambia según el día
 function conocidasNotas(){return PJ.filter(p=>E.despiertos.includes(p.id)).map(p=>p.nota);}
@@ -704,8 +729,8 @@ function pintarInicio(){
   // saludo
   const con=PJ.filter(p=>E.despiertos.includes(p.id)),dsp=con.filter(p=>despiertoHoy(p.id)),falta=con.length-dsp.length;
   const quien=pjId(uActual().pj),sinConocer=PJ.length-con.length;
-  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(quien,62,false,despiertoHoy(quien.id)?'feliz':'duerme'));
-  $('holaTxt').textContent=!dsp.length?'Shhh… ¡todos duermen! Tocá a uno para despertarlo con música.':
+  const hola=document.createElement('div');hola.id='hola';hola.className='bocadillo';g.appendChild(hola);
+  hola.textContent=!dsp.length?'Shhh… ¡todos duermen! Tocá a uno para despertarlo con música.':
     falta?'¡Buenos días, '+(U?U.nombre:'')+'! '+(falta===1?'Falta 1':'Faltan '+falta)+' por despertar.':
     sinConocer?'¡Despertaste a todos! Con el ensayo de hoy vas a conocer a '+(sinConocer===1?'1 amigo más':sinConocer+' amigos más')+'.':'¡Toda la banda despierta! ¿Ensayamos?';
   // semana
@@ -1669,7 +1694,7 @@ function pintarPerfil(){
     '<p><b>Dónde le cuesta:</b> '+(dif.length?dif.join(', ')+'. Conviene repetirlo con calma, con vos al lado.':'nada que destacar por ahora.')+'</p>'+
     '<p><b>Para comentar con la profe:</b> canción de la unidad «'+u.cancion.titulo+'» '+(st.cancion?'aprendida':'en práctica ('+st.partes.filter(Boolean).length+'/'+u.cancion.partes.length+' partes)')+'. Notas que lee: '+E.prefs.clase.join(', ')+'.</p></div>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sec" id="bIrAjustes">'+IC.ajustes+' Ajustes</button><button class="btn sec" id="bCambiar">'+IC.volver+' Cambiar de usuario</button></div>';
-  $('pAv').appendChild(pjEl(pjId(U.pj||'dominic'),90,false,'feliz'));
+  $('pAv').appendChild(avatarEl(U,90));
   $('bIrAjustes').onclick=()=>{pintarAjustes();ir('s-ajustes');};
   $('bCambiar').onclick=()=>{guardar();U=null;localStorage.removeItem(LS_U);pintarQuien();ir('s-quien');};
 }
@@ -1722,6 +1747,14 @@ $('bActualizar').onclick=async()=>{const v=await versionRemota();if(v&&v!==APP_V
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){comprobarVersion();if($('s-inicio').classList.contains('on'))pintarInicio();}});
 
 /* ============ USUARIOS ============ */
+// avatar: dibujo propio en img/avatar/<id>.webp; si no hay, círculo con la inicial y su color
+const COLORES_AV=['#EE6658','#F4B942','#55B9A5','#7E57C2','#26A69A','#EC407A','#6C8BE0'];
+function colorAv(u){return /^#/.test(u.pj||'')?u.pj:COLORES_AV[[...u.id].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORES_AV.length];}
+function avatarEl(u,size){
+  const d=document.createElement('div');d.className='avatar';d.style.width=d.style.height=size+'px';d.style.setProperty('--c',colorAv(u));
+  const ini=()=>{d.innerHTML='<span style="font-size:'+Math.round(size*.45)+'px">'+(u.nombre||'?').charAt(0).toUpperCase()+'</span>';};
+  const im=new Image();im.alt=u.nombre;im.src='img/avatar/'+u.id+'.webp';im.onerror=ini;d.appendChild(im);return d;
+}
 // modo según el dispositivo: el móvil tendrá una versión reducida (v0.8)
 const MODO=matchMedia('(max-width:760px)').matches?'movil':'completo';document.body.dataset.modo=MODO;
 const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
@@ -1734,8 +1767,8 @@ async function cargarUsuarios(){
 async function pintarQuien(){
   const g=$('quienGrid');g.innerHTML='<div class="cargando">Cargando…</div>';
   const us=await cargarUsuarios();g.innerHTML='';
-  us.forEach(u=>{const b=document.createElement('button');b.className='ucard';const p=pjId(u.pj)||PJ[0];b.style.setProperty('--c',p.color);
-    b.appendChild(pjEl(p,150,false,'3d'));b.insertAdjacentHTML('beforeend','<b>'+u.nombre+'</b>'+(u.conPin?'<small>'+IC.candado+' con PIN</small>':''));
+  us.forEach(u=>{const b=document.createElement('button');b.className='ucard';b.style.setProperty('--c',colorAv(u));
+    b.appendChild(avatarEl(u,140));b.insertAdjacentHTML('beforeend','<b>'+u.nombre+'</b>'+(u.conPin?'<small>'+IC.candado+' con PIN</small>':''));
     b.onclick=()=>{A.ctx();elegirUsuario(u);};g.appendChild(b);});
   const n=document.createElement('button');n.className='ucard nuevo';n.innerHTML='<div class="mas">+</div><b>Nuevo</b>';n.onclick=nuevoUsuario;g.appendChild(n);
 }
@@ -1757,11 +1790,11 @@ function pedirPin(tit,fn){
   m.insertBefore(pad,m.lastChild);m.insertBefore(vis,pad);
 }
 function nuevoUsuario(){
-  let pj='dominic';const m=modal([],'Nuevo músico','',[{t:'Cancelar',sec:true,f:cerrarModal},{t:'Crear',f:crear}]);
+  let pj=COLORES_AV[0];const m=modal([],'Nuevo músico','',[{t:'Cancelar',sec:true,f:cerrarModal},{t:'Crear',f:crear}]);
   const f=document.createElement('div');f.className='altaU';
-  f.innerHTML='<input id="nuNom" maxlength="20" placeholder="Nombre" autocomplete="off"><div class="eligePj" id="nuPj"></div><input id="nuPin" maxlength="4" inputmode="numeric" placeholder="PIN de 4 números (opcional)">';
+  f.innerHTML='<input id="nuNom" maxlength="20" placeholder="Nombre" autocomplete="off"><small style="font-weight:800;opacity:.6">Elegí tu color</small><div class="eligeColor" id="nuPj"></div><input id="nuPin" maxlength="4" inputmode="numeric" placeholder="PIN de 4 números (opcional)">';
   m.insertBefore(f,m.lastChild);
-  PJ.forEach(p=>{const b=document.createElement('button');b.appendChild(pjEl(p,64,false,'feliz'));if(p.id===pj)b.classList.add('sel');b.onclick=()=>{pj=p.id;f.querySelectorAll('#nuPj button').forEach(x=>x.classList.toggle('sel',x===b));};$('nuPj').appendChild(b);});
+  COLORES_AV.forEach(c=>{const b=document.createElement('button');b.style.background=c;if(c===pj)b.classList.add('sel');b.onclick=()=>{pj=c;f.querySelectorAll('#nuPj button').forEach(x=>x.classList.toggle('sel',x===b));};$('nuPj').appendChild(b);});
   async function crear(){
     const nombre=$('nuNom').value.trim(),pin=$('nuPin').value.replace(/\D/g,'');
     if(!nombre){toast('Escribí un nombre');return;}if(pin&&pin.length!==4){toast('El PIN tiene que tener 4 números');return;}
@@ -1772,7 +1805,7 @@ function nuevoUsuario(){
   }
 }
 function entrar(u){
-  U=u;localStorage.setItem(LS_U,JSON.stringify(u));
+  U=u;localStorage.setItem(LS_U,JSON.stringify(u));const ab=$('bAjustes');ab.innerHTML='';ab.appendChild(avatarEl(u,52));ab.onclick=()=>irNav('s-perfil');
   E=lsJ(lsE(),null)||estadoNuevo();normalizar();asegurarConocidos();
   ir('s-inicio');pintarInicio();bajarEstado();vaciar();setTimeout(avisosPendientes,800);
 }
