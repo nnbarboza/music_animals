@@ -1,4 +1,4 @@
-# Music Animals · Metodología y rediseño (v0.6)
+# Music Animals · Metodología y rediseño (v0.6) · revisión 2
 
 > Para revisar antes de programar. Marcá lo que cambiarías.
 
@@ -41,21 +41,73 @@ Al completarla: viñeta de cómic de celebración, el personaje sube de nivel y 
 
 ---
 
-## 3. El ensayo del día (10–15 min)
+## 3. El ensayo del día (10–15 min): nunca igual
 
-Es el botón principal de la app. Gina toca **«Ensayo de hoy»** y la app la guía:
+Cada ensayo tiene **una columna fija y un bloque sorpresa** que va rotando, para que cada día pase algo distinto y aprenda algo de verdad.
 
-| Paso | Qué hace | Duración | Ejemplo en la unidad 3 |
-|---|---|---|---|
-| 1 · **Calentamiento** | Despierta a 2 o 3 personajes con mini juegos de unidades anteriores (repaso espaciado) | 2–3 min | Dominic: encontrar DO · Renata: eco rítmico |
-| 2 · **La historia** | 2 a 4 viñetas de cómic presentan la idea de hoy | 1 min | MariSOL quiere cantar pero solo conoce DO… Renata le enseña RE |
-| 3 · **Práctica** | El juego del concepto, con la dificultad adaptada | 3–4 min | ¿Sube o baja? con DO-RE-MI · Oí y tocá |
-| 4 · **Al piano** | La canción de la unidad por partes: escucha → toca un trozo → une los trozos → completa | 3–4 min | Bollitos calientes: «MI-RE-DO» × 2, después el medio |
-| 5 · **Creación** | Inventa algo con lo aprendido | 1–2 min | Fanny: inventá una melodía solo con DO-RE-MI |
-| 6 · **Cierre** | Ve qué consiguió hoy, dice cómo le fue y recibe su estrella | 30 s | «Hoy aprendiste RE y tocaste media canción» |
+| Paso | Qué hace | Duración |
+|---|---|---|
+| 1 · **Calentamiento** | Despierta a 2 o 3 personajes con mini juegos de lo ya visto (repaso espaciado) | 2–3 min |
+| 2 · **Lo nuevo de la unidad** | Una historia corta en viñetas y la práctica del concepto | 4–5 min |
+| 3 · **Bloque sorpresa** | Uno de los 6 tipos de la sección 3b, distinto cada día | 3–5 min |
+| 4 · **Al piano** | Un trozo de la canción de la unidad (escuchar → tocar → unir) | 3 min |
+| 5 · **Cierre** | Qué consiguió hoy, cómo le fue y su estrella | 30 s |
 
-- **Se puede parar en cualquier paso:** lo hecho cuenta igual.
-- **Sin papá:** si está en casa de la madre, con el móvil, hace un «ensayo sin piano» con calentamiento, historia y práctica de oído, ritmo y voz.
+- Si un día tiene más ganas, sigue con otro bloque sorpresa o se va a la casa a jugar libre.
+- Si tiene menos, se puede parar en cualquier paso y lo hecho cuenta igual.
+
+### 3b. Los 6 bloques sorpresa
+
+**🎧 1. Escucha: «El carnaval de los animales» (Saint-Saëns, 1886)**
+Es una obra clásica en la que cada movimiento es un animal, y encaja perfecto con la banda. Cada personaje «presenta» su pieza:
+
+| Personaje | Pieza |
+|---|---|
+| Renata | *Tortugas*: es el famoso cancán tocado lentísimo. ¿Lo reconocés? |
+| Miranda | *Acuario* |
+| Dominic | *Pianistas*: unos pianistas que practican escalas… ¡mal a propósito! |
+| Fanny | *Personajes de orejas largas* |
+| MariSOL | *Gallinas y gallos* |
+| Lautaro | *El cuco en lo profundo del bosque* |
+| Simón | *El cisne* |
+
+Con eso hay actividades como: ¿rápido o lento?, ¿qué instrumento suena?, marcar el pulso, dibujar lo que imagina o contar cuántas veces aparece el cuco. La música se escucha en YouTube o Spotify desde el mismo iPad; la app pone las preguntas y el juego.
+
+**📚 2. Teoría de bolsillo**
+Cápsulas de un minuto con un juego al final:
+- Por qué el piano se llama *piano*: viene de «pianoforte», suave y fuerte.
+- Qué es el pulso, el tempo (*allegro* y *adagio*) y la dinámica (*p* y *f*).
+- Las familias de instrumentos y el timbre.
+- Acorde mayor (alegre) y menor (triste).
+- La forma de una canción: estrofa y estribillo, A-B-A.
+- Las figuras con fracciones de pizza, los silencios y el compás.
+
+**🎸 3. Misión con un instrumento de casa**
+La app pone el reto y escucha con el micro cuando puede:
+- **Ukelele:** ¡sus 4 cuerdas son SOL-DO-MI-LA, o sea MariSOL, Dominic, Miranda y Lautaro! Hay afinador con el micro, el primer acorde (DO, con un solo dedo) y acompañar una canción.
+- **Melódica:** las mismas melodías del piano, pero soplando; trabajar fuerte y suave.
+- **Handpan:** improvisar con sus notas; preguntas y respuestas con papá.
+- **Batería electrónica:** patrones de Renata con los pads. Si tiene salida MIDI por USB, la app puede leer los golpes; lo probamos.
+
+**🎛️ 4. Misión GarageBand**
+Tarjetas con pasos cortos y una captura de referencia:
+- armar una base con *Live Loops* y tocar encima;
+- grabar su voz y ponerle efectos;
+- hacer la canción de la banda;
+- usar la batería inteligente y elegir estilo y bateristas.
+
+El resultado se graba y queda en su perfil como «producción».
+
+**🧪 5. Laboratorio (dentro de la app)**
+- **Caja de ritmos de animales:** un secuenciador de 8 pasos donde cada animal es un sonido.
+- **Sintetizador:** cambiar el sonido (onda, eco) y explorar.
+- **Grabadora:** cantar, grabarse y escucharse al revés o más rápido.
+- **Componer:** la melodía de Fanny, ahora con ritmo.
+
+**🎤 6. Dúo con papá**
+- **Pregunta y respuesta:** vos tocás una frase en la guitarra y ella responde.
+- **Acompañamiento:** ella toca la melodía y la app te muestra los acordes.
+- **La banda:** ella en la batería electrónica y vos en la guitarra, con un objetivo para cada uno.
 
 ---
 
@@ -76,7 +128,7 @@ Es el botón principal de la app. Gina toca **«Ensayo de hoy»** y la app la gu
 
 3. **Cancionero:** las canciones aprendidas, para volver a tocarlas, más las melodías que inventó.
 4. **Semana:** la tira de soles que ya existe.
-5. **Para papá** (con PIN): ensayos por semana, en qué se traba cada habilidad, qué conviene repasar y qué le podés comentar a la profe.
+5. **Mi perfil:** su avatar, logros, producciones de GarageBand, grabaciones y melodías inventadas. Al final hay un apartado **«Notas para papá»**: qué practicó, dónde se traba y qué le podés comentar a la profe, sin PIN.
 
 ---
 
@@ -107,13 +159,13 @@ Es el botón principal de la app. Gina toca **«Ensayo de hoy»** y la app la gu
 
 ### Pantallas
 1. **Inicio:** la casa con el ritual de despertar, y arriba un panel con la unidad actual, la barra de progreso y el botón grande **«Ensayo de hoy»**.
-2. **Ensayo:** los 6 pasos, con un indicador de en qué paso va.
+2. **Ensayo:** los 5 pasos, con un indicador de en qué paso va.
 3. **Mi camino:** el mapa de la temporada.
 4. **Mi banda:** los personajes y sus niveles.
-5. **Cancionero.**
-6. **Para papá y ajustes.**
+5. **Estudio:** el laboratorio, el cancionero y las misiones de instrumentos y GarageBand para jugar libremente.
+6. **Perfil:** sus cosas, las notas para papá y los ajustes.
 
-La navegación es una barra inferior con 4 iconos: Casa · Camino · Banda · Canciones.
+La navegación es una barra inferior con 5 iconos: Casa · Camino · Banda · Estudio · Perfil.
 
 ### Móvil
 Vertical y con su propia distribución: el «ensayo sin piano» y los juegos de oído, ritmo y voz. Los juegos de teclado completo quedan solo para el iPad.
@@ -128,11 +180,13 @@ Vertical y con su propia distribución: el «ensayo sin piano» y los juegos de 
 ---
 
 ## 7. Orden de trabajo
-1. **v0.6 · Estructura:** contenido en `content/*.json`, motor del ensayo, mapa, banda con niveles, nuevo marco de juego y unidades 1 a 3 jugables.
-2. **v0.7:** unidades 4 a 6, cancionero, canción por partes con detección y pantalla para papá.
-3. **v0.8:** modo móvil y modo dúo.
+1. **v0.6 · Estructura y UI:** contenido en `content/*.json`, motor del ensayo, nueva UI con barra inferior, mapa, banda con niveles, unidades 1 y 2 completas y los primeros bloques sorpresa (escucha del Carnaval, teoría de bolsillo, laboratorio con la caja de ritmos).
+2. **v0.7:** unidades 3 y 4, la canción al piano por partes, misiones de ukelele (con afinador) y melódica, y el perfil con las notas para papá.
+3. **v0.8:** unidades 5 y 6, misiones GarageBand, dúo con papá, batería electrónica por MIDI y modo móvil.
 
-## Preguntas para cerrar
-1. ¿Te parece bien el ritmo de unas 2 semanas por unidad, o lo hacemos más rápido?
-2. ¿Querés PIN en la pantalla para papá, o alcanza con mantener pulsado un botón escondido?
-3. Las viñetas de la historia: ¿las hacemos en 2D cómic, como los libros?
+## Decisiones tomadas
+- **Ritmo:** unas 2 semanas por unidad, con un bloque sorpresa distinto cada día.
+- **Papá:** dentro del perfil, sin PIN.
+- **Usuario:** solo Gina. Si algún día lo usa una amiga, se agrega otro usuario.
+- **Viñetas:** en 2D cómic, como los libros.
+- **Uso:** personal, no comercial.
