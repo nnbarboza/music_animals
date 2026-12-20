@@ -109,7 +109,8 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 .modal{background:var(--pap);border:4px solid var(--mid);border-radius:28px;padding:26px;max-width:480px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .modal .pj{width:150px;height:150px}
 .caras{display:flex;gap:14px}
-.caras button{font-size:40px;background:#fff;border:3px solid var(--mid);border-radius:20px;width:76px;height:76px}
+.caras{justify-content:center}
+.caras button{background:#fff;border:3px solid var(--mid);border-radius:50%;width:76px;height:76px;padding:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .caras button.sel{background:var(--ele)}
 /* ajustes */
 .fila{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:3px solid var(--mid);border-radius:18px;padding:14px 16px;width:100%;max-width:640px}
@@ -126,7 +127,31 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 .spot .accion .icj{width:1.6em;height:1.6em;margin:-4px 0}
 .barra h2 .icj{width:40px;height:40px;vertical-align:-10px}
 .btn .ic{margin-right:4px}
-.caras .ic{width:56px;height:56px}
+.caras .ic{width:100%;height:100%;margin:0;vertical-align:0}
+/* v0.7: siguiente, cómo se juega, tarjeta final, piano real, laboratorio, spotify */
+#jSig{display:none;position:fixed;right:22px;bottom:22px;z-index:30;box-shadow:0 6px 0 var(--mid),0 8px 24px rgba(0,0,0,.18);animation:aparece .35s}
+#jSig.on{display:inline-flex}
+@keyframes aparece{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.redondo.ayuda{font:800 26px/1 inherit;margin-left:auto}
+ol.como{text-align:left;margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;font-size:19px;line-height:1.35;max-width:520px}
+.modal ol.como{font-size:17px}
+.kb.oculto{display:none}
+.modoPiano{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;background:#fff;border:3px dashed var(--mid);border-radius:18px;padding:12px 16px;font-size:17px}
+.modoPiano .btn{padding:8px 14px;font-size:15px}
+.mpUlt b{font-size:22px}
+.tf{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.tfTxt{font-size:20px;margin:0;max-width:520px}
+.tfEst{display:flex;gap:6px}.tfEst .ic{width:38px;height:38px}.tfEst .e0{width:38px;height:38px;border-radius:50%;background:#0001;display:inline-block}
+.tfBot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.timbres .op{font-family:inherit;padding:8px 14px}
+.timbres{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.labUlt{min-height:40px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}
+.labUlt span{color:#fff;font-weight:800;border-radius:10px;padding:4px 8px;font-size:15px}
+.spfy{width:100%;max-width:560px}.spfy iframe{border-radius:14px;display:block}
+.spotVacio{background:#fff;border:3px dashed var(--mid);border-radius:18px;padding:14px 16px;max-width:560px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.spotVacio p{margin:0;font-size:15px}
+.spotPeg{display:flex;gap:8px;width:100%}.spotPeg input{flex:1;font:inherit;font-size:15px;padding:10px;border:3px solid var(--mid);border-radius:12px;min-width:0}.spotPeg input.mal{border-color:var(--cor)}
+.lnk{background:none;border:0;text-decoration:underline;opacity:.6;font:inherit;font-size:14px}
 /* casa */
 #casaWrap{width:100%;display:flex;justify-content:center}
 #casa{position:relative;width:min(100%,calc((100vh - 190px)*2));aspect-ratio:2/1;border:3px solid var(--mid);border-radius:22px;overflow:hidden;background:#F2D9B8 url(img/casa.webp) center/cover no-repeat;box-shadow:0 5px 0 var(--mid)}
@@ -425,7 +450,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
   <div class="cont">
     <div class="panelU" id="panelU"></div>
     <div id="casaWrap"><div id="casa"></div></div>
-    <div class="ver" id="ver"></div>
+    <div class="ver" id="ver"></div><div class="ver">Sonido de piano: Salamander Grand Piano, Alexander Holm (CC BY 3.0)</div>
   </div>
 </section>
 
@@ -443,7 +468,8 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 
 <!-- JUEGO (contenedor común) -->
 <section class="scr" id="s-juego">
-  <div class="barra"><button class="redondo" id="bSalir" aria-label="Salir"></button><h2 id="jTit"></h2><div class="prog" id="jProg"></div></div>
+  <div class="barra"><button class="redondo" id="bSalir" aria-label="Salir"></button><h2 id="jTit"></h2><div class="prog" id="jProg"></div><button class="redondo ayuda" id="bAyuda" aria-label="Cómo se juega">?</button></div>
+  <button class="btn grande" id="jSig"></button>
   <div id="jPasos" class="pasos"></div>
   <div class="cont" id="jCont"></div>
 </section>
@@ -472,7 +498,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 
 <script>
 'use strict';
-const APP_VERSION='0.6.3';
+const APP_VERSION='0.7.0';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -601,12 +627,17 @@ window.addEventListener('online',vaciar);
 /* ============ AUDIO ============ */
 const A={
   ac:null,
-  ctx(){if(!this.ac)this.ac=new (window.AudioContext||window.webkitAudioContext)();if(this.ac.state==='suspended')this.ac.resume();return this.ac;},
+  ctx(){if(!this.ac){this.ac=new (window.AudioContext||window.webkitAudioContext)();cargarPiano();}
+    if(this.ac.state!=='running')this.ac.resume().catch(()=>{});return this.ac;},
+  timbre:'piano',
   silenciarMic(ms){Mic.ignorarHasta=Math.max(Mic.ignorarHasta,performance.now()+ms);},
-  nota(n,{cuando=0,dur=1.2,vel=.8}={}){
-    const a=this.ctx(),t=a.currentTime+cuando,f=440*Math.pow(2,(n-69)/12),g=a.createGain();g.connect(a.destination);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32*vel,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-    [[1,'triangle',1],[2,'sine',.25],[3,'sine',.08]].forEach(([m,tp,v])=>{const o=a.createOscillator(),gg=a.createGain();o.type=tp;o.frequency.value=f*m;gg.gain.value=v;o.connect(gg);gg.connect(g);o.start(t);o.stop(t+dur+.05);});
+  nota(n,{cuando=0,dur=1.2,vel=.8,timbre}={}){
+    const a=this.ctx(),t=a.currentTime+cuando,tb=timbre||this.timbre;
+    if(tb==='piano'&&PIANO.n){ // muestra real más cercana, afinada con playbackRate
+      const s=PIANO.cerca(n),src=a.createBufferSource(),g=a.createGain();src.buffer=PIANO.buf[s];src.playbackRate.value=Math.pow(2,(n-s)/12);
+      g.gain.setValueAtTime(Math.min(1,.25+.85*vel),t);g.gain.setTargetAtTime(0,t+Math.max(.12,dur),.16);
+      src.connect(g);g.connect(a.destination);src.start(t);src.stop(t+dur+1.4);
+    }else sintetizar(a,n,t,dur,vel,tb);
     this.silenciarMic((cuando+dur)*1000+150);
   },
   golpe({cuando=0,acento=false}={}){
@@ -621,11 +652,36 @@ const A={
   pista(){this.nota(67,{dur:.35,vel:.35});},
 };
 
+// --- piano de cola real (Salamander Grand Piano, CC BY 3.0) ---
+const PIANO={buf:{},n:0,cargando:null,lista:[],
+  cerca(m){let b=this.lista[0];for(const x of this.lista)if(Math.abs(x-m)<Math.abs(b-m))b=x;return b;}};
+function cargarPiano(){
+  if(PIANO.cargando&&(PIANO.n>=21||PIANO.ctx===A.ac))return PIANO.cargando;PIANO.ctx=A.ac;const a=A.ac,nom={C:0,Ds:3,Fs:6,A:9},arch=[];
+  for(let o=2;o<=6;o++)for(const k in nom)arch.push([k+o,12*(o+1)+nom[k]]);arch.push(['C7',96]);
+  PIANO.cargando=Promise.all(arch.map(([f,m])=>fetch('audio/piano/'+f+'.mp3').then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,ko)=>a.decodeAudioData(ab,ok,ko)))
+    .then(b=>{if(!PIANO.buf[m]){PIANO.lista.push(m);PIANO.n++;}PIANO.buf[m]=b;}).catch(()=>{})));
+  return PIANO.cargando;
+}
+// --- otros timbres (laboratorio de sonidos) y respaldo si el piano no cargó ---
+function sintetizar(a,n,t,dur,vel,tb){
+  const f=440*Math.pow(2,(n-69)/12),g=a.createGain();g.connect(a.destination);
+  const P={piano:[[1,'triangle',1],[2,'sine',.25],[3,'sine',.08]],organo:[[1,'sine',1],[2,'sine',.6],[4,'sine',.35],[8,'sine',.15]],
+    campana:[[1,'sine',1],[2.76,'sine',.5],[5.4,'sine',.25]],flauta:[[1,'sine',1],[2,'sine',.08]],bajo:[[.5,'sawtooth',.8],[1,'triangle',.5]],robot:[[1,'square',.6],[1.01,'square',.4]]}[tb]||[[1,'triangle',1]];
+  const at=tb==='flauta'?.08:tb==='organo'?.03:.008,dec=tb==='campana'?Math.max(dur,1.6):dur,peak=(tb==='robot'?.14:.3)*vel;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+at);
+  if(tb==='organo'||tb==='flauta'){g.gain.setValueAtTime(peak,t+dur*.85);g.gain.linearRampToValueAtTime(0,t+dur);}else g.gain.exponentialRampToValueAtTime(.001,t+dec);
+  let dest=g;if(tb==='bajo'){const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(g);dest=lp;}
+  P.forEach(([m,tp,v])=>{const o=a.createOscillator(),gg=a.createGain();o.type=tp;o.frequency.value=f*m;gg.gain.value=v;o.connect(gg);gg.connect(dest);o.start(t);o.stop(t+dec+.1);});
+}
+// el iPad suspende el audio (micro, segundo plano): lo reactivamos en cada toque y al volver
+document.addEventListener('pointerdown',()=>{if(A.ac&&A.ac.state!=='running')A.ac.resume().catch(()=>{});},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A.ac&&A.ac.state!=='running')A.ac.resume().catch(()=>{});});
+
 /* ============ ENTRADAS: teclado pantalla, MIDI, micro ============ */
 const Entrada={
   juego:null,
   pitch(f){if(this.juego&&this.juego.onPitch)this.juego.onPitch(f);},
-  nota(n,src){if(this.juego&&this.juego.onNota)this.juego.onNota(n,src);},
+  nota(n,src){const u=$('mpUlt');if(u){const p=pjNota(base(n));u.innerHTML='Sonó: <b style="color:'+(p?p.color:'inherit')+'">'+base(n)+'</b>';}if(this.juego&&this.juego.onNota)this.juego.onNota(n,src);},
   golpe(t,src){if(this.juego&&this.juego.onGolpe)this.juego.onGolpe(t,src);},
 };
 // MIDI
@@ -773,74 +829,121 @@ async function empezar(id,op={}){
   const def=JUEGOS[id];const st=E.juegos[id]||(E.juegos[id]={veces:0,nivel:0});
   const mini=!!op.mini,total=op.rondas||(mini?(def.rondasMini||3):def.rondas);
   J={id,def,st,op,ronda:0,aciertos:0,pistas:0,t0:Date.now(),vivo:true,mini,pj:op.pj||def.pj,total,sid:Date.now()+Math.random()};def.sid=J.sid;
-  $('jTit').innerHTML=icJuego(id)+' '+(mini?'Despertá a '+pjId(J.pj).nombre:def.titulo);$('jCont').innerHTML='';
+  $('jTit').innerHTML=(id==='lab'?IC.teclado:icJuego(id))+' '+(mini?'Despertá a '+pjId(J.pj).nombre:def.titulo);$('jCont').innerHTML='';
   $('jProg').innerHTML='<i></i>'.repeat(total);
-  ir('s-juego');Entrada.juego=def;
+  ir('s-juego');Entrada.juego=def;$('jSig').classList.remove('on');A.timbre='piano';
+  $('bAyuda').style.display=COMO[id]?'':'none';
   barraPasos();
-  if(def.micro!==false)await micSiPref();
-  def.iniciar(J);enmarcar();
+  if(def.teclado&&E.prefs.teclado!=='pantalla'&&!Midi.nombres.length){try{await Mic.iniciar();}catch(e){}}
+  else if(def.micro!==false)await micSiPref();
+  const arrancar=()=>{if(!J||J.sid!==def.sid)return;def.iniciar(J);enmarcar();aplicarModoPiano(def);};
+  const vis=(E.como||(E.como={}))[id]||0;
+  if(COMO[id]&&!op.sinIntro&&vis<(mini?1:2)){mostrarComo(id,()=>{E.como[id]=vis+1;guardar();arrancar();});return;}
+  arrancar();
+}
+const COMO={
+  escondite:{pasos:['Un personaje se esconde en una tecla del piano.','Buscá su nota y tocala <b>en tu piano</b>: te escucho.','Truco: las notas se orientan con los grupos de teclas negras.','Si te trabás, tocá <b>Pista</b>.'],demo:()=>[60,62,64].forEach((n,i)=>A.nota(n,{cuando:i*.5}))},
+  oido:{pasos:['Dominic toca una nota escondida.','Escuchá bien y buscala <b>en tu piano</b> hasta que suene igual.','Podés pedir <b>Otra vez</b> las veces que quieras.','Más adelante serán dos notas seguidas.'],demo:()=>{A.nota(64);A.nota(64,{cuando:1})}},
+  islas:{pasos:['Las teclas negras forman islas: unas de <b>dos</b> y otras de <b>tres</b>.','Tocá la isla que te pido en tu piano.','Después te pido teclas blancas al lado de cada isla.'],demo:()=>[61,63].forEach((n,i)=>A.nota(n,{cuando:i*.45}))},
+  eco:{pasos:['Renata toca un ritmo.','Cuando termina, repetilo igual: aplaudí, tocá la pantalla o una tecla.','Lo importante es ir <b>a tiempo</b>, no rápido.'],demo:()=>[0,.65,1.3,1.62,1.95].forEach(t=>A.golpe({cuando:t}))},
+  pulso:{pasos:['Suena un pulso, como un reloj: tic, tic, tic.','Aplaudí o tocá justo con cada tic.','Después el pulso se apaga y vos lo seguís sola.'],demo:()=>[0,.65,1.3,1.95].forEach((t,i)=>A.golpe({cuando:t,acento:!i}))},
+  leerritmo:{pasos:['Mirá las figuras: <b>TA</b> (negra) dura un pulso, <b>TAA</b> (blanca) dura dos y el silencio es un pulso callado.','Primero escuchás la cuenta: 1, 2, 3, 4.','Después tocá el ritmo leyendo, al compás.'],demo:()=>[0,.8,1.6].forEach(t=>A.golpe({cuando:t}))},
+  subebaja:{pasos:['Suenan dos notas.','¿La segunda está más <b>arriba</b> (aguda) o más <b>abajo</b> (grave)?','Miranda sube o baja con tu respuesta.'],demo:()=>{A.nota(60);A.nota(67,{cuando:.7})}},
+  quien:{pasos:['Suena una nota.','Adiviná qué personaje la canta.','Cada personaje tiene su nota: Dominic DO, Renata RE…'],demo:()=>A.nota(60)},
+  simondice:{pasos:['Simón toca una serie de notas que se iluminan.','Repetila en el mismo orden en tu piano.','Cada vez que acertás, la serie crece.'],demo:()=>[60,64,62].forEach((n,i)=>A.nota(n,{cuando:i*.55}))},
+  crear:{pasos:['Inventá una melodía corta, de 4 a 8 notas.','Fanny te propone una idea, pero vos decidís.','Se guarda en la Libreta de Fanny.'],demo:()=>[60,62,64,67,64,60].forEach((n,i)=>A.nota(n,{cuando:i*.4}))},
+  canto:{pasos:['MariSOL canta una nota.','Cantala igual con tu voz: la barra te muestra si estás más arriba o más abajo.','Mantenela un ratito.'],demo:()=>A.nota(67,{dur:1.6})},
+  piano:{pasos:['Aprendemos la canción por partes.','Mirá la tecla que brilla y tocala en tu piano.','Cuando una parte sale, pasamos a la siguiente.'],demo:()=>[60,60,60,60].forEach((n,i)=>A.nota(n,{cuando:i*.65}))},
+};
+// pantalla «Cómo se juega»: el personaje explica antes de empezar
+function mostrarComo(id,listo){
+  const c=COMO[id],def=JUEGOS[id];const z=marco(J.pj||def.pj,'feliz','¿Cómo se juega?');
+  z.innerHTML='<ol class="como">'+c.pasos.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(c.demo?'<button class="btn sec" id="comoDemo">'+IC.sonido+' Escuchar un ejemplo</button>':'')+'<button class="btn grande" id="comoOk">¡Entendido! '+IC.play+'</button>';
+  if(c.demo)$('comoDemo').onclick=()=>c.demo();
+  $('comoOk').onclick=listo;
+}
+function ayudaJuego(){const c=J&&COMO[J.id];if(!c)return;modal([pjEl(pjId(J.pj||J.def.pj),110,false,'piensa')],'¿Cómo se juega?','<ol class="como">'+c.pasos.map(x=>'<li>'+x+'</li>').join('')+'</ol>',
+  [...(c.demo?[{t:'Escuchar ejemplo',sec:true,f:()=>c.demo()}]:[]),{t:'¡Entendido!',f:cerrarModal}]);}
+// botón «Siguiente»: nada avanza solo, así da tiempo a leer
+function siguiente(g,fn,txt){const b=$('jSig');b.innerHTML=(txt||'Siguiente')+' '+IC.play;b.classList.add('on');b.onclick=()=>{b.classList.remove('on');if(g.ok())fn();};}
+// juegos de teclado: se tocan en el piano real (micro o MIDI); la pantalla queda como plan B
+function aplicarModoPiano(def){
+  if(!def.teclado)return;const kb=$('jCont').querySelector('.kb');if(!kb)return;
+  const pant=E.prefs.teclado==='pantalla',guia=def.teclado==='guia';
+  if(!pant&&!guia)kb.classList.add('oculto');
+  const est=Midi.nombres.length?'Teclado MIDI conectado':Mic.on?'Te escucho por el micrófono':'Activá el micrófono en Ajustes';
+  const d=document.createElement('div');d.className='modoPiano';
+  d.innerHTML=pant?'<span>'+IC.teclado+' Tocás en la pantalla</span><button class="btn sec" id="mpCambio">Tocar en el piano</button>':
+    '<span>'+IC.teclado+' <b>Tocalo en tu piano</b> · '+est+'</span><span id="mpUlt" class="mpUlt"></span><button class="btn sec" id="mpCambio">No tengo el piano a mano</button>';
+  kb.after(d);
+  $('mpCambio').onclick=()=>{E.prefs.teclado=pant?'piano':'pantalla';guardar();if(!pant){kb.classList.remove('oculto');}else if(!guia){kb.classList.add('oculto');if(!Mic.on&&!Midi.nombres.length)Mic.iniciar().catch(()=>{});}d.remove();aplicarModoPiano(def);};
+}
+// tarjeta al terminar: qué hizo y qué quiere hacer ahora
+function tarjetaFinal(Jf,ses){
+  J=Jf;const def=Jf.def,ens=Jf.op&&Jf.op.ensayo,pjid=Jf.mini?Jf.pj:((Jf.op&&Jf.op.hab)||def.pj);
+  ir('s-juego');$('jProg').innerHTML='';$('jSig').classList.remove('on');$('bAyuda').style.display='none';
+  const tit=Jf.mini?'¡'+pjId(Jf.pj).nombre+' se despertó!':azar(['¡Muy bien!','¡Lo lograste!','¡Bravo!','¡Genial!']);
+  const txt=(Jf.mini&&def.resumenMini?def.resumenMini(Jf):def.resumen?def.resumen(Jf):'')||'';
+  const z=marco(pjid,Jf.mini?'3d':'festejo',tit);
+  const est=Jf.total>1?'<div class="tfEst">'+[...Array(Jf.total)].map((_,k)=>k<Jf.aciertos?IC.estrella:'<i class="e0"></i>').join('')+'</div>':'';
+  z.innerHTML='<div class="tf"><p class="tfTxt">'+txt+'</p>'+est+(ens?'':'<b>¿Cómo te fue?</b><div class="caras" id="tfCaras"></div>')+
+    '<div class="tfBot"><button class="btn sec" id="tfRep">'+IC.otra+' Repetir</button>'+(def.libre?'<button class="btn sec" id="tfLib">'+IC.teclado+' Probar libre</button>':'')+
+    '<button class="btn grande" id="tfSeg">'+(ens?'Seguir':'Volver a la casa')+' '+IC.play+'</button></div></div>';
+  if(!ens)[[IC.genial,'genial'],[IC.bien,'bien'],[IC.dificil,'difícil']].forEach(([e,v])=>{const b=document.createElement('button');b.innerHTML=e;b.onclick=()=>{ses.animo=v;$('tfCaras').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};$('tfCaras').appendChild(b);});
+  $('tfRep').onclick=()=>empezar(Jf.id,Object.assign({},Jf.op,{sinIntro:true}));
+  if(def.libre)$('tfLib').onclick=()=>empezar(def.libre,{volver:()=>tarjetaFinal(Jf,ses),sinIntro:true});
+  $('tfSeg').onclick=()=>{if(ens){siguientePaso();return;}encolar(ses);Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);};
 }
 function marcarRonda(){J.ronda++;const p=$('jProg').children;if(p[J.ronda-1])p[J.ronda-1].classList.add('si');}
 function salirJuego(){
-  const fuera=()=>{if(J)J.vivo=false;Entrada.juego=null;Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);};
+  if(J&&J.op&&J.op.volver){const f=J.op.volver;J.vivo=false;Entrada.juego=null;A.timbre='piano';f();return;}
+  const fuera=()=>{if(J)J.vivo=false;$('jSig').classList.remove('on');A.timbre='piano';Entrada.juego=null;Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);};
   if(Ens.activo){modal([pjEl(pjId(uActual().pj),130,false,'piensa')],'¿Dejamos el ensayo acá?',Ens.i>=3?'Lo que hiciste cuenta como ensayo.':'Lo que hiciste suma, pero el ensayo queda sin terminar.',
     [{t:'Seguir ensayando',f:cerrarModal},{t:'Salir',sec:true,f:()=>{cerrarModal();if(Ens.i>=3)finEnsayo(true);Ens.activo=false;guardar();fuera();}}]);return;}
   fuera();
 }
 function terminar(){
-  if(!J||!J.vivo)return;J.vivo=false;Entrada.juego=null;
+  if(!J||!J.vivo)return;
+  if(J.op&&J.op.volver){salirJuego();return;}J.vivo=false;Entrada.juego=null;
   const {id,def,st}=J;
   const ses={accion:'saveSesion',fecha:new Date().toISOString(),juego:(J.mini?'despertar:'+J.pj+':':'')+id,rondas:J.total,aciertos:J.aciertos,pistas:J.pistas,segundos:Math.round((Date.now()-J.t0)/1000),animo:''};
-  const cuenta=!['leccion','cierre'].includes(id);if(cuenta)registrarActividad(J);
-  if(J.op&&J.op.ensayo){ // dentro del ensayo: festejo corto y al siguiente paso
+  const cuenta=!['leccion','cierre','lab'].includes(id);if(cuenta)registrarActividad(J);
+  if(J.op&&J.op.ensayo){ // dentro del ensayo
     if(J.mini&&!E.hoy.despiertos.includes(J.pj))E.hoy.despiertos.push(J.pj);
     if(cuenta)Ens.hechos.push(J.mini?'Despertaste a '+pjId(J.pj).nombre:(def.resumen?def.resumen(J):def.titulo));
     guardar();if(cuenta)encolar(ses);
     if(def.sinCelebrar){siguientePaso();return;}
-    const quien=J.mini?J.pj:((J.op&&J.op.hab)||def.pj);
-    festejo(quien,J.mini?'¡'+pjId(J.pj).nombre+' se despertó!':azar(['¡Muy bien!','¡Genial!','¡Lo lograste!','¡Bravo!']),1500,J.mini?'3d':'festejo').then(siguientePaso);
-    return;
+    A.acierto();tarjetaFinal(J,ses);return;
   }
-  if(J.mini){ // despertar diario
-    if(!E.hoy.despiertos.includes(J.pj))E.hoy.despiertos.push(J.pj);guardar();encolar(ses);
-    const p=pjId(J.pj);[60,64,67,72].forEach((n,i)=>A.nota(n,{cuando:i*.1,dur:.6,vel:.5}));
-    modal([pjEl(p,190,false,'3d')],'¡'+p.nombre+' se despertó!',(def.resumenMini?def.resumenMini(J):'')+' ¡Buenos días!',
-      [{t:'¡Buenos días, '+p.nombre+'!',f:()=>{cerrarModal();Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);}}]);
-    return;
-  }
-  st.veces++;
-  const quien=DESPIERTA[id];if(quien&&!E.despiertos.includes(quien)){E.despiertos.push(quien);E.porAvisar.push(quien);if(!E.hoy.despiertos.includes(quien))E.hoy.despiertos.push(quien);}
-  guardar();
-  const p=pjId(def.pj);A.acierto();
-  const caras=document.createElement('div');caras.className='caras';
-  [[IC.genial,'genial'],[IC.bien,'bien'],[IC.dificil,'difícil']].forEach(([e,v])=>{const b=document.createElement('button');b.innerHTML=e;b.setAttribute('aria-label',v);b.onclick=()=>{ses.animo=v;caras.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};caras.appendChild(b);});
-  const pre=document.createElement('div');pre.style.fontWeight='700';pre.textContent='¿Cómo te fue?';
-  const resumen=def.resumen(J);
-  modal([pjEl(p,150,false,'festejo')],'¡Lo lograste!',resumen,[{t:'Volver',f:()=>{encolar(ses);cerrarModal();Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);}}]);
-  const m=$('modal');m.insertBefore(caras,m.lastChild);m.insertBefore(pre,caras);
+  if(J.mini){if(!E.hoy.despiertos.includes(J.pj))E.hoy.despiertos.push(J.pj);[60,64,67,72].forEach((n,i)=>A.nota(n,{cuando:i*.1,dur:.6,vel:.5}));}
+  else{st.veces++;if(['escondite','oido','islas'].includes(id)&&J.aciertos>=J.total*.8&&J.pistas<=1)st.nivel=Math.min(3,(st.nivel||0)+1);}
+  guardar();A.acierto();tarjetaFinal(J,ses);
 }
 
 /* ============ JUEGO 1: El escondite de Dominic ============ */
 const Escondite={
-  titulo:'El escondite',pj:'dominic',rondas:5,
+  titulo:'El escondite',pj:'dominic',rondas:5,teclado:true,libre:'lab',
   iniciar(J){
     const c=$('jCont');
     c.innerHTML='<div class="escena" id="eEsc"></div><div class="consigna" id="eCon"></div><div class="fb" id="eFb"></div><div id="eKb"></div><button class="btn sec" id="ePista">Pista</button>';
     // Se buscan las notas de los personajes despiertos (DO, luego RE, MI...)
-    this.pool=conocidasNotas().slice(0,3);
+    this.pool=conocidasNotas();this.niv=J.mini?0:(J.st.nivel||0);
     this.kb=teclado($('eKb'),{desde:48,hasta:71,etiquetas:false,colores:false});
     $('ePista').onclick=()=>this.darPista();
     this.ronda();
   },
   ronda(){
     if(J.ronda>=J.total)return terminar();
-    this.obj=(J.ronda<2&&!J.mini)?'DO':azar(this.pool);this.err=0;this.nPista=0;this.bloq=false;this.kb.limpiar();
+    let o;do{o=(J.ronda<1&&!J.mini&&!this.niv)?'DO':azar(this.pool);}while(this.pool.length>1&&o===this.obj);this.obj=o;
+    this.reg=this.niv>=1&&J.ronda>=2?azar(['grave','agudo']):null;this.err=0;this.nPista=0;this.bloq=false;this.kb.limpiar();
     const p=pjNota(this.obj);const e=$('eEsc');e.innerHTML='';const x=pjEl(p,130,false,'feliz');e.appendChild(x);anima(x,'salta');
-    $('eCon').innerHTML=this.obj==='DO'?'¿Dónde se escondió Dominic? Tocá un <span style="color:'+p.color+'">DO</span>':'Buscá a '+p.nombre+': tocá un <span style="color:'+p.color+'">'+p.nota+'</span>';
+    const rg=this.reg?' <b>'+(this.reg==='grave'?'bien GRAVE (a la izquierda)':'bien AGUDO (a la derecha)')+'</b>':'';
+    $('eCon').innerHTML=(this.obj==='DO'?'¿Dónde se escondió Dominic? Tocá un <span style="color:'+p.color+'">DO</span>':'Buscá a '+p.nombre+': tocá un <span style="color:'+p.color+'">'+p.nota+'</span>')+rg;
     $('eFb').textContent='';$('eFb').className='fb';
   },
   darPista(){
     if(this.bloq)return;this.nPista++;J.pistas++;A.pista();cara($('eEsc').firstChild,'piensa');
+    $('eKb').classList.remove('oculto');
     if(this.nPista===1){this.kb.pistaNegras();
       $('eFb').textContent=this.obj==='DO'?'Mirá los grupos de DOS teclas negras: Dominic se esconde justo a su izquierda.':
         this.obj==='RE'?'Renata vive entre las dos teclas negras juntas.':'Miranda está a la derecha de las dos teclas negras.';}
@@ -848,13 +951,15 @@ const Escondite={
   },
   onNota(n,src){
     if(!J||!J.vivo||this.bloq)return;
+    const regOk=!this.reg||(this.reg==='grave'?n<60:n>=72);
+    if(base(n)===this.obj&&!regOk){this.err++;cara($('eEsc').firstChild,'piensa');$('eFb').className='fb';$('eFb').textContent='¡Es '+this.obj+'! Pero buscalo más '+(this.reg==='grave'?'a la izquierda, donde suena grave.':'a la derecha, donde suena agudo.');return;}
     if(base(n)===this.obj){
       this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara($('eEsc').firstChild,azar(['festejo','risa']));
       if(this.kb.k[n])this.kb.mostrar(n,pjNota(this.obj));
       const fb=$('eFb');fb.className='fb ok';
       fb.textContent=this.nPista?'¡Lo encontraste! La pista te ayudó a orientarte.':this.err?'¡Ahí estaba! Seguiste buscando y lo lograste.':azar(['¡Lo encontraste a la primera!','¡Bien! Usaste las teclas negras para orientarte.','¡Qué rápido!']);
       if(src==='micro')fb.textContent+=' (te escuché en el piano 🎹)';
-      setTimeout(()=>this.ok()&&this.ronda(),1500);
+      siguiente(this,()=>this.ronda());
     }else{
       this.err++;anima($('eEsc'),'tiembla');cara($('eEsc').firstChild,this.err>1?'piensa':'ups');
       $('eFb').className='fb';$('eFb').textContent=this.err===1?'Ese es '+base(n)+'. ¡Probá otra tecla!':'Ese es '+base(n)+'. ¿Querés una pista?';
@@ -869,7 +974,7 @@ const Escondite={
 // Patrones en pulsos (1 = negra, .5 = corchea, 2 = blanca). Último valor = duración del último golpe.
 const PATRONES=[[1,1,1,1],[1,1,2],[2,1,1],[1,.5,.5,1,1],[.5,.5,1,.5,.5,1],[1,1,.5,.5,1],[2,.5,.5,1],[.5,.5,.5,.5,2]];
 const Eco={
-  titulo:'Eco rítmico',pj:'renata',rondas:5,BPM:92,
+  titulo:'Eco rítmico',pj:'renata',rondas:5,BPM:92,libre:'caja',
   iniciar(J){
     $('jCont').innerHTML='<div class="escena" id="rEsc"></div><div class="consigna" id="rCon"></div><div class="patron" id="rPat"></div><button id="tambor" class="apagado">¡PUM!</button><div class="fb" id="rFb"></div><div style="display:flex;gap:10px"><button class="btn sec" id="rOtra">Escuchar otra vez</button></div><small style="opacity:.6;text-align:center">Tocá el tambor'+(E.prefs.micro?', aplaudí':'')+' o cualquier tecla del piano MIDI</small>';
     $('rEsc').appendChild(pjEl(pjId('renata'),130));
@@ -907,12 +1012,12 @@ const Eco={
       const pul=(g[g.length-1]-g[0])/p.slice(0,-1).reduce((a,b)=>a+b,0); // tempo de ella, no el nuestro
       for(let i=1;i<g.length;i++){const esp=p[i-1]*pul,real=g[i]-g[i-1];if(Math.abs(real-esp)/esp>.38){ok=false;break;}}
     }
-    if(ok){J.aciertos++;marcarRonda();A.acierto();cara($('rEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=azar(['¡Igualito a Renata!','¡Qué buen ritmo!','¡Perfecto, mantuviste el pulso!']);this.niv++;setTimeout(()=>this.ok()&&this.ronda(),1400);return;}
+    if(ok){J.aciertos++;marcarRonda();A.acierto();cara($('rEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=azar(['¡Igualito a Renata!','¡Qué buen ritmo!','¡Perfecto, mantuviste el pulso!']);this.niv++;siguiente(this,()=>this.ronda());return;}
     this.int++;fb.className='fb';cara($('rEsc').firstChild,'piensa');
     if(g.length!==p.length)fb.textContent=g.length<p.length?'Te faltaron golpes: eran '+p.length+'. Mirá las barras.':'Eran '+p.length+' golpes. Escuchá de nuevo.';
     else fb.textContent='¡Casi! Fijate cuáles son largos y cuáles cortos.';
     if(this.int>=3){ // no frustrar: bajar dificultad y seguir
-      J.pistas++;marcarRonda();fb.textContent='Lo practicamos. ¡Vamos con uno más fácil!';this.niv=Math.max(0,this.niv-1);setTimeout(()=>this.ok()&&this.ronda(),1600);return;}
+      J.pistas++;marcarRonda();fb.textContent='Lo practicamos. ¡Vamos con uno más fácil!';this.niv=Math.max(0,this.niv-1);siguiente(this,()=>this.ronda());return;}
     this.dibujar();setTimeout(()=>this.ok()&&this.tocar(),1300);
   },
   resumenMini(J){return '¡Qué buen ritmo!';},
@@ -941,10 +1046,10 @@ const SubeBaja={
   resp(d){
     if(this.sonando||this.bloq||!J||!J.vivo)return;
     const fb=$('mFb');
-    if(d===this.dir){this.bloq=true;J.aciertos++;marcarRonda();this.pos(d);A.acierto();cara($('miraEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=d>0?'¡Subió! Las notas agudas flotan arriba.':'¡Bajó! Las notas graves se hunden.';this.niv++;setTimeout(()=>this.ok()&&this.ronda(),1500);}
+    if(d===this.dir){this.bloq=true;J.aciertos++;marcarRonda();this.pos(d);A.acierto();cara($('miraEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=d>0?'¡Subió! Las notas agudas flotan arriba.':'¡Bajó! Las notas graves se hunden.';this.niv++;siguiente(this,()=>this.ronda());}
     else{this.err++;fb.className='fb';cara($('miraEsc').firstChild,'piensa');
       if(this.err===1){fb.textContent='Escuchalo otra vez: ¿la segunda es más aguda (finita) o más grave (gorda)?';setTimeout(()=>this.ok()&&this.tocar(),900);}
-      else{J.pistas++;this.bloq=true;this.pos(this.dir);fb.textContent=this.dir>0?'Mirá: Miranda subió. Escuchá cómo suena subir.':'Mirá: Miranda bajó. Escuchá cómo suena bajar.';this.tocar().then(()=>{this.pos(this.dir);});this.niv=Math.max(0,this.niv-1);marcarRonda();setTimeout(()=>this.ok()&&this.ronda(),3200);}
+      else{J.pistas++;this.bloq=true;this.pos(this.dir);fb.textContent=this.dir>0?'Mirá: Miranda subió. Escuchá cómo suena subir.':'Mirá: Miranda bajó. Escuchá cómo suena bajar.';this.tocar().then(()=>{this.pos(this.dir);});this.niv=Math.max(0,this.niv-1);marcarRonda();siguiente(this,()=>this.ronda());}
     }
   },
   resumen(J){return 'Adivinaste '+J.aciertos+' de '+J.total+' viajes de Miranda.';},
@@ -952,27 +1057,33 @@ const SubeBaja={
 };
 /* ============ MINI: Oí y tocá (Dominic) ============ */
 const Oido={
-  titulo:'Oí y tocá',pj:'dominic',rondas:5,
+  titulo:'Oí y tocá',pj:'dominic',rondas:5,teclado:true,libre:'lab',
   iniciar(J){
     $('jCont').innerHTML='<div class="escena" id="oEsc"></div><div class="consigna" id="oCon"></div><div class="fb" id="oFb"></div><div id="oKb"></div><button class="btn sec" id="oOtra">Otra vez</button>';
     $('oEsc').appendChild(pjEl(pjId('dominic'),120,false,'escucha'));
     this.kb=teclado($('oKb'),{desde:60,hasta:71,etiquetas:false,colores:true});
-    $('oOtra').onclick=()=>{if(!this.bloq){J.pistas++;A.nota(this.n);}};
+    $('oOtra').onclick=()=>{if(!this.bloq){J.pistas++;this.oir();}};
     this.ronda();
   },
   ronda(){
     if(J.ronda>=J.total)return terminar();
-    const pool=conocidasNotas();this.obj=azar(pool.length>1?pool:['DO','MI','SOL']);this.n=60+NOTAS.indexOf(this.obj);this.err=0;this.bloq=false;this.kb.limpiar();
-    cara($('oEsc').firstChild,'escucha');$('oCon').textContent='Escuchá… ¿qué nota es? Tocala';$('oFb').textContent='';$('oFb').className='fb';
-    setTimeout(()=>this.ok()&&A.nota(this.n),500);
+    const pool=conocidasNotas(),pl=pool.length>1?pool:['DO','MI','SOL'],niv=J.mini?0:(J.st.nivel||0);
+    this.dos=niv>=2&&J.ronda>=2;this.seq=[];const oct=()=>niv>=1?azar([48,60,72]):60;
+    for(let i=0;i<(this.dos?2:1);i++){let o;do{o=azar(pl);}while(this.seq.length&&o===this.seq[0].b);this.seq.push({b:o,n:oct()+NOTAS.indexOf(o)});}
+    this.i=0;this.obj=this.seq[0].b;this.n=this.seq[0].n;this.err=0;this.bloq=false;this.kb.limpiar();
+    cara($('oEsc').firstChild,'escucha');$('oCon').textContent=this.dos?'Escuchá DOS notas… y tocalas en orden':'Escuchá… ¿qué nota es? Tocala';$('oFb').textContent='';$('oFb').className='fb';
+    setTimeout(()=>this.ok()&&this.oir(),500);
+  },
+  oir(){this.seq.forEach((x,k)=>A.nota(x.n,{cuando:k*.7}));
   },
   onNota(n){
     if(!J||!J.vivo||this.bloq)return;
+    if(base(n)===this.obj&&this.i<this.seq.length-1){this.i++;this.obj=this.seq[this.i].b;$('oFb').className='fb ok';$('oFb').textContent='¡Esa! Ahora la segunda…';return;}
     if(base(n)===this.obj){this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara($('oEsc').firstChild,'festejo');const p=pjNota(this.obj);
-      $('oFb').className='fb ok';$('oFb').textContent='¡Era '+this.obj+(p?', la nota de '+p.nombre:'')+'!';setTimeout(()=>this.ok()&&this.ronda(),1500);}
+      $('oFb').className='fb ok';$('oFb').textContent='¡Era '+this.obj+(p?', la nota de '+p.nombre:'')+'!';siguiente(this,()=>this.ronda());}
     else{this.err++;cara($('oEsc').firstChild,'piensa');
-      if(this.err===1){$('oFb').textContent='Esa es '+base(n)+'. Escuchá otra vez y compará.';setTimeout(()=>this.ok()&&A.nota(this.n),700);}
-      else{J.pistas++;this.kb.brillar(this.obj);$('oFb').textContent='Mirá dónde brilla y tocala.';}}
+      if(this.err===1){this.i=0;this.obj=this.seq[0].b;$('oFb').textContent='Esa es '+base(n)+'. Escuchá otra vez y compará'+(this.dos?' (empezá desde la primera).':'.');setTimeout(()=>this.ok()&&this.oir(),700);}
+      else{J.pistas++;$('oKb').classList.remove('oculto');this.kb.brillar(this.obj);$('oFb').textContent='Mirá dónde brilla y tocala.';}}
   },
   resumenMini(J){return 'Reconociste '+J.aciertos+' notas de oído.';},
   resumen(J){return 'Reconociste '+J.aciertos+' notas de oído.';},
@@ -980,7 +1091,7 @@ const Oido={
 
 /* ============ MINI: Mantené el pulso (Renata) ============ */
 const Pulso={
-  titulo:'Mantené el pulso',pj:'renata',rondas:3,
+  titulo:'Mantené el pulso',pj:'renata',rondas:3,libre:'caja',
   iniciar(J){
     $('jCont').innerHTML='<div class="escena" id="pEsc"></div><div class="consigna" id="pCon"></div><div class="pulsos" id="pPul"></div><button id="tambor" class="apagado">¡PUM!</button><div class="fb" id="pFb"></div>';
     $('pEsc').appendChild(pjEl(pjId('renata'),120,false,'piano'));
@@ -1010,7 +1121,7 @@ const Pulso={
     marcarRonda();
     if(ok){J.aciertos++;A.acierto();cara($('pEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=azar(['¡Pulso firme como un reloj!','¡Renata está encantada!','¡Perfecto!']);}
     else{J.pistas++;cara($('pEsc').firstChild,'piensa');fb.textContent=g.length<this.N-1?'Seguí tocando hasta llenar todos los círculos.':'Casi: intentá que todos los golpes estén igual de separados.';}
-    setTimeout(()=>this.ok()&&this.ronda(),1700);
+    siguiente(this,()=>this.ronda());
   },
   resumenMini(J){return J.aciertos?'Mantuviste el pulso '+J.aciertos+' de '+J.total+' veces.':'¡Practicaste el pulso!';},
   resumen(J){return this.resumenMini(J);},
@@ -1037,7 +1148,7 @@ const Quien={
   },
   resp(p,b){
     if(this.bloq||!J||!J.vivo)return;
-    if(p===this.obj){this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara(b.firstChild,'festejo');$('qFb').className='fb ok';$('qFb').textContent='¡Sí! Era '+p.nombre+' cantando '+p.nota+'.';setTimeout(()=>this.ok()&&this.ronda(),1500);}
+    if(p===this.obj){this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara(b.firstChild,'festejo');$('qFb').className='fb ok';$('qFb').textContent='¡Sí! Era '+p.nombre+' cantando '+p.nota+'.';siguiente(this,()=>this.ronda());}
     else{this.err++;cara(b.firstChild,'ups');A.nota(60+NOTAS.indexOf(p.nota),{dur:.8});
       $('qFb').textContent='Así canta '+p.nombre+' ('+p.nota+'). Escuchá otra vez la misteriosa…';setTimeout(()=>this.ok()&&A.nota(this.n,{dur:1.2}),1100);
       if(this.err>=2){J.pistas++;}}
@@ -1048,7 +1159,7 @@ const Quien={
 
 /* ============ MINI: Inventá una melodía (Fanny) ============ */
 const Crear={
-  titulo:'Inventá melodías',pj:'fanny',rondas:3,rondasMini:1,
+  titulo:'Inventá melodías',pj:'fanny',rondas:3,rondasMini:1,teclado:'guia',libre:'lab',
   iniciar(J){
     $('jCont').innerHTML='<div class="escena" id="cEsc"></div><div class="consigna" id="cCon">Inventá una melodía de 5 notas para Fanny</div><div class="prog" id="cNotas"></div><div id="cKb"></div><div class="fb" id="cFb">No hay notas equivocadas: ¡todo vale!</div>';
     $('cEsc').appendChild(pjEl(pjId('fanny'),120,false,'piano'));
@@ -1064,14 +1175,14 @@ const Crear={
     await espera(this.mel.length*450+600);if(!this.ok())return;
     E.canciones.push({t:Date.now(),notas:this.mel.slice(),pj:'fanny'});
     cara($('cEsc').firstChild,'festejo');$('cFb').className='fb ok';$('cFb').textContent='¡Qué linda! Fanny la guardó en su libreta.';
-    J.aciertos++;marcarRonda();setTimeout(()=>{if(!this.ok())return;if(J.ronda>=J.total)return terminar();this.mel=[];this.bloq=false;[...$('cNotas').children].forEach(x=>x.classList.remove('si'));$('cCon').textContent='¡Otra! Inventá una melodía nueva';cara($('cEsc').firstChild,'piano');$('cFb').className='fb';$('cFb').textContent='Probá empezar y terminar en DO.';},1400);
+    J.aciertos++;marcarRonda();siguiente(this,()=>{if(J.ronda>=J.total)return terminar();this.mel=[];this.bloq=false;[...$('cNotas').children].forEach(x=>x.classList.remove('si'));$('cCon').textContent='¡Otra! Inventá una melodía nueva';cara($('cEsc').firstChild,'piano');$('cFb').className='fb';$('cFb').textContent='Probá empezar y terminar en DO.';});
   },
   resumenMini(J){return 'Inventaste una melodía nueva.';},
   resumen(J){return 'Inventaste '+J.aciertos+' melodías. Están en la libreta de Fanny.';},
 };
 /* ============ JUEGO: Simón dice ============ */
 const SimonDice={
-  titulo:'Simón dice',pj:'simon',rondas:6,
+  titulo:'Simón dice',pj:'simon',rondas:6,teclado:'guia',libre:'lab',
   iniciar(J){
     $('jCont').innerHTML='<div class="escena" id="sEsc"></div><div class="consigna" id="sCon"></div><div class="prog" id="sSec"></div><div class="fb" id="sFb"></div><div id="sKb"></div><button class="btn sec" id="sOtra">Otra vez</button>';
     $('sEsc').appendChild(pjEl(pjId('simon'),120,false,'feliz'));
@@ -1094,10 +1205,10 @@ const SimonDice={
     if(!this.ok()||!this.escuchando)return;
     if(base(n)===base(this.seq[this.pos])){$('sSec').children[this.pos].classList.add('si');this.pos++;
       if(this.pos>=this.seq.length){this.escuchando=false;J.aciertos++;marcarRonda();A.acierto();cara($('sEsc').firstChild,'festejo');
-        $('sFb').className='fb ok';$('sFb').textContent=azar(['¡Memoria de pingüino!','¡Exacto!','¡Simón está feliz!'])+(this.len<6?' Ahora una nota más.':'');this.len=Math.min(7,this.len+1);setTimeout(()=>this.ok()&&this.ronda(),1500);}
+        $('sFb').className='fb ok';$('sFb').textContent=azar(['¡Memoria de pingüino!','¡Exacto!','¡Simón está feliz!'])+(this.len<6?' Ahora una nota más.':'');this.len=Math.min(7,this.len+1);siguiente(this,()=>this.ronda());}
     }else{
       this.escuchando=false;this.err++;cara($('sEsc').firstChild,'ups');
-      if(this.err>=2){J.pistas++;marcarRonda();this.len=Math.max(2,this.len-1);$('sFb').textContent='¡Casi! Probemos una más corta.';setTimeout(()=>this.ok()&&this.ronda(),1500);}
+      if(this.err>=2){J.pistas++;marcarRonda();this.len=Math.max(2,this.len-1);$('sFb').textContent='¡Casi! Probemos una más corta.';siguiente(this,()=>this.ronda());}
       else{$('sFb').textContent='¡Casi! Ibas por la nota '+(this.pos+1)+'. Escuchá otra vez.';setTimeout(()=>this.ok()&&this.tocar(),1200);}
     }
   },
@@ -1143,11 +1254,11 @@ const Canto={
     if(this.bloq||!this.ok())return;this.bloq=true;this.cantando=false;clearTimeout(this.tMax);
     J.aciertos++;marcarRonda();A.acierto();cara(this.pjEl,'festejo');this.pjEl.style.top='50%';$('kBanda').classList.add('on');
     $('kFb').className='fb ok';$('kFb').textContent=manual?'¡Bravo! Cantaste con MariSOL.':azar(['¡Afinadísima!','¡Igualita a MariSOL!','¡Qué voz!']);
-    setTimeout(()=>this.ok()&&this.ronda(),1600);
+    siguiente(this,()=>this.ronda());
   },
   tiempo(){
     this.cantando=false;this.fallos++;cara(this.pjEl,'piensa');
-    if(this.fallos>=2){J.pistas++;this.bloq=true;marcarRonda();$('kFb').textContent='¡Buen intento! Vamos con otra nota.';setTimeout(()=>this.ok()&&this.ronda(),1600);}
+    if(this.fallos>=2){J.pistas++;this.bloq=true;marcarRonda();$('kFb').textContent='¡Buen intento! Vamos con otra nota.';siguiente(this,()=>this.ronda());}
     else{$('kFb').textContent='Escuchá otra vez y cantá largo, como un fantasma: uuuu…';setTimeout(()=>this.ok()&&this.tocar(),1500);}
   },
   resumenMini(J){return 'Cantaste '+J.aciertos+' notas con MariSOL.';},
@@ -1197,7 +1308,7 @@ const Lectura={
   bien(){
     this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara($('lEsc').firstChild,'festejo');const p=pjNota(this.mostrada);
     this.dibujar(this.mostrada,p.color);$('lFb').className='fb ok';$('lFb').textContent=azar(['¡Lo leíste!','¡Buen ojo de exploradora!','¡Lautaro está orgulloso!'])+' Era '+this.mostrada+'.';
-    setTimeout(()=>this.ok()&&this.ronda(),1600);
+    siguiente(this,()=>this.ronda());
   },
   mal(txt){this.err++;cara($('lEsc').firstChild,'ups');$('lFb').textContent=txt;if(this.err>=2&&this.nPista<2)this.pista();},
   resp(si){if(this.bloq||!this.ok())return;if(si===this.esta){if(!si)A.nota(60+NOTAS.indexOf(this.mostrada));this.bien();}else this.mal(si?'Mirá bien en qué línea o espacio está…':'¡Fijate otra vez! ¿No es '+this.obj+'?');},
@@ -1354,10 +1465,16 @@ const Quiz={
     if(!this.ok())return;
     if(this.intro.length){const pan=this.intro.shift();$('jCont').innerHTML='<div id="vCont"></div><button class="btn grande" id="vSig">Siguiente '+IC.play+'</button>';
       vineta($('vCont'),pan,0,1);$('vCont').querySelector('.vnum').remove();$('vSig').onclick=()=>this.paso();return;}
-    if(this.yt){const q=this.yt;this.yt=null;const p=pjId(this.pjq);
-      $('jCont').innerHTML='';const z=marco(this.pjq,'escucha','¡A escuchar! Pedile a papá que la ponga.');
-      z.innerHTML='<a class="btn grande" id="qYT" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'">'+IC.auriculares+' Abrir en YouTube</a><button class="btn sec" id="qYa">Ya la escuché '+IC.play+'</button><small style="opacity:.6">Duran 1 o 2 minutos</small>';
-      $('qYa').onclick=()=>this.paso();return;}
+    if(this.yt){const q=this.yt;this.yt=null;$('jCont').innerHTML='';
+      const pieza=J.op.pieza,z=marco(this.pjq,'escucha','¡A escuchar! Ponete cómoda y escuchá toda la pieza.');
+      const pintar=()=>{const sp=spotifyEmbed((E.spotify||{})[pieza]);
+        z.innerHTML=(sp?'<div class="spfy">'+sp+'</div>':'<div class="spotVacio"><b>Falta la música (para papá)</b><p>Abrí Spotify, buscá la pieza, tocá ··· › Compartir › Copiar enlace y pegalo acá. Queda guardado.</p>'+
+          '<a class="btn sec" target="_blank" rel="noopener" href="https://open.spotify.com/search/'+encodeURIComponent(q)+'">Buscar en Spotify</a><div class="spotPeg"><input id="qSpIn" placeholder="https://open.spotify.com/track/…"><button class="btn" id="qSpOk">Guardar</button></div></div>')+
+          '<button class="btn grande" id="qYa">Ya la escuché '+IC.play+'</button>'+(sp?'<button class="lnk" id="qSpCam">Cambiar canción</button>':'');
+        $('qYa').onclick=()=>this.paso();
+        if(sp)$('qSpCam').onclick=()=>{delete E.spotify[pieza];guardar();pintar();};
+        else $('qSpOk').onclick=()=>{const v=$('qSpIn').value.trim();if(!spotifyEmbed(v)){$('qSpIn').classList.add('mal');return;}(E.spotify||(E.spotify={}))[pieza]=v;guardar();pintar();};};
+      pintar();return;}
     this.k++;if(this.k>=this.items.length){E.vistos.push(this.marca);return terminar();}
     const it=this.items[this.k];this.err=0;this.bloq=false;
     const z=marco(this.pjq,it.son?'escucha':'piensa',it.q);
@@ -1368,34 +1485,60 @@ const Quiz={
   resp(o,b){
     if(this.bloq||!this.ok())return;const fb=$('qFb');
     if(o.ok){this.bloq=true;b.classList.add('bien');if(!this.err)J.aciertos++;marcarRonda();A.acierto();cara($('xEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=o.fb;
-      setTimeout(()=>this.paso(),1900);}
+      siguiente(this,()=>this.paso());}
     else{this.err++;if(this.err===2)J.pistas++;b.classList.add('nop');b.disabled=true;cara($('xEsc').firstChild,'ups');fb.className='fb';fb.textContent=o.fb;}
   },
   resumen(J){return 'Respondiste '+J.aciertos+' de '+J.total+' a la primera.';},
 };
 
+// enlace de Spotify (track/álbum/playlist) → reproductor embebido (canción entera si hay sesión de Spotify en este navegador; si no, 30 s)
+function spotifyEmbed(url){const m=/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]{10,})/.exec(url||'');if(!m)return '';
+  return '<iframe src="https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?utm_source=generator&theme=0" width="100%" height="'+(m[1]==='track'?152:352)+'" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';}
+
+/* ============ LIBRE: Laboratorio de sonidos (Arturia / piano / pantalla) ============ */
+const TIMBRES=[['piano','Piano'],['organo','Órgano'],['campana','Campanita'],['flauta','Flauta'],['bajo','Bajo'],['robot','Robot']];
+const Lab={
+  titulo:'Laboratorio de sonidos',pj:'fanny',rondas:1,sinCelebrar:true,
+  iniciar(J){
+    $('jProg').innerHTML='';const z=marco('fanny','feliz','Tocá lo que quieras. Probá los sonidos: con el Arturia suenan acá.');
+    z.innerHTML='<div class="timbres" id="lbT"></div><div class="labUlt" id="lbU"></div><div id="lbKb"></div><div class="tfBot"><button class="btn sec" id="lbRep">'+IC.play+' Repetir lo que toqué</button><button class="btn sec" id="lbBor">Borrar</button><button class="btn grande" id="lbFin">Listo</button></div>';
+    TIMBRES.forEach(([k,t])=>{const b=document.createElement('button');b.className='op'+(A.timbre===k?' bien':'');b.textContent=t;b.onclick=()=>{A.timbre=k;$('lbT').querySelectorAll('button').forEach(x=>x.classList.toggle('bien',x===b));A.nota(60);};$('lbT').appendChild(b);});
+    this.kb=teclado($('lbKb'),{desde:48,hasta:83,etiquetas:true,colores:true});this.mel=[];this.t0=0;
+    $('lbRep').onclick=()=>{let c=0;this.mel.forEach(x=>{A.nota(x.n,{cuando:c,dur:.6});setTimeout(()=>this.kb.ilumina(x.n),c*1000);c+=Math.min(1,Math.max(.18,x.d));});};
+    $('lbBor').onclick=()=>{this.mel=[];this.pint();};$('lbFin').onclick=()=>J.op.volver?salirJuego():terminar();this.pint();
+  },
+  pint(){$('lbU').innerHTML=this.mel.length?this.mel.slice(-12).map(x=>{const p=pjNota(base(x.n));return '<span style="background:'+(p?p.color:'#22243A')+'">'+base(x.n)+'</span>';}).join(''):'<small>Lo que toques aparece acá</small>';},
+  onNota(n,src){if(!this.ok())return;if(src!=='pantalla')this.kb.ilumina(n);const t=performance.now();if(this.mel.length)this.mel[this.mel.length-1].d=(t-this.t0)/1000;this.t0=t;this.mel.push({n,d:.4});if(this.mel.length>40)this.mel.shift();this.pint();},
+  resumen(){return '';},
+};
+
 /* ============ ACTIVIDAD: Islas negras (Dominic) ============ */
 const Islas={
-  titulo:'Islas negras',pj:'dominic',rondas:5,
+  titulo:'Islas negras',pj:'dominic',rondas:5,teclado:true,libre:'lab',
   iniciar(J){
     this.zona=marco('dominic','piensa','');this.zona.innerHTML='<div class="fb" id="iFb"></div><div id="iKb"></div><button class="btn sec" id="iPista">Pista</button>';
     this.kb=teclado($('iKb'),{desde:48,hasta:71,etiquetas:false,colores:false});
-    $('iPista').onclick=()=>{if(this.bloq)return;J.pistas++;A.pista();this.marcar(true);};
+    $('iPista').onclick=()=>{if(this.bloq)return;J.pistas++;A.pista();$('iKb').classList.remove('oculto');this.marcar(true);};
     this.ronda();
   },
   grupo:n=>{const b=base(n);return['DO#','RE#'].includes(b)?2:['FA#','SOL#','LA#'].includes(b)?3:0;},
   marcar(on){for(const n in this.kb.k)if(this.grupo(+n)===this.obj)this.kb.k[n].classList.toggle('pista',on);},
   ronda(){
     if(J.ronda>=J.total)return terminar();
-    this.obj=J.ronda%2?3:2;this.bloq=false;this.err=0;this.marcar(false);
-    $('xCon').textContent=this.obj===2?'Tocá una isla de DOS teclas negras':'Tocá una isla de TRES teclas negras';
+    this.obj=J.ronda%2?3:2;this.bloq=false;this.err=0;this.marcar(false);this.exacta=null;
+    const niv=J.mini?0:(J.st.nivel||0);
+    if(niv>=1&&J.ronda>=2){const ops=[['DO','la blanca justo ANTES de la isla de dos'],['RE','la blanca DENTRO de la isla de dos'],['MI','la blanca justo DESPUÉS de la isla de dos'],['FA','la blanca justo ANTES de la isla de tres'],['SI','la blanca justo DESPUÉS de la isla de tres']].filter(x=>conocidasNotas().includes(x[0])||niv>=2);
+      const e=azar(ops);this.exacta=e[0];$('xCon').textContent='Tocá '+e[1];}
+    else $('xCon').textContent=this.obj===2?'Tocá una isla de DOS teclas negras':'Tocá una isla de TRES teclas negras';
     cara($('xEsc').firstChild,'piensa');$('iFb').textContent='';$('iFb').className='fb';
   },
   onNota(n){
     if(!this.ok()||this.bloq)return;const g=this.grupo(n);
+    if(this.exacta){if(base(n)===this.exacta){this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara($('xEsc').firstChild,'festejo');$('iFb').className='fb ok';$('iFb').textContent='¡Exacto! Esa es '+this.exacta+'.';this.kb.brillar(this.exacta);siguiente(this,()=>this.ronda());}
+      else{this.err++;cara($('xEsc').firstChild,'ups');$('iFb').className='fb';$('iFb').textContent='Esa es '+base(n)+'. Mirá bien las teclas negras.';if(this.err>=2){J.pistas++;$('iKb').classList.remove('oculto');this.marcar(true);}}return;}
     if(g===this.obj){this.bloq=true;J.aciertos++;marcarRonda();A.acierto();this.marcar(true);cara($('xEsc').firstChild,'festejo');
-      $('iFb').className='fb ok';$('iFb').textContent=g===2?'¡Isla de dos! Ahí al lado vive DO.':'¡Isla de tres!';setTimeout(()=>this.ok()&&this.ronda(),1400);}
-    else{this.err++;cara($('xEsc').firstChild,'ups');$('iFb').className='fb';$('iFb').textContent=g?'Esa isla tiene '+g+' teclas. Buscá la de '+this.obj+'.':'Tocá una tecla NEGRA.';if(this.err>=2){J.pistas++;this.marcar(true);}}
+      $('iFb').className='fb ok';$('iFb').textContent=g===2?'¡Isla de dos! Ahí al lado vive DO.':'¡Isla de tres!';siguiente(this,()=>this.ronda());}
+    else{this.err++;cara($('xEsc').firstChild,'ups');$('iFb').className='fb';$('iFb').textContent=g?'Esa isla tiene '+g+' teclas. Buscá la de '+this.obj+'.':'Tocá una tecla NEGRA.';if(this.err>=2){J.pistas++;$('iKb').classList.remove('oculto');this.marcar(true);}}
   },
   resumen(J){return 'Encontraste '+J.aciertos+' islas.';},
 };
@@ -1408,7 +1551,7 @@ function figSVG(d){
   const hueco=d===2;return '<svg viewBox="0 0 30 60"><ellipse cx="12" cy="46" rx="9" ry="6.5" transform="rotate(-20 12 46)" fill="'+(hueco?'#fff':'#22243A')+'" stroke="#22243A" stroke-width="3"/><line x1="20" y1="44" x2="20" y2="6" stroke="#22243A" stroke-width="3"/></svg>';
 }
 const LeerRitmo={
-  titulo:'Leé el ritmo',pj:'renata',rondas:4,BPM:76,
+  titulo:'Leé el ritmo',pj:'renata',rondas:4,BPM:76,libre:'caja',
   iniciar(J){
     this.zona=marco('renata','feliz','');
     this.zona.innerHTML='<div class="figs" id="lrF"></div><button id="tambor" class="apagado">¡PUM!</button><div class="fb" id="lrFb"></div><div style="display:flex;gap:10px"><button class="btn" id="lrGo">'+IC.play+' Empezar</button><button class="btn sec" id="lrOye">Escuchar cómo suena</button></div>';
@@ -1443,10 +1586,10 @@ const LeerRitmo={
     const p=60/this.BPM*1000,tol=.35*p,g=this.golpes.slice(),fb=$('lrFb');let ok=g.length===this.esperados.length;
     if(ok)for(let i=0;i<g.length;i++)if(Math.abs(g[i]-this.esperados[i])>tol){ok=false;break;}
     [...$('lrF').children].forEach(x=>x.classList.remove('si'));
-    if(ok){J.aciertos++;marcarRonda();A.acierto();cara($('xEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=azar(['¡Leíste perfecto!','¡Justo a tiempo!','¡Renata baila!']);this.niv++;setTimeout(()=>this.ok()&&this.ronda(),1500);return;}
+    if(ok){J.aciertos++;marcarRonda();A.acierto();cara($('xEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=azar(['¡Leíste perfecto!','¡Justo a tiempo!','¡Renata baila!']);this.niv++;siguiente(this,()=>this.ronda());return;}
     this.int++;cara($('xEsc').firstChild,'piensa');fb.className='fb';
     fb.textContent=g.length<this.esperados.length?'Faltaron golpes: eran '+this.esperados.length+'. Las TAA duran dos.':g.length>this.esperados.length?'Hubo golpes de más: en el silencio, ¡shh!':'¡Casi! Tocá justo con el clic del metrónomo.';
-    if(this.int>=3){J.pistas++;marcarRonda();this.niv=Math.max(0,this.niv-1);fb.textContent='¡Lo practicamos! Vamos con otro.';setTimeout(()=>this.ok()&&this.ronda(),1500);}
+    if(this.int>=3){J.pistas++;marcarRonda();this.niv=Math.max(0,this.niv-1);fb.textContent='¡Lo practicamos! Vamos con otro.';siguiente(this,()=>this.ronda());}
   },
   resumen(J){return 'Leíste y tocaste '+J.aciertos+' ritmos.';},
 };
@@ -1454,7 +1597,7 @@ function metro(t,fuerte){const a=A.ctx(),o=a.createOscillator(),g=a.createGain()
 
 /* ============ ACTIVIDAD: la canción al piano, por partes ============ */
 const Piano={
-  titulo:'Al piano',pj:'dominic',rondas:2,
+  titulo:'Al piano',pj:'dominic',rondas:2,teclado:'guia',libre:'lab',
   iniciar(J){
     const u=unidad(J.op.unidad),c=u.cancion;this.c=c;this.u=u;J.op.hab=c.pj;
     const parte=J.op.parte;this.parte=parte;
@@ -1510,8 +1653,8 @@ const Piano={
     $('pFb').className='fb ok';$('pFb').textContent=manual?'¡Bravo! Papá lo confirma.':sinRitmo?'¡Todas las notas! El ritmo lo seguimos practicando.':azar(['¡Sonó genial!','¡Así se toca!','¡Qué pianista!']);
     this.intRitmo=0;
     if(J.ronda>=J.total){const st=uEst(this.u.id);if(this.parte==='completa'){if(!st.cancion){st.cancion=true;if(!E.cancionero.includes(this.u.id))E.cancionero.push(this.u.id);}}else st.partes[this.parte]=true;
-      return setTimeout(()=>this.ok()&&terminar(),1500);}
-    setTimeout(()=>{if(!this.ok())return;$('xCon').textContent='¡Otra vez, para que quede!';this.demo();},1700);
+      return siguiente(this,()=>terminar(),'Terminar');}
+    siguiente(this,()=>{$('xCon').textContent='¡Otra vez, para que quede!';this.demo();},'Otra vez');
   },
   resumen(J){return this.parte==='completa'?'¡Tocaste «'+this.c.titulo+'» entera!':'Aprendiste la parte '+(this.parte+1)+' de «'+this.c.titulo+'».';},
 };
@@ -1551,7 +1694,7 @@ const Caja={
     const m=this.m,fb=$('cjFb');let ok=true;
     T.caja.filas.forEach(f=>{const quiere=m.obj[f.id]||[];for(let i=0;i<8;i++)if(this.grid[f.id][i]!==quiere.includes(i))ok=false;});
     if(ok){J.aciertos=1;marcarRonda();A.acierto();cara($('xEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent='¡Misión cumplida! Escuchalo sonar.';E.vistos.push('c:'+m.id);
-      if(!this.tim)this.tocarParar();setTimeout(()=>{if(this.tim)this.tocarParar();this.ok()&&terminar();},3200);}
+      if(!this.tim)this.tocarParar();siguiente(this,()=>{if(this.tim)this.tocarParar();terminar();},'Terminar');}
     else{J.pistas++;cara($('xEsc').firstChild,'piensa');fb.className='fb';fb.textContent='Casi… Los números son los pasos: el 1 es el primer cuadradito. Revisá la consigna.';}
   },
   resumen(){return this.m?'Misión «'+this.m.titulo+'» cumplida.':'¡Qué ritmo!';},
@@ -1659,6 +1802,7 @@ function pintarEstudio(){
   const tarj=(ic,tit,sub,fn)=>{const b=document.createElement('button');b.className='ecard';b.innerHTML='<div class="eic">'+ic+'</div><b>'+tit+'</b><small>'+sub+'</small>';b.onclick=()=>{A.ctx();fn();};g.appendChild(b);};
   const sec=t=>g.insertAdjacentHTML('beforeend','<h3 class="esec">'+t+'</h3>');
   sec('Laboratorio');
+  tarj(IC.teclado,'Laboratorio de sonidos','Tocá libre con el piano o el Arturia y probá sonidos',()=>empezar('lab',{}));
   tarj(icJuego('eco'),'Caja de ritmos','Inventá ritmos con la banda',()=>empezar('caja',{}));
   T.caja.misiones.forEach(m=>tarj(icJuego('pulso'),'Misión: '+m.titulo,m.txt,()=>empezar('caja',{mision:m.id})));
   sec('El carnaval de los animales');
@@ -1704,7 +1848,7 @@ function pintarNav(){$('nav').innerHTML=NAV.map(([id,ic,t])=>'<button data-s="'+
   $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{A.ctx();irNav(b.dataset.s);});}
 
 const AgudoGrave=Object.assign({},Quiz,{titulo:'¿Agudo o grave?',pj:'miranda',iniciar(J){J.op.gen='agudograve';Quiz.iniciar.call(this,J);}});
-const JUEGOS={escondite:Escondite,eco:Eco,subebaja:SubeBaja,oido:Oido,pulso:Pulso,quien:Quien,crear:Crear,simondice:SimonDice,canto:Canto,lectura:Lectura,
+const JUEGOS={lab:Lab,escondite:Escondite,eco:Eco,subebaja:SubeBaja,oido:Oido,pulso:Pulso,quien:Quien,crear:Crear,simondice:SimonDice,canto:Canto,lectura:Lectura,
   leccion:Leccion,escucha:Object.assign({},Quiz,{titulo:'Escucha'}),teoria:Object.assign({},Quiz,{titulo:'Teoría'}),agudograve:AgudoGrave,islas:Islas,leerritmo:LeerRitmo,piano:Piano,caja:Caja,cierre:Cierre};
 // cada juego sabe si su sesión sigue viva (evita temporizadores huérfanos)
 Object.values(JUEGOS).forEach(g=>{g.ok=function(){return !!(J&&J.vivo&&J.sid===this.sid);};});
@@ -1731,7 +1875,7 @@ $('bAjMidi').onclick=async()=>{try{await Midi.conectar();E.prefs.midi=true;guard
 $('bTodos').onclick=()=>{PJ.forEach(p=>{if(!E.despiertos.includes(p.id))E.despiertos.push(p.id);});guardar();toast('Ya los conocés a todos');};
 $('bDormir').onclick=()=>{E.hoy={fecha:hoyStr(),despiertos:[],premio:false};E.dias=E.dias.filter(d=>d!==hoyStr());guardar();toast('Todos a dormir 😴');};
 $('bReset').onclick=()=>{if(confirm('¿Borrar todo el progreso en este dispositivo?')){E=estadoNuevo();guardar();toast('Progreso borrado');}};
-$('bSalir').onclick=salirJuego;
+$('bSalir').onclick=salirJuego;$('bAyuda').onclick=ayudaJuego;
 
 /* ============ ACTUALIZACIONES ============ */
 async function versionRemota(){try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/APP_VERSION='([\d.]+)'/);return m?m[1]:null;}catch(e){return null;}}
