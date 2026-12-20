@@ -340,6 +340,23 @@ h1,h2,h3{letter-spacing:.3px}
 .papa h2{font-size:24px;display:flex;align-items:center;gap:8px}.papa h2 .ic{width:32px;height:32px}
 .modal p{margin:0;font-size:18px}
 .modal{box-shadow:0 8px 0 var(--mid)}
+/* usuarios */
+.quienTit{font-family:'Lilita One';font-weight:400;font-size:44px;margin:10px 0 0}
+#quienGrid{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.ucard{width:200px;background:#fff;border:3px solid var(--mid);border-radius:26px;box-shadow:var(--sombra);padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mid);background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fff),#fff 60%)}
+.ucard b{font-family:'Lilita One';font-weight:400;font-size:26px}
+.ucard small{display:flex;align-items:center;gap:4px;opacity:.6}
+.ucard.nuevo{justify-content:center;border-style:dashed;box-shadow:none;background:none}
+.mas{font-family:'Lilita One';font-size:90px;line-height:1;opacity:.5}
+.pinVis{display:flex;gap:14px}.pinVis i{width:22px;height:22px;border-radius:50%;border:3px solid var(--mid)}.pinVis i.on{background:var(--mid)}
+.pinPad{display:grid;grid-template-columns:repeat(3,72px);gap:10px}
+.pinPad button{height:62px;border-radius:16px;border:3px solid var(--mid);background:#fff;font-family:'Lilita One';font-size:26px;box-shadow:0 3px 0 var(--mid)}
+.altaU{display:flex;flex-direction:column;gap:12px;width:100%}
+.altaU input{font-family:inherit;font-size:20px;font-weight:700;padding:12px 14px;border:3px solid var(--mid);border-radius:14px;-webkit-user-select:text;user-select:text}
+.eligePj{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.eligePj button{background:#fff;border:3px solid transparent;border-radius:16px;padding:4px}.eligePj button.sel{border-color:var(--mid);background:#FFF3D1}
+.eligePj .pj{width:64px;height:64px}
+.cargando{font-weight:800;opacity:.5}
 /* móvil y pantallas chicas */
 @media (max-width:760px){
   .marco{grid-template-columns:1fr;gap:10px}
@@ -368,6 +385,9 @@ h1,h2,h3{letter-spacing:.3px}
   </div>
 </section>
 
+<!-- QUIÉN TOCA HOY -->
+<section class="scr" id="s-quien"><div class="barra"><img class="logo" src="img/logo.webp" alt="Music Animals" onerror="this.outerHTML='<h2 class=&quot;logoTxt&quot;>Music Animals</h2>'"></div>
+  <div class="cont"><h1 class="quienTit">¿Quién toca hoy?</h1><div id="quienGrid"></div></div></section>
 <!-- CAMINO -->
 <section class="scr" id="s-camino"><div class="barra"><h2>Mi camino · La banda despierta</h2></div><div class="cont"><div id="mapa"></div></div></section>
 <!-- BANDA -->
@@ -408,7 +428,7 @@ h1,h2,h3{letter-spacing:.3px}
 
 <script>
 'use strict';
-const APP_VERSION='0.6.0';
+const APP_VERSION='0.6.1';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -486,30 +506,34 @@ function cara(el,c){if(el&&el.dataset&&el.dataset.id)ponerCara(el,c);}
 function anima(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 
 /* ============ ESTADO (local-first) ============ */
-const LS_E='ma_estado_v1',LS_C='ma_cola_v1';
+const LS_C='ma_cola_v1',LS_U='ma_user',LS_US='ma_usuarios',LS_PIN='ma_pins';
+let U=null; // usuario actual {id,nombre,pj,pin}
+const lsE=()=>'ma_estado_v1_'+(U?U.id:'anon');
+// migración: el progreso anterior (sin usuarios) pasa a Gina
+try{const viejo=localStorage.getItem('ma_estado_v1');if(viejo&&!localStorage.getItem('ma_estado_v1_gina')){localStorage.setItem('ma_estado_v1_gina',viejo);}if(viejo)localStorage.removeItem('ma_estado_v1');}catch(e){}
 // despiertos = personajes CONOCIDOS (permanente). hoy.despiertos = despertados HOY.
 function estadoNuevo(){return{v:1,despiertos:['dominic'],juegos:{},porAvisar:[],prefs:{micro:false,midi:false,clase:['DO']},hoy:{fecha:'',despiertos:[],premio:false},dias:[],canciones:[],unidad:1,unid:{},xp:{},subidas:[],hist:[],vistos:[],cancionero:[],ensayos:0,sorpresa:0,act:Date.now()};}
 const hoyStr=()=>new Date().toLocaleDateString('sv');
-let E;try{E=JSON.parse(localStorage.getItem(LS_E))||estadoNuevo();}catch(e){E=estadoNuevo();}
+let E=estadoNuevo();
 function normalizar(){const n=estadoNuevo();for(const k in n)if(E[k]===undefined)E[k]=n[k];if(!E.prefs.clase)E.prefs.clase=['DO'];if(E.hoy.fecha!==hoyStr())E.hoy={fecha:hoyStr(),despiertos:[],premio:false};}
 normalizar();
 let tGuardar=0;
-function guardar(){E.act=Date.now();try{localStorage.setItem(LS_E,JSON.stringify(E));}catch(e){}clearTimeout(tGuardar);tGuardar=setTimeout(()=>encolar({accion:'saveEstado',estado:E},'estado'),1500);}
+function guardar(){if(!U)return;E.act=Date.now();try{localStorage.setItem(lsE(),JSON.stringify(E));}catch(e){}clearTimeout(tGuardar);tGuardar=setTimeout(()=>encolar({accion:'saveEstado',estado:E},'estado:'+U.id),1500);}
 function cola(){try{return JSON.parse(localStorage.getItem(LS_C))||[];}catch(e){return[];}}
-function encolar(item,clave){let c=cola();if(clave)c=c.filter(x=>x._k!==clave);item._k=clave||('s'+Date.now());c.push(item);localStorage.setItem(LS_C,JSON.stringify(c));vaciar();}
+function encolar(item,clave){if(!U)return;item.u=item.u||U.id;item.pin=U.pin||'';let c=cola();if(clave)c=c.filter(x=>x._k!==clave);item._k=clave||('s'+Date.now());c.push(item);localStorage.setItem(LS_C,JSON.stringify(c));vaciar();}
 let vaciando=false;
 async function vaciar(){
   if(!CONFIG.API||vaciando||!navigator.onLine)return;vaciando=true;
   try{let c=cola();while(c.length){const it=c[0];
       const r=await fetch(CONFIG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(it)});
-      const j=await r.json();if(!j.ok)throw new Error(j.error||'error');
+      const j=await r.json();if(!j.ok&&!['pin','accion desconocida'].includes(j.error))throw new Error(j.error||'error'); // pin/acción inválida: se descarta
       c=cola().filter(x=>x._k!==it._k);localStorage.setItem(LS_C,JSON.stringify(c));}
   }catch(e){console.warn('sync',e);}vaciando=false;
 }
 async function bajarEstado(){
   if(!CONFIG.API)return;
-  try{const r=await fetch(CONFIG.API+'?accion=getEstado');const j=await r.json();
-    if(j.ok&&j.estado){E=unirEstado(E,j.estado);normalizar();localStorage.setItem(LS_E,JSON.stringify(E));pintarInicio();}}catch(e){}
+  if(!U)return;try{const r=await fetch(CONFIG.API+'?accion=getEstado&u='+encodeURIComponent(U.id)+'&pin='+encodeURIComponent(U.pin||''));const j=await r.json();
+    if(j.ok&&j.estado){E=unirEstado(E,j.estado);normalizar();localStorage.setItem(lsE(),JSON.stringify(E));if($('s-inicio').classList.contains('on'))pintarInicio();}}catch(e){}
 }
 function unirEstado(a,b){
   const r=JSON.parse(JSON.stringify(a.act>=b.act?a:b));
@@ -663,7 +687,7 @@ function pintarInicio(){
   const quien=dsp.length?dsp[dsp.length-1]:PJ[0];
   const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(quien,96,false,dsp.length?'feliz':'duerme'));
   $('holaTxt').textContent=!dsp.length?'Shhh… ¡están todos dormidos! Tocá a uno para despertarlo con música.':
-    falta?'¡Buenos días, '+CONFIG.NOMBRE+'! '+(falta===1?'Falta 1':'Faltan '+falta)+' por despertar.':'¡Toda la banda despierta! ¿A qué jugamos?';
+    falta?'¡Buenos días, '+(U?U.nombre:'')+'! '+(falta===1?'Falta 1':'Faltan '+falta)+' por despertar.':'¡Toda la banda despierta! ¿A qué jugamos?';
   // semana
   const sem=$('semana');sem.innerHTML='';const hoy=new Date();const lun=new Date(hoy);lun.setDate(hoy.getDate()-((hoy.getDay()+6)%7));
   ['L','M','X','J','V','S','D'].forEach((l,i)=>{const d=new Date(lun);d.setDate(lun.getDate()+i);const ds=d.toLocaleDateString('sv');
@@ -1489,7 +1513,7 @@ const Cierre={
     const u=unidad(Ens.u),completa=finEnsayo(),st=uEst(u.id);
     const xp=Object.entries(Ens.xp).filter(([,v])=>v>0);
     const sub=E.subidas.splice(0);guardar();
-    const c=$('jCont');c.innerHTML='<div class="cierre"><div class="ciIzq" id="ciPj"></div><div class="ciDer"><h1>'+(completa?'¡Completaste «'+u.titulo+'»!':'¡Muy bien, '+CONFIG.NOMBRE+'!')+'</h1>'+
+    const c=$('jCont');c.innerHTML='<div class="cierre"><div class="ciIzq" id="ciPj"></div><div class="ciDer"><h1>'+(completa?'¡Completaste «'+u.titulo+'»!':'¡Muy bien, '+(U?U.nombre:'')+'!')+'</h1>'+
       '<div class="ciLista">'+Ens.hechos.map(h=>'<div>'+IC.estrella+' '+h+'</div>').join('')+'</div>'+
       '<div class="ciXP">'+xp.map(([pj,v])=>'<span class="xpChip" style="--c:'+pjId(pj).color+'"><span class="mini" data-pj="'+pj+'"></span>+'+v+'</span>').join('')+'</div>'+
       sub.map(s=>'<div class="subida">'+IC.estrella+' <b>'+pjId(s.pj).nombre+'</b> subió a nivel '+s.nivel+': '+T.banda[s.pj].niveles[s.nivel-1]+'</div>').join('')+
@@ -1597,16 +1621,17 @@ function pintarPerfil(){
   const traba={};E.hist.slice(-80).forEach(h=>{const k=h.id;traba[k]=traba[k]||{n:0,p:0,a:0,t:0};traba[k].n++;traba[k].p+=h.p;traba[k].a+=h.a;traba[k].t+=h.t||0;});
   const dif=Object.entries(traba).filter(([,v])=>v.n>=2&&v.t&&v.a/v.t<.6).map(([k])=>(JUEGOS[k]&&JUEGOS[k].titulo)||k);
   const u=uActual(),st=uEst(u.id);
-  $('perfilCont').innerHTML='<div class="pcab"><div class="pav" id="pAv"></div><div><h1>'+CONFIG.NOMBRE+'</h1><div class="pstats">'+
+  $('perfilCont').innerHTML='<div class="pcab"><div class="pav" id="pAv"></div><div><h1>'+(U?U.nombre:'')+'</h1><div class="pstats">'+
     [[IC.estrella,tot,'ensayos'],[IC.sol,dias,'días con sol'],[IC.notas,can,'canciones'],[IC.libreta,mel,'melodías']].map(([i,n,t])=>'<span>'+i+'<b>'+n+'</b>'+t+'</span>').join('')+'</div></div></div>'+
     '<div class="papa"><h2>'+IC.libreta+' Notas para papá</h2>'+
     '<p><b>Ahora:</b> unidad '+u.id+' «'+u.titulo+'». '+u.objetivo+'</p>'+
     '<p><b>Esta semana</b> ('+h7.length+' actividades): '+(Object.entries(porHab).map(([pj,n])=>T.banda[pj].hab+' '+n).join(' · ')||'todavía nada')+'.</p>'+
     '<p><b>Dónde le cuesta:</b> '+(dif.length?dif.join(', ')+'. Conviene repetirlo con calma, con vos al lado.':'nada que destacar por ahora.')+'</p>'+
     '<p><b>Para comentar con la profe:</b> canción de la unidad «'+u.cancion.titulo+'» '+(st.cancion?'aprendida':'en práctica ('+st.partes.filter(Boolean).length+'/'+u.cancion.partes.length+' partes)')+'. Notas que lee: '+E.prefs.clase.join(', ')+'.</p></div>'+
-    '<button class="btn sec" id="bIrAjustes">'+IC.ajustes+' Ajustes</button>';
-  $('pAv').appendChild(pjEl(pjId('dominic'),90,false,'feliz'));
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sec" id="bIrAjustes">'+IC.ajustes+' Ajustes</button><button class="btn sec" id="bCambiar">'+IC.volver+' Cambiar de usuario</button></div>';
+  $('pAv').appendChild(pjEl(pjId(U.pj||'dominic'),90,false,'feliz'));
   $('bIrAjustes').onclick=()=>{pintarAjustes();ir('s-ajustes');};
+  $('bCambiar').onclick=()=>{guardar();U=null;localStorage.removeItem(LS_U);pintarQuien();ir('s-quien');};
 }
 const NAV=[['s-inicio','casa','Casa',()=>pintarInicio()],['s-camino','estrella','Camino',pintarCamino],['s-banda','medalla','Banda',pintarBanda],['s-estudio','teclado','Estudio',pintarEstudio],['s-perfil','libreta','Perfil',pintarPerfil]];
 function irNav(id){const n=NAV.find(x=>x[0]===id);if(n)n[3]();ir(id);}
@@ -1656,6 +1681,62 @@ $('bNueva').onclick=actualizar;
 $('bActualizar').onclick=async()=>{const v=await versionRemota();if(v&&v!==APP_VERSION)actualizar();else{$('ajVerTxt').textContent=v?'Ya tenés la última':'Sin conexión';actualizar();}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){comprobarVersion();if($('s-inicio').classList.contains('on'))pintarInicio();}});
 
+/* ============ USUARIOS ============ */
+// modo según el dispositivo: el móvil tendrá una versión reducida (v0.8)
+const MODO=matchMedia('(max-width:760px)').matches?'movil':'completo';document.body.dataset.modo=MODO;
+const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
+async function cargarUsuarios(){
+  let us=lsJ(LS_US,[]);
+  if(CONFIG.API&&navigator.onLine){try{const r=await fetch(CONFIG.API+'?accion=getUsuarios');const j=await r.json();if(j.ok&&j.usuarios){us=j.usuarios;localStorage.setItem(LS_US,JSON.stringify(us));}}catch(e){}}
+  if(!us.length)us=[{id:'gina',nombre:'Gina',pj:'dominic',conPin:false}];
+  return us;
+}
+async function pintarQuien(){
+  const g=$('quienGrid');g.innerHTML='<div class="cargando">Cargando…</div>';
+  const us=await cargarUsuarios();g.innerHTML='';
+  us.forEach(u=>{const b=document.createElement('button');b.className='ucard';const p=pjId(u.pj)||PJ[0];b.style.setProperty('--c',p.color);
+    b.appendChild(pjEl(p,150,false,'3d'));b.insertAdjacentHTML('beforeend','<b>'+u.nombre+'</b>'+(u.conPin?'<small>'+IC.candado+' con PIN</small>':''));
+    b.onclick=()=>{A.ctx();elegirUsuario(u);};g.appendChild(b);});
+  const n=document.createElement('button');n.className='ucard nuevo';n.innerHTML='<div class="mas">+</div><b>Nuevo</b>';n.onclick=nuevoUsuario;g.appendChild(n);
+}
+function elegirUsuario(u){
+  const pins=lsJ(LS_PIN,{});
+  if(!u.conPin)return entrar({id:u.id,nombre:u.nombre,pj:u.pj,pin:''});
+  if(pins[u.id])return entrar({id:u.id,nombre:u.nombre,pj:u.pj,pin:pins[u.id]});
+  pedirPin('Hola, '+u.nombre+'. Tu PIN:',async pin=>{
+    let ok=true;try{const r=await fetch(CONFIG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'login',u:u.id,pin})});ok=(await r.json()).ok;}catch(e){toast('Sin conexión: no puedo comprobar el PIN');return false;}
+    if(!ok)return false;pins[u.id]=pin;localStorage.setItem(LS_PIN,JSON.stringify(pins));entrar({id:u.id,nombre:u.nombre,pj:u.pj,pin});return true;});
+}
+function pedirPin(tit,fn){
+  let v='';const m=modal([],tit,'',[{t:'Cancelar',sec:true,f:cerrarModal}]);
+  const vis=document.createElement('div');vis.className='pinVis';const pad=document.createElement('div');pad.className='pinPad';
+  const pintar=()=>vis.innerHTML=[0,1,2,3].map(i=>'<i class="'+(i<v.length?'on':'')+'"></i>').join('');pintar();
+  [1,2,3,4,5,6,7,8,9,'',0,'←'].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k==='')b.style.visibility='hidden';
+    b.onclick=async()=>{if(k==='←'){v=v.slice(0,-1);pintar();return;}if(v.length>=4)return;v+=k;pintar();
+      if(v.length===4){const ok=await fn(v);if(ok===false){anima(vis,'tiembla');v='';setTimeout(pintar,300);}else cerrarModal();}};pad.appendChild(b);});
+  m.insertBefore(pad,m.lastChild);m.insertBefore(vis,pad);
+}
+function nuevoUsuario(){
+  let pj='dominic';const m=modal([],'Nuevo músico','',[{t:'Cancelar',sec:true,f:cerrarModal},{t:'Crear',f:crear}]);
+  const f=document.createElement('div');f.className='altaU';
+  f.innerHTML='<input id="nuNom" maxlength="20" placeholder="Nombre" autocomplete="off"><div class="eligePj" id="nuPj"></div><input id="nuPin" maxlength="4" inputmode="numeric" placeholder="PIN de 4 números (opcional)">';
+  m.insertBefore(f,m.lastChild);
+  PJ.forEach(p=>{const b=document.createElement('button');b.appendChild(pjEl(p,64,false,'feliz'));if(p.id===pj)b.classList.add('sel');b.onclick=()=>{pj=p.id;f.querySelectorAll('#nuPj button').forEach(x=>x.classList.toggle('sel',x===b));};$('nuPj').appendChild(b);});
+  async function crear(){
+    const nombre=$('nuNom').value.trim(),pin=$('nuPin').value.replace(/\D/g,'');
+    if(!nombre){toast('Escribí un nombre');return;}if(pin&&pin.length!==4){toast('El PIN tiene que tener 4 números');return;}
+    try{const r=await fetch(CONFIG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'crearUsuario',nombre,pj,pin})});const j=await r.json();
+      if(!j.ok)throw new Error(j.error);cerrarModal();if(pin){const pins=lsJ(LS_PIN,{});pins[j.id]=pin;localStorage.setItem(LS_PIN,JSON.stringify(pins));}
+      entrar({id:j.id,nombre,pj,pin});}
+    catch(e){toast('No pude crear el usuario: hace falta conexión');}
+  }
+}
+function entrar(u){
+  U=u;localStorage.setItem(LS_U,JSON.stringify(u));
+  E=lsJ(lsE(),null)||estadoNuevo();normalizar();asegurarConocidos();
+  ir('s-inicio');pintarInicio();bajarEstado();vaciar();setTimeout(avisosPendientes,800);
+}
+
 /* ============ ARRANQUE ============ */
 function ponerIconos(){
   $('bAjustes').innerHTML=IC.ajustes;$('bSalir').innerHTML=IC.cerrar;$('bVolverAj').innerHTML=IC.volver;
@@ -1669,7 +1750,8 @@ ponerIconos();
 document.addEventListener('pointerdown',function un(){A.ctx();if(E.prefs.midi&&!Midi.acc&&navigator.requestMIDIAccess)Midi.conectar().catch(()=>{});document.removeEventListener('pointerdown',un);},{once:true});
 async function boot(){
   try{const r=await fetch('content/t1.json');T=await r.json();}catch(e){toast('No pude cargar el contenido');return;}
-  normalizar();asegurarConocidos();pintarNav();ir('s-inicio');pintarInicio();bajarEstado();vaciar();setTimeout(comprobarVersion,1500);setTimeout(avisosPendientes,800);
+  pintarNav();setTimeout(comprobarVersion,1500);
+  const u=lsJ(LS_U,null);if(u)entrar(u);else{pintarQuien();ir('s-quien');}
 }
 boot();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
