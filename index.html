@@ -108,7 +108,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 <section class="scr on" id="s-inicio">
   <div class="barra"><h2>Music Animals</h2><button class="redondo" id="bAjustes" aria-label="Ajustes">⚙️</button></div>
   <div class="cont">
-    <div id="hola"><div class="pj" id="holaPj" style="width:110px;height:110px"></div><div class="bocadillo" id="holaTxt"></div></div>
+    <div id="hola"><div class="pj" id="holaPj" style="width:130px;height:130px"></div><div class="bocadillo" id="holaTxt"></div></div>
     <div id="grid"></div>
     <div class="ver" id="ver"></div>
   </div>
@@ -138,7 +138,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 
 <script>
 'use strict';
-const APP_VERSION='0.2.0';
+const APP_VERSION='0.2.1';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -177,7 +177,7 @@ function ponerCara(d,cara,dormido){
   if(CARAS[p.id]===false)return ph();
   const img=new Image();img.alt=p.nombre;img.draggable=false;
   img.onload=()=>{CARAS[p.id]=true;};
-  img.onerror=()=>{if(cara!=='feliz'&&CARAS[p.id]){img.onerror=ph;img.src='img/pj/'+p.id+'/feliz.webp';}else{CARAS[p.id]=false;ph();}};
+  img.onerror=()=>{if(cara!=='feliz'){img.onerror=()=>{CARAS[p.id]=false;ph();};img.src='img/pj/'+p.id+'/feliz.webp';}else{CARAS[p.id]=false;ph();}};
   img.src='img/pj/'+p.id+'/'+cara+'.webp';d.appendChild(img);
 }
 function cara(el,c){if(el&&el.dataset&&el.dataset.id)ponerCara(el,c);}
@@ -328,7 +328,7 @@ function pintarInicio(){
     c.onclick=()=>{A.ctx();if(!desp){toast(p.nombre+' todavía duerme. ¡Jugá con sus amigos para despertarle!');return;}if(!p.juego){toast('El juego de '+p.nombre+' llega pronto');return;}empezar(p.juego);};
     g.appendChild(c);
   });
-  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(PJ[0],110,false,E.despiertos.length<=1?'piensa':'feliz'));
+  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(PJ[0],130,false,'3d'));
   const n=E.despiertos.length;
   $('holaTxt').textContent=n<=1?'¡Hola '+CONFIG.NOMBRE+'! Soy Dominic. Mis amigos están dormidos… ¿me ayudás a despertarlos con música?':
     '¡Hola '+CONFIG.NOMBRE+'! Ya despertamos a '+n+' de 7. ¿A qué jugamos hoy?';
@@ -337,7 +337,7 @@ function pintarInicio(){
 function avisosPendientes(){
   if(!E.porAvisar.length)return;
   const id=E.porAvisar.shift();guardar();const p=pjId(id);
-  modal([pjEl(p,150,false,'sorpresa')],'¡'+p.nombre+' se despertó!',p.nombre+' es '+p.nota+'. '+(p.juego?'Ya podés jugar a «'+p.jn+'».':'Su juego llega pronto.'),
+  modal([pjEl(p,190,false,'3d')],'¡'+p.nombre+' se despertó!',p.nombre+' es '+p.nota+'. '+(p.juego?'Ya podés jugar a «'+p.jn+'».':'Su juego llega pronto.'),
     [{t:'¡Genial!',f:()=>{cerrarModal();setTimeout(avisosPendientes,300);}}]);
   [60,64,67,72].forEach((n,i)=>A.nota(n,{cuando:i*.12,dur:.6,vel:.5}));
 }
