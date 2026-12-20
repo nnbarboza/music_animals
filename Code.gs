@@ -1,6 +1,7 @@
 /**
  * Music Animals · backend (Google Apps Script asociado al Sheet)
  * Hojas que crea solas: "estado" (A1 = JSON del progreso) y "sesiones" (una fila por partida).
+ * Primera vez: elegí la función "setup" arriba y pulsá Ejecutar (pide permisos una vez).
  * Publicar: Implementar > Nueva implementación > Aplicación web
  *   Ejecutar como: Yo · Quién tiene acceso: Cualquier persona
  */
@@ -9,6 +10,15 @@ function hoja_(nombre, cabecera) {
   let h = ss.getSheetByName(nombre);
   if (!h) { h = ss.insertSheet(nombre); if (cabecera) h.appendRow(cabecera); }
   return h;
+}
+function setup() {
+  hoja_('estado');
+  const h = hoja_('sesiones', ['fecha', 'juego', 'rondas', 'aciertos', 'pistas', 'segundos', 'animo']);
+  h.setFrozenRows(1);
+  h.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm');
+  const ss = SpreadsheetApp.getActive(), h1 = ss.getSheetByName('Hoja 1') || ss.getSheetByName('Sheet1');
+  if (h1 && h1.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(h1);
+  Logger.log('Listo: pestañas estado y sesiones');
 }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
