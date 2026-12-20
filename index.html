@@ -338,18 +338,18 @@ body.connav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .subida{background:#FFF3D1;border:2.5px solid var(--mid);border-radius:14px;padding:8px 12px;font-weight:700}
 .ciU{font-weight:800;opacity:.7}
 /* camino */
-#mapa{position:relative;width:min(100%,1200px,calc((100vh - 200px)*2.5));aspect-ratio:1200/480;background:radial-gradient(rgba(85,185,165,.18) 2px,transparent 2.2px) 0 0/18px 18px,#fff;border:3px solid var(--mid);border-radius:26px;box-shadow:var(--sombra)}
+#mapa{position:relative;margin:0 auto;width:min(100%,1200px,calc((100dvh - 190px)*1.5));aspect-ratio:1536/1024;background:#F6D9B0 url(img/camino.webp) center/cover;overflow:hidden;border:3px solid var(--mid);border-radius:26px;box-shadow:var(--sombra)}
 .ruta{position:absolute;inset:0;width:100%;height:100%}
 .nota.actual ellipse{animation:latido 1.4s ease-in-out infinite}
 @keyframes latido{50%{stroke-width:7}}
 .parada{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0}
-.pfig .pj{width:min(8vw,96px)!important;height:min(8vw,96px)!important}
-.parada.cerrada .pfig{filter:grayscale(1);opacity:.5}
+.pfig .pj{width:min(9vw,110px)!important;height:min(9vw,110px)!important;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.parada.cerrada .pfig{filter:grayscale(.75) brightness(1.05)}
 .parada.actual .pfig{animation:flota 2s ease-in-out infinite}
 @keyframes flota{50%{transform:translateY(-8px)}}
-.petq{position:absolute;top:84%;transform:translateX(-50%);width:15%;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;text-align:center}
+.petq{position:absolute;transform:translateX(-50%);max-width:17%;background:rgba(255,252,244,.93);border:2px solid var(--mid);border-radius:14px;padding:3px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;text-align:center}
 .petq b{font-family:'Lilita One';font-weight:400;font-size:clamp(12px,1.3vw,17px);line-height:1.05}
-.petq.cerrada{opacity:.55}
+.petq.cerrada{opacity:.85}.petq.cerrada b{color:#6b6b7a}
 .pnum{font-family:'Lilita One';font-size:13px;color:#fff;border:2px solid var(--mid);border-radius:999px;padding:0 8px;line-height:20px}
 .estrellas{display:flex;gap:2px;font-size:12px;opacity:.85}
 .estrellas .ic{width:18px;height:18px}
@@ -504,7 +504,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 
 <script>
 'use strict';
-const APP_VERSION='0.7.5';
+const APP_VERSION='0.7.6';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -1750,27 +1750,17 @@ function pintarPanelUnidad(){
   $('bEnsayo').onclick=empezarEnsayo;
 }
 // El camino es una melodía: cada unidad es una nota que sube en el pentagrama (DO, RE, MI, FA, SOL, LA)
-const CAMINO={x:i=>250+i*165,y:i=>[370,345,320,295,270,245][i],midi:[60,62,64,65,67,69]};
+// piedras de colores de img/camino.webp (DO rojo → LA violeta), en % del dibujo
+const CAMINO={pos:[[12.8,84],[29.6,72.3],[44,59.2],[59,49.8],[74,41.6],[90.2,33.2]],midi:[60,62,64,65,67,69]};
 function pintarCamino(){
-  const c=$('mapa');let svg='<svg class="ruta" viewBox="0 0 1200 480">';
-  for(let k=0;k<5;k++)svg+='<line x1="40" x2="1170" y1="'+(120+k*50)+'" y2="'+(120+k*50)+'" stroke="#22243A" stroke-width="3" opacity=".55"/>';
-  svg+='<line x1="1160" x2="1160" y1="120" y2="320" stroke="#22243A" stroke-width="4"/><line x1="1170" x2="1170" y1="120" y2="320" stroke="#22243A" stroke-width="9"/>';
-  svg+='<text x="58" y="342" font-size="250" font-family="serif" fill="#22243A">𝄞</text>';
+  const c=$('mapa');c.innerHTML='';
   T.unidades.forEach((u,i)=>{
-    const st=uEst(u.id),abierta=u.id<=E.unidad&&!u.pronto,x=CAMINO.x(i),y=CAMINO.y(i),col=pjId(u.pj).color;
-    const relleno=st.hecha?col:abierta?col:'#fff',op=st.hecha?1:abierta?.55:1;
-    if(i===0)svg+='<line x1="'+(x-48)+'" x2="'+(x+48)+'" y1="370" y2="370" stroke="#22243A" stroke-width="3"/>';
-    svg+='<g class="nota'+(u.id===E.unidad?' actual':'')+'"><ellipse cx="'+x+'" cy="'+y+'" rx="31" ry="23" transform="rotate(-20 '+x+' '+y+')" fill="'+relleno+'" fill-opacity="'+op+'" stroke="#22243A" stroke-width="4"'+(u.pronto?' stroke-dasharray="7 6"':'')+'/>'+
-      '<line x1="'+(x+29)+'" x2="'+(x+29)+'" y1="'+(y-6)+'" y2="'+(y-118)+'" stroke="#22243A" stroke-width="4"/></g>';
-  });
-  svg+='</svg>';c.innerHTML=svg;
-  T.unidades.forEach((u,i)=>{
-    const st=uEst(u.id),abierta=u.id<=E.unidad&&!u.pronto,actual=u.id===E.unidad,x=CAMINO.x(i),y=CAMINO.y(i),p=pjId(u.pj);
+    const st=uEst(u.id),abierta=u.id<=E.unidad&&!u.pronto,actual=u.id===E.unidad,[x,y]=CAMINO.pos[i],p=pjId(u.pj);
     const b=document.createElement('button');b.className='parada'+(st.hecha?' hecha':'')+(actual?' actual':'')+(!abierta?' cerrada':'');
-    b.style.left=(x/1200*100)+'%';b.style.top=((y-118)/480*100)+'%';
+    b.style.left=x+'%';b.style.top=(y-2.5)+'%';
     const fig=document.createElement('div');fig.className='pfig';fig.appendChild(pjEl(p,90,false,abierta?(st.hecha?'festejo':'3d'):'duerme3d'));b.appendChild(fig);
     c.appendChild(b);
-    const et=document.createElement('div');et.className='petq'+(abierta?'':' cerrada');et.style.left=(x/1200*100)+'%';
+    const et=document.createElement('div');et.className='petq'+(abierta?'':' cerrada');et.style.left=x+'%';et.style.top=(y+5)+'%';
     et.innerHTML='<span class="pnum" style="background:'+(abierta?p.color:'#bbb')+'">'+NOTAS[[0,2,4,5,7,9][i]]+'</span><b>'+u.titulo+'</b><span class="estrellas">'+(u.pronto?'Próximamente':[0,1,2,3].map(k=>k<Math.min(st.ensayos,4)?IC.estrella:'<i class="e0"></i>').join(''))+'</span>';
     c.appendChild(et);
     const abrir=()=>{A.nota(CAMINO.midi[i],{dur:.8});
