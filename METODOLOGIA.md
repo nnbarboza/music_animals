@@ -168,7 +168,7 @@ El resultado se graba y queda en su perfil como «producción».
 La navegación es una barra inferior con 5 iconos: Casa · Camino · Banda · Estudio · Perfil.
 
 ### Móvil
-Vertical y con su propia distribución: el «ensayo sin piano» y los juegos de oído, ritmo y voz. Los juegos de teclado completo quedan solo para el iPad.
+Se detecta solo por tamaño de pantalla (en Ajustes se puede forzar iPad o iPhone en cada dispositivo). Funciona en vertical y horizontal. Tiene todo el contenido: los juegos de teclado se tocan en el piano real (micro o MIDI) y, si no hay piano, en un teclado de pantalla de hasta dos octavas. La casa y el camino se deslizan de costado. El progreso es por usuario y se sincroniza con el Sheet, así que se sigue igual en cualquier dispositivo.
 
 ---
 

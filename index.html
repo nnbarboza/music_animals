@@ -408,17 +408,31 @@ body.connav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 .eligePj .pj{width:64px;height:64px}
 .cargando{font-weight:800;opacity:.5}
 /* móvil y pantallas chicas */
-@media (max-width:760px){
-  .marco{grid-template-columns:1fr;gap:10px}
-  .lado{flex-direction:row}.lado .pj{width:90px!important;height:90px!important}
-  .lado .bocadillo:after{display:none}
-  .vineta{grid-template-columns:1fr;min-height:0}.vpj .pj{width:150px!important;height:150px!important}.vtxt{margin:0 14px 18px}.vtxt:before{display:none}
-  .cierre{grid-template-columns:1fr}.ciIzq{display:none}
-  .panelU{flex-wrap:wrap}.panelU .btn{width:100%}
-  .barra .semana{display:none}
-  #nav button span{font-size:12px}#nav button .ic{width:30px;height:30px}
-  .pasos .paso b{display:none}
-}
+/* modo iPhone (automático por pantalla o forzado en Ajustes) */
+body[data-modo=movil] .marco{grid-template-columns:1fr;gap:10px}
+body[data-modo=movil] .lado{flex-direction:row}
+body[data-modo=movil] .lado .pj{width:90px!important;height:90px!important}
+body[data-modo=movil] .lado .bocadillo:after{display:none}
+body[data-modo=movil] .vineta{grid-template-columns:1fr;min-height:0}
+body[data-modo=movil] .vpj .pj{width:150px!important;height:150px!important}
+body[data-modo=movil] .vtxt{margin:0 14px 18px}
+body[data-modo=movil] .vtxt:before{display:none}
+body[data-modo=movil] .cierre{grid-template-columns:1fr}
+body[data-modo=movil] .ciIzq{display:none}
+body[data-modo=movil] .panelU{flex-wrap:wrap}
+body[data-modo=movil] .panelU .btn{width:100%}
+body[data-modo=movil] .barra .semana{display:none}
+body[data-modo=movil] #nav button span{font-size:12px}
+body[data-modo=movil] #nav button .ic{width:30px;height:30px}
+body[data-modo=movil] .pasos .paso b{display:none}
+body[data-modo=movil] .barra h2{font-size:20px;line-height:1.1}body[data-modo=movil] .barra h2 .icj{width:28px;height:28px;vertical-align:-6px}
+body[data-modo=movil] .barra{gap:8px}
+body[data-modo=movil] .kb .w{font-size:9px;padding-bottom:6px;border-width:2px}body[data-modo=movil] .kb .b{border-width:2px}body[data-modo=movil] .kb .w .dot{width:13px;height:13px;border-width:1.5px}
+body[data-modo=movil] .caja{padding:8px;gap:6px}body[data-modo=movil] .cfila{gap:3px}
+body[data-modo=movil] .clab{width:auto;min-width:0}body[data-modo=movil] .clab .pj{width:30px;height:30px}body[data-modo=movil] .clab span,body[data-modo=movil] .clab b{display:none}
+body[data-modo=movil] .celda{width:calc((100vw - 96px)/8.6);height:calc((100vw - 96px)/8.6);border-width:2px;border-radius:8px}
+body[data-modo=movil] #jSig{right:12px;bottom:14px}
+
 @media (max-height:520px){.panelU .puPj{display:none}.puInfo h3{font-size:20px}.vineta{min-height:0}.vpj .pj{width:120px!important;height:120px!important}}
 
 /* ===== v0.6.3 ajustes de inicio, barra y avatares ===== */
@@ -431,6 +445,24 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 #casa{width:min(100cqw,200cqh);height:auto;aspect-ratio:2/1}
 #hola{position:absolute;left:2%;top:3%;z-index:3;max-width:44%;font-family:'Nunito Sans';font-weight:800;font-size:clamp(13px,1.5vw,17px);text-align:left;padding:8px 14px;border-width:2.5px;box-shadow:0 3px 0 var(--mid);width:auto}
 #hola:after{display:none}
+body[data-modo=movil] #casaWrap{container-type:normal;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:22px}
+body[data-modo=movil] #casa{height:calc(100% - 6px);width:auto;max-width:none;flex:none}
+body[data-modo=movil] #hola{max-width:min(300px,40%);font-size:14px}
+body[data-modo=movil] #s-camino .cont{overflow-x:auto;align-items:flex-start;scrollbar-width:none}
+body[data-modo=movil] #mapa{width:auto;height:min(calc(100dvh - 170px),640px);max-width:none;flex:none}
+body[data-modo=movil] #mapa{container-type:size}
+body[data-modo=movil] .pfig .pj{width:13cqh!important;height:13cqh!important}
+body[data-modo=movil] .petq{max-width:16%;padding:2px 6px}body[data-modo=movil] .petq b{font-size:max(10px,2.3cqh)}
+body[data-modo=movil] .estrellas .ic{width:2.6cqh;height:2.6cqh}
+@container (max-height:360px){.petq b,.petq .estrellas{display:none}.petq{padding:1px 3px}.tocarCamino{font-size:13px;padding:4px 10px;left:8px;top:8px}}
+@media (max-height:500px){
+  body[data-modo=movil] #s-inicio .barra{position:absolute;left:0;top:0;padding:6px 10px}
+  body[data-modo=movil] #s-inicio .cont{flex-direction:row;align-items:stretch;gap:10px;padding-top:8px}
+  body[data-modo=movil] #s-inicio .panelU{width:34%;flex:none;align-self:center;margin-top:44px}
+  body[data-modo=movil] #s-inicio .ver{display:none}
+  body[data-modo=movil] #casaWrap{flex:1;height:auto}
+  body[data-modo=movil] #mapa{height:calc(100dvh - 110px)}
+}
 .panelU .puPj{width:64px!important;height:64px!important;overflow:visible}
 .panelU .puPj .pj{width:64px!important;height:64px!important}
 .panelU{min-height:0}
@@ -485,6 +517,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
   <div class="cont">
     <div class="fila"><div>Micrófono<small>Para escuchar el piano, las palmas y la voz</small></div><div><span class="est" id="ajMic"></span> <button class="btn sec" id="bAjMic">Probar</button></div></div>
     <div class="fila"><div>Teclado MIDI<small>Chrome en el Mac o la app Web MIDI Browser</small></div><div><span class="est" id="ajMidi"></span> <button class="btn sec" id="bAjMidi">Conectar</button></div></div>
+    <div class="fila"><div>Pantalla<small>Este dispositivo. Automático elige iPad o iPhone según el tamaño</small></div><div class="chips" id="ajModo"></div></div>
     <div class="fila"><div>Guardado en la nube<small id="ajSyncTxt"></small></div><span class="est" id="ajSync"></span></div>
     <div class="fila"><div>Notas que leyó en clase<small>Lautaro solo pide estas en el pentagrama</small></div><div class="chips" id="ajClase"></div></div>
     <div class="fila"><div>Versión <span id="ajVer"></span><small id="ajVerTxt">Buscá si hay una versión nueva</small></div><button class="btn" id="bActualizar">Actualizar</button></div>
@@ -504,7 +537,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 
 <script>
 'use strict';
-const APP_VERSION='0.7.6';
+const APP_VERSION='0.8.0';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -603,12 +636,13 @@ async function vaciar(){
   try{let c=cola();while(c.length){const it=c[0];
       const r=await fetch(CONFIG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(it)});
       const j=await r.json();if(!j.ok&&!['pin','accion desconocida'].includes(j.error))throw new Error(j.error||'error'); // pin/acción inválida: se descarta
-      c=cola().filter(x=>x._k!==it._k);localStorage.setItem(LS_C,JSON.stringify(c));}
+      c=cola().filter(x=>x._k!==it._k);localStorage.setItem(LS_C,JSON.stringify(c));localStorage.setItem('ma_sync_ok',Date.now());}
   }catch(e){console.warn('sync',e);}vaciando=false;
 }
 async function bajarEstado(){
   if(!CONFIG.API)return;
   if(!U)return;try{const r=await fetch(CONFIG.API+'?accion=getEstado&u='+encodeURIComponent(U.id)+'&pin='+encodeURIComponent(U.pin||''));const j=await r.json();
+    if(j.ok)localStorage.setItem('ma_sync_ok',Date.now());
     if(j.ok&&j.estado){E=unirEstado(E,j.estado);normalizar();localStorage.setItem(lsE(),JSON.stringify(E));if($('s-inicio').classList.contains('on'))pintarInicio();}}catch(e){}
 }
 function unirEstado(a,b){
@@ -749,6 +783,7 @@ async function micSiPref(){if(!E.prefs.micro)return;try{await Mic.iniciar();}cat
 
 // Teclado en pantalla
 function teclado(el,{desde=60,hasta=83,etiquetas=true,colores=true}={}){
+  if(MODO==='movil'&&hasta-desde>23){if(desde<48)desde=48;hasta=Math.min(hasta,desde+23);}
   el.innerHTML='';el.classList.add('kb');const k={};const bl=[];
   for(let n=desde;n<=hasta;n++)if(!base(n).includes('#'))bl.push(n);
   const W=100/bl.length;
@@ -1853,7 +1888,11 @@ function pintarAjustes(){
   $('ajVer').textContent='v'+APP_VERSION;
   const ch=$('ajClase');ch.innerHTML='';PJ.forEach(p=>{const b=document.createElement('button');b.textContent=p.nota;const on=E.prefs.clase.includes(p.nota);b.className=on?'on':'';if(on)b.style.background=p.color;
     b.onclick=()=>{const c=E.prefs.clase;if(c.includes(p.nota)){if(c.length>1)c.splice(c.indexOf(p.nota),1);}else c.push(p.nota);E.prefs.clase=PJ.map(x=>x.nota).filter(n=>c.includes(n));guardar();pintarAjustes();};ch.appendChild(b);});$('ajSync').textContent=CONFIG.API?(cola().length?cola().length+' pendientes':'Al día'):'Sin configurar';
-  $('ajSyncTxt').textContent=CONFIG.API?'Google Sheet':'Falta la URL del Apps Script';
+  const ok=+localStorage.getItem('ma_sync_ok')||0,hace=ok?Math.round((Date.now()-ok)/60000):-1;
+  $('ajSyncTxt').textContent=!CONFIG.API?'Falta la URL del Apps Script':ok?'Google Sheet · última conexión '+(hace<1?'hace un momento':hace<60?'hace '+hace+' min':new Date(ok).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Google Sheet · todavía no conectó';
+  const md=localStorage.getItem(LS_MODO)||'auto',ch2=$('ajModo');ch2.innerHTML='';
+  [['auto','Automático'],['completo','iPad'],['movil','iPhone']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.className=md===k?'on':'';if(md===k)b.style.background='var(--min)';
+    b.onclick=()=>{localStorage.setItem(LS_MODO,k);calcModo();pintarAjustes();};ch2.appendChild(b);});
 }
 $('bAjustes').onclick=()=>{A.ctx();pintarAjustes();ir('s-ajustes');};
 $('bVolverAj').onclick=()=>{Mic.parar();ir('s-inicio');pintarInicio();};
@@ -1879,7 +1918,7 @@ async function actualizar(){
 }
 $('bNueva').onclick=actualizar;
 $('bActualizar').onclick=async()=>{const v=await versionRemota();if(v&&v!==APP_VERSION)actualizar();else{$('ajVerTxt').textContent=v?'Ya tenés la última':'Sin conexión';actualizar();}};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){comprobarVersion();if($('s-inicio').classList.contains('on'))pintarInicio();}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){comprobarVersion();if(!J||!J.vivo){vaciar();bajarEstado();}if($('s-inicio').classList.contains('on'))pintarInicio();}});
 
 /* ============ USUARIOS ============ */
 // avatar: dibujo propio en img/avatar/<id>.webp; si no hay, círculo con la inicial y su color
@@ -1891,7 +1930,10 @@ function avatarEl(u,size){
   const im=new Image();im.alt=u.nombre;im.src='img/avatar/'+u.id+'.webp';im.onerror=ini;d.appendChild(im);return d;
 }
 // modo según el dispositivo: el móvil tendrá una versión reducida (v0.8)
-const MODO=matchMedia('(max-width:760px)').matches?'movil':'completo';document.body.dataset.modo=MODO;
+const LS_MODO='ma_modo_disp';let MODO='completo';
+function calcModo(){const pref=localStorage.getItem(LS_MODO)||'auto';
+  MODO=pref!=='auto'?pref:(matchMedia('(max-width:760px), (max-height:500px) and (max-width:1000px)').matches?'movil':'completo');document.body.dataset.modo=MODO;}
+calcModo();addEventListener('resize',()=>{const m=MODO;calcModo();if(m!==MODO&&$('s-inicio').classList.contains('on'))pintarInicio();});
 const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
 async function cargarUsuarios(){
   let us=lsJ(LS_US,[]);
