@@ -23,4 +23,4 @@ alpha = cv2.morphologyEx(alpha, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
 ys, xs = np.where(alpha > 10); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
 img = Image.fromarray(np.dstack([im, alpha])[y0:y1, x0:x1], 'RGBA'); img.thumbnail((700, 700), Image.LANCZOS)
-img.save(sys.argv[2], 'WEBP', quality=90); print(img.size)
+import os; os.makedirs(os.path.dirname(sys.argv[2]) or ".", exist_ok=True); img.save(sys.argv[2], 'WEBP', quality=90); print(img.size)
