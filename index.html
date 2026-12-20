@@ -141,6 +141,12 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 .spot:active .accion{transform:translateY(2px);box-shadow:none}
 #arriba{display:flex;gap:16px;align-items:center;width:100%;max-width:1200px;flex-wrap:wrap;justify-content:center}
 #arriba #hola{flex:1;min-width:300px}
+/* lectura */
+#pent{width:min(80vw,420px);height:auto;background:#fff;border:3px solid var(--mid);border-radius:20px}
+.sino{display:flex;gap:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chips button{font-family:'Lilita One';font-size:15px;border:2.5px solid var(--mid);border-radius:999px;padding:4px 10px;background:#fff;color:var(--mid)}
+.chips button.on{color:#fff}
 /* canto */
 #afinador{position:relative;width:110px;height:min(46vh,300px);border:3px solid var(--mid);border-radius:20px;background:#fff;overflow:hidden}
 #afinador .banda{position:absolute;left:0;right:0;top:50%;height:22%;transform:translateY(-50%);background:#CDEBE4;border-top:2px dashed var(--min);border-bottom:2px dashed var(--min);transition:background .2s}
@@ -190,6 +196,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
     <div class="fila"><div>Micrófono<small>Para escuchar el piano, las palmas y la voz</small></div><div><span class="est" id="ajMic"></span> <button class="btn sec" id="bAjMic">Probar</button></div></div>
     <div class="fila"><div>Teclado MIDI<small>Chrome en el Mac o la app Web MIDI Browser</small></div><div><span class="est" id="ajMidi"></span> <button class="btn sec" id="bAjMidi">Conectar</button></div></div>
     <div class="fila"><div>Guardado en la nube<small id="ajSyncTxt"></small></div><span class="est" id="ajSync"></span></div>
+    <div class="fila"><div>Notas que leyó en clase<small>Lautaro solo pide estas en el pentagrama</small></div><div class="chips" id="ajClase"></div></div>
     <div class="fila"><div>Versión <span id="ajVer"></span><small id="ajVerTxt">Buscá si hay una versión nueva</small></div><button class="btn" id="bActualizar">Actualizar</button></div>
     <div class="fila"><div>Conocer a todos<small>Solo para probar</small></div><button class="btn sec" id="bTodos">Conocer</button></div>
     <div class="fila"><div>Dormirlos otra vez<small>Para probar los despertares de hoy</small></div><button class="btn sec" id="bDormir">Dormir</button></div>
@@ -204,7 +211,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 
 <script>
 'use strict';
-const APP_VERSION='0.4.1';
+const APP_VERSION='0.5.0';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -215,7 +222,7 @@ const PJ=[
  {id:'miranda',nota:'MI',nombre:'Miranda',color:'#FDD835',juego:'subebaja',jn:'¿Sube o baja?'},
  {id:'fanny',nota:'FA',nombre:'Fanny Bunny',color:'#7CB342',juego:'crear',jn:'Inventá melodías'},
  {id:'marisol',nota:'SOL',nombre:'MariSOL',color:'#26A69A',juego:'canto',jn:'Cantale a MariSOL'},
- {id:'lautaro',nota:'LA',nombre:'Lautaro',color:'#7E57C2',juego:null,jn:'Lee mapas'},
+ {id:'lautaro',nota:'LA',nombre:'Lautaro',color:'#7E57C2',juego:'lectura',jn:'La casa de las notas'},
  {id:'simon',nota:'SI',nombre:'Simón',color:'#EC407A',juego:'simondice',jn:'Simón dice'},
 ];
 const pjNota=n=>PJ.find(p=>p.nota===n);
@@ -276,10 +283,10 @@ function anima(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList
 /* ============ ESTADO (local-first) ============ */
 const LS_E='ma_estado_v1',LS_C='ma_cola_v1';
 // despiertos = personajes CONOCIDOS (permanente). hoy.despiertos = despertados HOY.
-function estadoNuevo(){return{v:1,despiertos:['dominic'],juegos:{},porAvisar:[],prefs:{micro:false,midi:false},hoy:{fecha:'',despiertos:[],premio:false},dias:[],canciones:[],act:Date.now()};}
+function estadoNuevo(){return{v:1,despiertos:['dominic'],juegos:{},porAvisar:[],prefs:{micro:false,midi:false,clase:['DO']},hoy:{fecha:'',despiertos:[],premio:false},dias:[],canciones:[],act:Date.now()};}
 const hoyStr=()=>new Date().toLocaleDateString('sv');
 let E;try{E=JSON.parse(localStorage.getItem(LS_E))||estadoNuevo();}catch(e){E=estadoNuevo();}
-function normalizar(){const n=estadoNuevo();for(const k in n)if(E[k]===undefined)E[k]=n[k];if(E.hoy.fecha!==hoyStr())E.hoy={fecha:hoyStr(),despiertos:[],premio:false};}
+function normalizar(){const n=estadoNuevo();for(const k in n)if(E[k]===undefined)E[k]=n[k];if(!E.prefs.clase)E.prefs.clase=['DO'];if(E.hoy.fecha!==hoyStr())E.hoy={fecha:hoyStr(),despiertos:[],premio:false};}
 normalizar();
 let tGuardar=0;
 function guardar(){E.act=Date.now();try{localStorage.setItem(LS_E,JSON.stringify(E));}catch(e){}clearTimeout(tGuardar);tGuardar=setTimeout(()=>encolar({accion:'saveEstado',estado:E},'estado'),1500);}
@@ -419,7 +426,7 @@ function teclado(el,{desde=60,hasta=83,etiquetas=true,colores=true}={}){
 /* ============ PANTALLAS ============ */
 function ir(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);}
 // Mini juego para despertar a cada personaje; cambia según el día
-const DESPERTAR={dominic:['escondite','oido'],renata:['eco','pulso'],miranda:['subebaja','quien'],fanny:['crear'],marisol:['canto'],simon:['simondice']};
+const DESPERTAR={dominic:['escondite','oido'],renata:['eco','pulso'],miranda:['subebaja','quien'],fanny:['crear'],marisol:['canto'],simon:['simondice'],lautaro:['lectura']};
 function varianteHoy(id){const v=DESPERTAR[id];if(!v)return null;const d=Math.floor(Date.now()/864e5);const k=PJ.findIndex(p=>p.id===id);
   let x=v[(d+k)%v.length];if(x==='quien'&&conocidasNotas().length<2)x=v[0];return x;}
 function conocidasNotas(){return PJ.filter(p=>E.despiertos.includes(p.id)).map(p=>p.nota);}
@@ -848,7 +855,62 @@ const Canto={
   resumenMini(J){return 'Cantaste '+J.aciertos+' notas con MariSOL.';},
   resumen(J){return 'Cantaste '+J.aciertos+' notas afinadas con MariSOL.';},
 };
-const JUEGOS={escondite:Escondite,eco:Eco,subebaja:SubeBaja,oido:Oido,pulso:Pulso,quien:Quien,crear:Crear,simondice:SimonDice,canto:Canto};
+/* ============ JUEGO: La casa de las notas (Lautaro, lectura) ============ */
+// Pentagrama en clave de sol. DO central = línea adicional. Paso diatónico = 5px; MI4 = línea de abajo (y=80).
+const Lectura={
+  titulo:'La casa de las notas',pj:'lautaro',rondas:6,
+  iniciar(J){
+    $('jCont').innerHTML='<div style="display:flex;align-items:center;gap:18px"><div class="escena" id="lEsc"></div><svg id="pent" viewBox="0 0 220 120"></svg></div><div class="consigna" id="lCon"></div><div class="fb" id="lFb"></div><div id="lZona"></div><button class="btn sec" id="lPista">Pista</button>';
+    $('lEsc').appendChild(pjEl(pjId('lautaro'),110,false,'feliz'));
+    this.pool=E.prefs.clase.slice();this.modoSiNo=this.pool.length<3;
+    // color de ayuda: se va apagando con el nivel (0-1 color, 2-3 suave, 4+ negro)
+    this.nivelColor=J.st.nivel||0;
+    if(this.modoSiNo){$('lZona').innerHTML='<div class="sino"><button class="btn" id="lSi"></button><button class="btn sec" id="lNo">No es</button></div>';
+      $('lSi').onclick=()=>this.resp(true);$('lNo').onclick=()=>this.resp(false);}
+    else this.kb=teclado($('lZona'),{desde:60,hasta:71,etiquetas:false,colores:false});
+    $('lPista').onclick=()=>this.pista();
+    this.ronda();
+  },
+  dibujar(nota,color){
+    const i=['DO','RE','MI','FA','SOL','LA','SI'].indexOf(nota),y=90-5*i,x=130;let g='';
+    for(let k=0;k<5;k++)g+='<line x1="12" x2="208" y1="'+(40+k*10)+'" y2="'+(40+k*10)+'" stroke="#22243A" stroke-width="1.6"/>';
+    g+='<text x="16" y="86" font-size="62" font-family="serif" fill="#22243A">𝄞</text>';
+    if(i===0)g+='<line x1="'+(x-13)+'" x2="'+(x+13)+'" y1="90" y2="90" stroke="#22243A" stroke-width="1.8"/>';
+    g+='<ellipse cx="'+x+'" cy="'+y+'" rx="7.2" ry="5.2" transform="rotate(-20 '+x+' '+y+')" fill="'+color+'" stroke="#22243A" stroke-width="1.4"/>';
+    g+='<line x1="'+(x+6.6)+'" x2="'+(x+6.6)+'" y1="'+(y-1)+'" y2="'+(y-34)+'" stroke="#22243A" stroke-width="1.8"/>';
+    $('pent').innerHTML=g;
+  },
+  ronda(){
+    if(J.ronda>=J.total){J.st.nivel=Math.max(J.st.nivel||0,this.nivelColor+(J.aciertos>=J.total-1?1:0));return terminar();}
+    this.err=0;this.bloq=false;this.nPista=0;
+    if(this.modoSiNo){ // pocas notas en clase: ¿es esta nota o no?
+      this.obj=azar(this.pool);const otras=['DO','RE','MI','FA','SOL','LA','SI'].filter(n=>!this.pool.includes(n));
+      this.esta=Math.random()<.55;this.mostrada=this.esta?this.obj:azar(otras.slice(0,4));
+      $('lSi').textContent='¡Es '+this.obj+'!';$('lCon').textContent='¿Esta nota es '+this.obj+'?';
+    }else{this.obj=azar(this.pool);this.mostrada=this.obj;$('lCon').textContent='¿Qué nota es? Tocala en el teclado';}
+    const p=pjNota(this.mostrada),c=this.nivelColor<2?p.color:this.nivelColor<4?p.color+'66':'#22243A';
+    this.dibujar(this.mostrada,c);cara($('lEsc').firstChild,'piensa');$('lFb').textContent='';$('lFb').className='fb';
+  },
+  pista(){
+    if(this.bloq)return;this.nPista++;J.pistas++;A.pista();const p=pjNota(this.mostrada);
+    if(this.nPista===1){$('lFb').textContent=this.mostrada==='DO'?'DO vive en el sótano: tiene su propia rayita debajo de las cinco líneas.':this.mostrada==='RE'?'RE está colgado justo debajo de la primera línea.':this.mostrada==='MI'?'MI está sentado sobre la primera línea, la de abajo.':'Contá desde DO, el del sótano: DO, RE, MI… subiendo de a un escalón.';}
+    else{this.dibujar(this.mostrada,p.color);$('lFb').textContent='Es la casa de '+p.nombre+'.';A.nota(60+NOTAS.indexOf(this.mostrada));}
+  },
+  bien(){
+    this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara($('lEsc').firstChild,'festejo');const p=pjNota(this.mostrada);
+    this.dibujar(this.mostrada,p.color);$('lFb').className='fb ok';$('lFb').textContent=azar(['¡Lo leíste!','¡Buen ojo de exploradora!','¡Lautaro está orgulloso!'])+' Era '+this.mostrada+'.';
+    setTimeout(()=>this.ok()&&this.ronda(),1600);
+  },
+  mal(txt){this.err++;cara($('lEsc').firstChild,'ups');$('lFb').textContent=txt;if(this.err>=2&&this.nPista<2)this.pista();},
+  resp(si){if(this.bloq||!this.ok())return;if(si===this.esta){if(!si)A.nota(60+NOTAS.indexOf(this.mostrada));this.bien();}else this.mal(si?'Mirá bien en qué línea o espacio está…':'¡Fijate otra vez! ¿No es '+this.obj+'?');},
+  onNota(n){
+    if(this.modoSiNo||this.bloq||!this.ok())return;
+    if(base(n)===this.mostrada)this.bien();else this.mal('Tocaste '+base(n)+'. Mirá en qué escalón está la nota.');
+  },
+  resumenMini(J){return 'Leíste '+J.aciertos+' notas en el pentagrama.';},
+  resumen(J){return 'Leíste '+J.aciertos+' notas. Lautaro dibujó tu mapa del pentagrama.';},
+};
+const JUEGOS={escondite:Escondite,eco:Eco,subebaja:SubeBaja,oido:Oido,pulso:Pulso,quien:Quien,crear:Crear,simondice:SimonDice,canto:Canto,lectura:Lectura};
 // cada juego sabe si su sesión sigue viva (evita temporizadores huérfanos)
 Object.values(JUEGOS).forEach(g=>{g.ok=function(){return !!(J&&J.vivo&&J.sid===this.sid);};});
 
@@ -858,7 +920,9 @@ function pintarAjustes(){
   $('bAjMic').textContent=E.prefs.micro?'Apagar':'Activar';
   const mn=Midi.nombres.length;$('ajMidi').textContent=Midi.acc?(mn?Midi.nombres.join(', '):'Sin teclado'):(navigator.requestMIDIAccess?'Sin conectar':'No disponible aquí');
   $('ajMidi').className='est '+(mn?'ok':'');
-  $('ajVer').textContent='v'+APP_VERSION;$('ajSync').textContent=CONFIG.API?(cola().length?cola().length+' pendientes':'Al día'):'Sin configurar';
+  $('ajVer').textContent='v'+APP_VERSION;
+  const ch=$('ajClase');ch.innerHTML='';PJ.forEach(p=>{const b=document.createElement('button');b.textContent=p.nota;const on=E.prefs.clase.includes(p.nota);b.className=on?'on':'';if(on)b.style.background=p.color;
+    b.onclick=()=>{const c=E.prefs.clase;if(c.includes(p.nota)){if(c.length>1)c.splice(c.indexOf(p.nota),1);}else c.push(p.nota);E.prefs.clase=PJ.map(x=>x.nota).filter(n=>c.includes(n));guardar();pintarAjustes();};ch.appendChild(b);});$('ajSync').textContent=CONFIG.API?(cola().length?cola().length+' pendientes':'Al día'):'Sin configurar';
   $('ajSyncTxt').textContent=CONFIG.API?'Google Sheet':'Falta la URL del Apps Script';
 }
 $('bAjustes').onclick=()=>{A.ctx();pintarAjustes();ir('s-ajustes');};
