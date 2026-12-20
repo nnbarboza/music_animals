@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#E9E5DC">
+<title>Music Animals</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mid:#22243A;--ele:#F4B942;--cor:#EE6658;--min:#55B9A5;--pap:#E9E5DC;--bl:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--pap);color:var(--mid);font-family:'Nunito Sans',system-ui,sans-serif;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,.lil{font-family:'Lilita One',sans-serif;font-weight:400;margin:0}
+button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
+.btn{font-size:18px;border:3px solid var(--mid);border-radius:999px;padding:12px 26px;background:var(--ele);box-shadow:0 4px 0 var(--mid)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mid)}
+.btn.sec{background:#fff}.btn.min{background:var(--min)}
+.redondo{width:54px;height:54px;border-radius:50%;border:3px solid var(--mid);box-shadow:0 3px 0 var(--mid);display:grid;place-items:center;font-size:22px;background:#fff;padding:0}
+.scr{display:none;min-height:100vh;flex-direction:column}
+.scr.on{display:flex}
+.barra{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.barra h2{font-size:26px;flex:1}
+.cont{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 18px 24px;gap:16px}
+/* personajes */
+.pj{position:relative;display:grid;place-items:center}
+.pj img{width:100%;height:100%;object-fit:contain}
+.pj .ph{width:100%;height:100%;border-radius:50%;border:3px solid var(--mid);display:grid;place-items:center;font-family:'Lilita One';color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.dormido{filter:grayscale(1) opacity(.55)}
+.zzz{position:absolute;top:-6px;right:-4px;font-family:'Lilita One';font-size:20px;color:var(--mid);animation:zz 2s infinite}
+@keyframes zz{50%{transform:translateY(-6px)}}
+/* inicio */
+#hola{display:flex;align-items:center;gap:14px;width:100%;max-width:900px}
+.bocadillo{position:relative;background:#fff;border:3px solid var(--mid);border-radius:22px;padding:14px 18px;font-size:19px;font-weight:700;flex:1}
+.bocadillo:before{content:'';position:absolute;left:-14px;top:24px;border:12px solid transparent;border-right-color:var(--mid);border-left:0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:100%;max-width:900px}
+.carta{background:#fff;border:3px solid var(--mid);border-radius:22px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 4px 0 var(--mid)}
+.carta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mid)}
+.carta .pj{width:96px;height:96px}
+.carta .nom{font-family:'Lilita One';font-size:20px}
+.carta .jue{font-size:13px;opacity:.75;text-align:center;min-height:18px}
+.chip{font-family:'Lilita One';font-size:13px;padding:2px 10px;border-radius:999px;color:#fff;border:2px solid var(--mid)}
+/* juego */
+.consigna{font-family:'Lilita One';font-size:28px;text-align:center;min-height:36px}
+.fb{font-size:19px;font-weight:700;text-align:center;min-height:28px}
+.fb.ok{color:#1f8a6f}
+.prog{display:flex;gap:8px}
+.prog i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--mid);background:#fff}
+.prog i.si{background:var(--ele)}
+.escena{display:flex;align-items:center;gap:18px}
+.escena .pj{width:120px;height:120px}
+.salta{animation:salta .5s}
+@keyframes salta{40%{transform:translateY(-18px) scale(1.05)}}
+.tiembla{animation:tiembla .4s}
+@keyframes tiembla{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* teclado */
+.kb{position:relative;width:100%;max-width:980px;height:clamp(150px,28vh,240px);touch-action:none}
+.kb .w,.kb .b{position:absolute;top:0;border:3px solid var(--mid);border-radius:0 0 14px 14px}
+.kb .w{height:100%;background:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10px;font-weight:800;font-size:13px}
+.kb .b{height:60%;background:var(--mid);z-index:2;border-radius:0 0 9px 9px}
+.kb .w .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--mid);margin-bottom:4px}
+.kb .on.w{background:#FFF3C9}.kb .on.b{background:#555a80}
+.kb .pista.b{box-shadow:0 0 0 5px var(--ele)}
+.kb .brilla.w{background:#FFE48A;animation:pul 1s infinite}
+@keyframes pul{50%{background:#fff}}
+.kb .aqui{position:absolute;bottom:42px;width:70%;aspect-ratio:1;z-index:3;pointer-events:none}
+/* eco */
+#tambor{width:min(60vw,260px);aspect-ratio:1;border-radius:50%;border:4px solid var(--mid);background:radial-gradient(circle at 50% 40%,#FFC98A,#FB8C00);box-shadow:0 6px 0 var(--mid);display:grid;place-items:center;font-family:'Lilita One';font-size:26px;color:var(--mid);touch-action:none}
+#tambor.golpe{transform:scale(.94);box-shadow:0 2px 0 var(--mid)}
+#tambor.apagado{opacity:.45}
+.patron{display:flex;gap:6px;align-items:center;min-height:26px}
+.patron b{height:20px;border-radius:10px;background:var(--mid);display:block}
+.patron b.ok{background:var(--min)}
+/* sube baja */
+.flechas{display:flex;gap:28px}
+.flecha{width:130px;height:130px;border-radius:30px;border:4px solid var(--mid);box-shadow:0 5px 0 var(--mid);font-size:60px;background:#fff}
+.flecha:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mid)}
+#miraEsc{height:220px;width:160px;position:relative}
+#miraEsc .pj{position:absolute;left:20px;width:120px;height:120px;top:50px;transition:top .7s cubic-bezier(.3,1.6,.5,1)}
+/* fin y modales */
+.velo{position:fixed;inset:0;background:rgba(34,36,58,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.velo.on{display:flex}
+.modal{background:var(--pap);border:4px solid var(--mid);border-radius:28px;padding:26px;max-width:480px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.modal .pj{width:150px;height:150px}
+.caras{display:flex;gap:14px}
+.caras button{font-size:40px;background:#fff;border:3px solid var(--mid);border-radius:20px;width:76px;height:76px}
+.caras button.sel{background:var(--ele)}
+/* ajustes */
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:3px solid var(--mid);border-radius:18px;padding:14px 16px;width:100%;max-width:640px}
+.fila small{display:block;opacity:.65;font-weight:400}
+.est{font-weight:800}.est.ok{color:#1f8a6f}.est.ko{color:var(--cor)}
+#nivel{position:fixed;bottom:12px;right:14px;width:46px;height:10px;border-radius:6px;background:#fff;border:2px solid var(--mid);overflow:hidden;opacity:0;transition:opacity .3s;z-index:40}
+#nivel i{display:block;height:100%;background:var(--min);width:0}
+#nivel.on{opacity:1}
+#toast{position:fixed;left:50%;top:0;transform:translate(-50%,-120%);visibility:hidden;transition:transform .3s,visibility .3s;background:var(--mid);color:#fff;padding:10px 18px;border-radius:0 0 16px 16px;font-weight:700;z-index:60;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+.ver{opacity:.4;font-size:12px;text-align:center;padding:8px}
+</style>
+</head>
+<body>
+
+<!-- INICIO -->
+<section class="scr on" id="s-inicio">
+  <div class="barra"><h2>Music Animals</h2><button class="redondo" id="bAjustes" aria-label="Ajustes">⚙️</button></div>
+  <div class="cont">
+    <div id="hola"><div class="pj" id="holaPj" style="width:110px;height:110px"></div><div class="bocadillo" id="holaTxt"></div></div>
+    <div id="grid"></div>
+    <div class="ver" id="ver"></div>
+  </div>
+</section>
+
+<!-- JUEGO (contenedor común) -->
+<section class="scr" id="s-juego">
+  <div class="barra"><button class="redondo" id="bSalir" aria-label="Salir">✕</button><h2 id="jTit"></h2><div class="prog" id="jProg"></div></div>
+  <div class="cont" id="jCont"></div>
+</section>
+
+<!-- AJUSTES -->
+<section class="scr" id="s-ajustes">
+  <div class="barra"><button class="redondo" id="bVolverAj" aria-label="Volver">←</button><h2>Ajustes</h2></div>
+  <div class="cont">
+    <div class="fila"><div>Micrófono<small>Para escuchar el piano, las palmas y la voz</small></div><div><span class="est" id="ajMic"></span> <button class="btn sec" id="bAjMic">Probar</button></div></div>
+    <div class="fila"><div>Teclado MIDI<small>Chrome en el Mac o la app Web MIDI Browser</small></div><div><span class="est" id="ajMidi"></span> <button class="btn sec" id="bAjMidi">Conectar</button></div></div>
+    <div class="fila"><div>Guardado en la nube<small id="ajSyncTxt"></small></div><span class="est" id="ajSync"></span></div>
+    <div class="fila"><div>Despertar a todos<small>Solo para probar</small></div><button class="btn sec" id="bTodos">Despertar</button></div>
+    <div class="fila"><div>Borrar progreso<small>Empieza de cero en este dispositivo</small></div><button class="btn sec" id="bReset">Borrar</button></div>
+  </div>
+</section>
+
+<div class="velo" id="velo"><div class="modal" id="modal"></div></div>
+<div id="nivel"><i></i></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const APP_VERSION='0.1.0';
+const CONFIG={API:'',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
+
+/* ============ DATOS ============ */
+const NOTAS=['DO','DO#','RE','RE#','MI','FA','FA#','SOL','SOL#','LA','LA#','SI'];
+const PJ=[
+ {id:'dominic',nota:'DO',nombre:'Dominic',color:'#E53935',juego:'escondite',jn:'El escondite'},
+ {id:'renata',nota:'RE',nombre:'Renata',color:'#FB8C00',juego:'eco',jn:'Eco rítmico'},
+ {id:'miranda',nota:'MI',nombre:'Miranda',color:'#FDD835',juego:'subebaja',jn:'¿Sube o baja?'},
+ {id:'fanny',nota:'FA',nombre:'Fanny Bunny',color:'#7CB342',juego:null,jn:'Crea canciones'},
+ {id:'marisol',nota:'SOL',nombre:'MariSOL',color:'#26A69A',juego:null,jn:'Canta'},
+ {id:'lautaro',nota:'LA',nombre:'Lautaro',color:'#7E57C2',juego:null,jn:'Lee mapas'},
+ {id:'simon',nota:'SI',nombre:'Simón',color:'#EC407A',juego:null,jn:'Simón dice'},
+];
+const pjNota=n=>PJ.find(p=>p.nota===n);
+const pjId=id=>PJ.find(p=>p.id===id);
+// Quién se despierta al completar cada juego
+const DESPIERTA={escondite:'renata',eco:'miranda',subebaja:'fanny'};
+
+/* ============ UTIL ============ */
+const $=id=>document.getElementById(id);
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+const azar=a=>a[Math.floor(Math.random()*a.length)];
+const base=n=>NOTAS[((n%12)+12)%12];
+function toast(t,ms=2200){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms);}
+function pjEl(p,size,dormido){
+  const d=document.createElement('div');d.className='pj'+(dormido?' dormido':'');if(size){d.style.width=d.style.height=size+'px';}
+  const img=new Image();img.alt=p.nombre;img.src='img/pj/'+p.id+'.webp';
+  img.onerror=()=>{const ph=document.createElement('div');ph.className='ph';ph.style.background=p.color;ph.style.fontSize=Math.round((size||96)*0.28)+'px';ph.textContent=p.nota;img.replaceWith(ph);};
+  d.appendChild(img);
+  if(dormido){const z=document.createElement('span');z.className='zzz';z.textContent='z z';d.appendChild(z);}
+  return d;
+}
+function anima(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+
+/* ============ ESTADO (local-first) ============ */
+const LS_E='ma_estado_v1',LS_C='ma_cola_v1';
+function estadoNuevo(){return{v:1,despiertos:['dominic'],juegos:{},porAvisar:[],prefs:{micro:false,midi:false},act:Date.now()};}
+let E;try{E=JSON.parse(localStorage.getItem(LS_E))||estadoNuevo();}catch(e){E=estadoNuevo();}
+let tGuardar=0;
+function guardar(){E.act=Date.now();try{localStorage.setItem(LS_E,JSON.stringify(E));}catch(e){}clearTimeout(tGuardar);tGuardar=setTimeout(()=>encolar({accion:'saveEstado',estado:E},'estado'),1500);}
+function cola(){try{return JSON.parse(localStorage.getItem(LS_C))||[];}catch(e){return[];}}
+function encolar(item,clave){let c=cola();if(clave)c=c.filter(x=>x._k!==clave);item._k=clave||('s'+Date.now());c.push(item);localStorage.setItem(LS_C,JSON.stringify(c));vaciar();}
+let vaciando=false;
+async function vaciar(){
+  if(!CONFIG.API||vaciando||!navigator.onLine)return;vaciando=true;
+  try{let c=cola();while(c.length){const it=c[0];
+      const r=await fetch(CONFIG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(it)});
+      const j=await r.json();if(!j.ok)throw new Error(j.error||'error');
+      c=cola().filter(x=>x._k!==it._k);localStorage.setItem(LS_C,JSON.stringify(c));}
+  }catch(e){console.warn('sync',e);}vaciando=false;
+}
+async function bajarEstado(){
+  if(!CONFIG.API)return;
+  try{const r=await fetch(CONFIG.API+'?accion=getEstado');const j=await r.json();
+    if(j.ok&&j.estado){E=unirEstado(E,j.estado);localStorage.setItem(LS_E,JSON.stringify(E));pintarInicio();}}catch(e){}
+}
+function unirEstado(a,b){
+  const r=JSON.parse(JSON.stringify(a.act>=b.act?a:b));
+  r.despiertos=[...new Set([...(a.despiertos||[]),...(b.despiertos||[])])];
+  const js=new Set([...Object.keys(a.juegos||{}),...Object.keys(b.juegos||{})]);
+  js.forEach(k=>{const x=(a.juegos||{})[k]||{},y=(b.juegos||{})[k]||{};r.juegos[k]={veces:Math.max(x.veces||0,y.veces||0),nivel:Math.max(x.nivel||0,y.nivel||0)};});
+  return r;
+}
+window.addEventListener('online',vaciar);
+
+/* ============ AUDIO ============ */
+const A={
+  ac:null,
+  ctx(){if(!this.ac)this.ac=new (window.AudioContext||window.webkitAudioContext)();if(this.ac.state==='suspended')this.ac.resume();return this.ac;},
+  silenciarMic(ms){Mic.ignorarHasta=Math.max(Mic.ignorarHasta,performance.now()+ms);},
+  nota(n,{cuando=0,dur=1.2,vel=.8}={}){
+    const a=this.ctx(),t=a.currentTime+cuando,f=440*Math.pow(2,(n-69)/12),g=a.createGain();g.connect(a.destination);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32*vel,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    [[1,'triangle',1],[2,'sine',.25],[3,'sine',.08]].forEach(([m,tp,v])=>{const o=a.createOscillator(),gg=a.createGain();o.type=tp;o.frequency.value=f*m;gg.gain.value=v;o.connect(gg);gg.connect(g);o.start(t);o.stop(t+dur+.05);});
+    this.silenciarMic((cuando+dur)*1000+150);
+  },
+  golpe({cuando=0,acento=false}={}){
+    const a=this.ctx(),t=a.currentTime+cuando;
+    const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(acento?190:160,t);o.frequency.exponentialRampToValueAtTime(60,t+.18);
+    g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.3);
+    const len=a.sampleRate*.08|0,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const s=a.createBufferSource(),bp=a.createBiquadFilter(),gn=a.createGain();bp.type='bandpass';bp.frequency.value=1800;gn.gain.value=.25;s.buffer=buf;s.connect(bp);bp.connect(gn);gn.connect(a.destination);s.start(t);
+    this.silenciarMic(cuando*1000+300);
+  },
+  acierto(){[72,76,79].forEach((n,i)=>this.nota(n,{cuando:i*.09,dur:.5,vel:.5}));},
+  pista(){this.nota(67,{dur:.35,vel:.35});},
+};
+
+/* ============ ENTRADAS: teclado pantalla, MIDI, micro ============ */
+const Entrada={
+  juego:null,
+  nota(n,src){if(this.juego&&this.juego.onNota)this.juego.onNota(n,src);},
+  golpe(t,src){if(this.juego&&this.juego.onGolpe)this.juego.onGolpe(t,src);},
+};
+// MIDI
+const Midi={
+  acc:null,nombres:[],
+  async conectar(){
+    if(!navigator.requestMIDIAccess)throw new Error('Este navegador no tiene MIDI');
+    this.acc=await navigator.requestMIDIAccess({sysex:false});
+    const pintar=()=>{const ins=[];this.acc.inputs.forEach(i=>ins.push(i));this.nombres=ins.map(i=>i.name);ins.forEach(i=>i.onmidimessage=e=>this.msg(e));pintarAjustes();};
+    this.acc.onstatechange=pintar;pintar();
+  },
+  msg(e){const[s,n,v]=e.data;if((s&0xf0)===0x90&&v>0){A.nota(n,{vel:v/127,dur:.9});Entrada.nota(n,'midi');Entrada.golpe(performance.now(),'midi');}},
+};
+// Micrófono: notas (autocorrelación) y golpes (palmas)
+const Mic={
+  on:false,stream:null,an:null,buf:null,raf:0,ignorarHasta:0,
+  ultima:-1,cuenta:0,silencio:true,reportada:-1,media:0,ultGolpe:0,
+  UMBRAL:.003,
+  async iniciar(){
+    if(this.on)return true;
+    this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    try{if(A.ac)await A.ac.close();}catch(e){}A.ac=null;const a=A.ctx();await a.resume(); // iPadOS: contexto nuevo tras pedir el micro
+    const src=a.createMediaStreamSource(this.stream);this.an=a.createAnalyser();this.an.fftSize=2048;src.connect(this.an);this.buf=new Float32Array(2048);
+    this.on=true;$('nivel').classList.add('on');this.loop();return true;
+  },
+  parar(){this.on=false;cancelAnimationFrame(this.raf);if(this.stream)this.stream.getTracks().forEach(t=>t.stop());this.stream=null;$('nivel').classList.remove('on');},
+  loop(){
+    if(!this.on)return;
+    const b=this.buf;this.an.getFloatTimeDomainData(b);
+    let rms=0;for(let i=0;i<b.length;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/b.length);
+    $('nivel').firstChild.style.width=Math.min(100,Math.sqrt(rms)*250)+'%';
+    const ahora=performance.now(),ignora=ahora<this.ignorarHasta;
+    const ataque=rms>this.media*2&&rms>.02;
+    if(ataque&&!ignora&&ahora-this.ultGolpe>110){this.ultGolpe=ahora;Entrada.golpe(ahora,'micro');}
+    if(ataque){this.silencio=true;this.cuenta=0;}
+    this.media=this.media*.9+rms*.1;
+    if(rms<this.UMBRAL||ignora){if(rms<this.UMBRAL){this.silencio=true;this.reportada=-1;}this.cuenta=0;this.ultima=-1;}
+    else{const f=acf(b,A.ac.sampleRate);
+      if(f>0){const n=Math.round(69+12*Math.log2(f/440));
+        if(n===this.ultima)this.cuenta++;else{this.ultima=n;this.cuenta=1;}
+        if(this.cuenta===3&&(this.silencio||n!==this.reportada)&&n>=36&&n<=96){this.silencio=false;this.reportada=n;Entrada.nota(n,'micro');}}}
+    this.raf=requestAnimationFrame(()=>this.loop());
+  },
+};
+function acf(b,sr){ // ACF2+ (Chris Wilson, MIT)
+  let SIZE=b.length,r1=0,r2=SIZE-1;const th=.2;
+  for(let i=0;i<SIZE/2;i++)if(Math.abs(b[i])<th){r1=i;break;}
+  for(let i=1;i<SIZE/2;i++)if(Math.abs(b[SIZE-i])<th){r2=SIZE-i;break;}
+  b=b.slice(r1,r2);SIZE=b.length;const L=Math.floor(SIZE/2),c=new Float32Array(L);
+  for(let i=0;i<L;i++)for(let j=0;j<SIZE-i;j++)c[i]+=b[j]*b[j+i];
+  let d=0;while(d<L-1&&c[d]>c[d+1])d++;
+  let mv=-1,mp=-1;for(let i=d;i<L;i++)if(c[i]>mv){mv=c[i];mp=i;}
+  if(mp<1||mp>=L-1)return -1;
+  let T0=mp;const x1=c[T0-1],x2=c[T0],x3=c[T0+1],a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;if(a)T0-=bb/(2*a);
+  return sr/T0;
+}
+async function micSiPref(){if(!E.prefs.micro)return;try{await Mic.iniciar();}catch(e){toast('No pude abrir el micrófono');}}
+
+// Teclado en pantalla
+function teclado(el,{desde=60,hasta=83,etiquetas=true,colores=true}={}){
+  el.innerHTML='';el.classList.add('kb');const k={};const bl=[];
+  for(let n=desde;n<=hasta;n++)if(!base(n).includes('#'))bl.push(n);
+  const W=100/bl.length;
+  bl.forEach((n,i)=>{const d=document.createElement('div');d.className='w';d.style.left=i*W+'%';d.style.width=W+'%';d.dataset.n=n;
+    const p=pjNota(base(n));d.innerHTML=(colores&&p?'<div class="dot" style="background:'+p.color+'"></div>':'')+(etiquetas?base(n):'');el.appendChild(d);k[n]=d;});
+  for(let n=desde;n<=hasta;n++)if(base(n).includes('#')){const i=bl.indexOf(n-1);const d=document.createElement('div');d.className='b';d.style.left=((i+1)*W-W*.3)+'%';d.style.width=W*.6+'%';d.dataset.n=n;el.appendChild(d);k[n]=d;}
+  el.onpointerdown=e=>{const t=e.target.closest('[data-n]');if(!t)return;e.preventDefault();const n=+t.dataset.n;A.nota(n);ilumina(n);Entrada.nota(n,'pantalla');Entrada.golpe(performance.now(),'pantalla');};
+  function ilumina(n){const t=k[n];if(!t)return;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),220);}
+  return{k,ilumina,
+    limpiar(){Object.values(k).forEach(t=>t.classList.remove('pista','brilla'));el.querySelectorAll('.aqui').forEach(x=>x.remove());},
+    pistaNegras(){for(let n=desde;n<=hasta;n++)if(['DO#','RE#'].includes(base(n)))k[n].classList.add('pista');},
+    brillar(nota){for(let n=desde;n<=hasta;n++)if(base(n)===nota)k[n].classList.add('brilla');},
+    mostrar(n,p){const t=k[n];if(!t)return;const x=pjEl(p);x.classList.add('aqui','salta');x.style.left='15%';t.appendChild(x);},
+  };
+}
+
+/* ============ PANTALLAS ============ */
+function ir(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);}
+function pintarInicio(){
+  const g=$('grid');g.innerHTML='';
+  PJ.forEach(p=>{
+    const desp=E.despiertos.includes(p.id);const c=document.createElement('button');c.className='carta';
+    c.appendChild(pjEl(p,96,!desp));
+    c.insertAdjacentHTML('beforeend','<div class="nom">'+p.nombre+'</div><span class="chip" style="background:'+p.color+'">'+p.nota+'</span><div class="jue">'+(desp?(p.juego?p.jn:'Pronto'):'Durmiendo…')+'</div>');
+    c.onclick=()=>{A.ctx();if(!desp){toast(p.nombre+' todavía duerme. ¡Jugá con sus amigos para despertarle!');return;}if(!p.juego){toast('El juego de '+p.nombre+' llega pronto');return;}empezar(p.juego);};
+    g.appendChild(c);
+  });
+  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(PJ[0],110));
+  const n=E.despiertos.length;
+  $('holaTxt').textContent=n<=1?'¡Hola '+CONFIG.NOMBRE+'! Soy Dominic. Mis amigos están dormidos… ¿me ayudás a despertarlos con música?':
+    '¡Hola '+CONFIG.NOMBRE+'! Ya despertamos a '+n+' de 7. ¿A qué jugamos hoy?';
+  $('ver').textContent='v'+APP_VERSION;
+}
+function avisosPendientes(){
+  if(!E.porAvisar.length)return;
+  const id=E.porAvisar.shift();guardar();const p=pjId(id);
+  modal([pjEl(p,150)],'¡'+p.nombre+' se despertó!',p.nombre+' es '+p.nota+'. '+(p.juego?'Ya podés jugar a «'+p.jn+'».':'Su juego llega pronto.'),
+    [{t:'¡Genial!',f:()=>{cerrarModal();setTimeout(avisosPendientes,300);}}]);
+  [60,64,67,72].forEach((n,i)=>A.nota(n,{cuando:i*.12,dur:.6,vel:.5}));
+}
+function modal(nodos,tit,txt,botones){
+  const m=$('modal');m.innerHTML='';nodos.forEach(n=>m.appendChild(n));
+  m.insertAdjacentHTML('beforeend','<h2 style="font-size:28px">'+tit+'</h2>'+(txt?'<div style="font-size:18px">'+txt+'</div>':''));
+  const r=document.createElement('div');r.style.cssText='display:flex;gap:12px;flex-wrap:wrap;justify-content:center';
+  botones.forEach(b=>{const x=document.createElement('button');x.className='btn'+(b.sec?' sec':'');x.textContent=b.t;x.onclick=b.f;r.appendChild(x);});
+  m.appendChild(r);$('velo').classList.add('on');return m;
+}
+function cerrarModal(){$('velo').classList.remove('on');}
+
+/* ============ MOTOR DE JUEGO ============ */
+let J=null; // sesión actual
+async function empezar(id){
+  const def=JUEGOS[id];const st=E.juegos[id]||(E.juegos[id]={veces:0,nivel:0});
+  J={id,def,st,ronda:0,aciertos:0,pistas:0,t0:Date.now(),vivo:true};
+  $('jTit').textContent=def.titulo;$('jCont').innerHTML='';
+  $('jProg').innerHTML='<i></i>'.repeat(def.rondas);
+  ir('s-juego');Entrada.juego=def;
+  if(def.micro!==false)await micSiPref();
+  def.iniciar(J);
+}
+function marcarRonda(){J.ronda++;const p=$('jProg').children;if(p[J.ronda-1])p[J.ronda-1].classList.add('si');}
+function salirJuego(){if(J)J.vivo=false;Entrada.juego=null;Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);}
+function terminar(){
+  if(!J||!J.vivo)return;J.vivo=false;Entrada.juego=null;
+  const {id,def,st}=J;st.veces++;
+  const quien=DESPIERTA[id];if(quien&&!E.despiertos.includes(quien)){E.despiertos.push(quien);E.porAvisar.push(quien);}
+  guardar();
+  const ses={accion:'saveSesion',fecha:new Date().toISOString(),juego:id,rondas:def.rondas,aciertos:J.aciertos,pistas:J.pistas,segundos:Math.round((Date.now()-J.t0)/1000),animo:''};
+  const p=pjId(def.pj);A.acierto();
+  const caras=document.createElement('div');caras.className='caras';
+  [['😄','genial'],['🙂','bien'],['😕','difícil']].forEach(([e,v])=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{ses.animo=v;caras.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};caras.appendChild(b);});
+  const pre=document.createElement('div');pre.style.fontWeight='700';pre.textContent='¿Cómo te fue?';
+  const resumen=def.resumen(J);
+  modal([pjEl(p,150)],'¡Lo lograste!',resumen,[{t:'Volver',f:()=>{encolar(ses);cerrarModal();Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);}}]);
+  const m=$('modal');m.insertBefore(caras,m.lastChild);m.insertBefore(pre,caras);
+}
+
+/* ============ JUEGO 1: El escondite de Dominic ============ */
+const Escondite={
+  titulo:'El escondite',pj:'dominic',rondas:5,
+  iniciar(J){
+    const c=$('jCont');
+    c.innerHTML='<div class="escena" id="eEsc"></div><div class="consigna" id="eCon"></div><div class="fb" id="eFb"></div><div id="eKb"></div><button class="btn sec" id="ePista">💡 Pista</button>';
+    // Se buscan las notas de los personajes despiertos (DO, luego RE, MI...)
+    this.pool=PJ.filter(p=>E.despiertos.includes(p.id)).map(p=>p.nota).slice(0,3);
+    this.kb=teclado($('eKb'),{desde:48,hasta:71,etiquetas:false,colores:false});
+    $('ePista').onclick=()=>this.darPista();
+    this.ronda();
+  },
+  ronda(){
+    if(J.ronda>=this.rondas)return terminar();
+    this.obj=J.ronda<2?'DO':azar(this.pool);this.err=0;this.nPista=0;this.bloq=false;this.kb.limpiar();
+    const p=pjNota(this.obj);const e=$('eEsc');e.innerHTML='';const x=pjEl(p,110);e.appendChild(x);anima(x,'salta');
+    $('eCon').innerHTML=this.obj==='DO'?'¿Dónde se escondió Dominic? Tocá un <span style="color:'+p.color+'">DO</span>':'Buscá a '+p.nombre+': tocá un <span style="color:'+p.color+'">'+p.nota+'</span>';
+    $('eFb').textContent='';$('eFb').className='fb';
+  },
+  darPista(){
+    if(this.bloq)return;this.nPista++;J.pistas++;A.pista();
+    if(this.nPista===1){this.kb.pistaNegras();
+      $('eFb').textContent=this.obj==='DO'?'Mirá los grupos de DOS teclas negras: Dominic se esconde justo a su izquierda.':
+        this.obj==='RE'?'Renata vive entre las dos teclas negras juntas.':'Miranda está a la derecha de las dos teclas negras.';}
+    else{this.kb.brillar(this.obj);$('eFb').textContent='¡Ahí brillan! Tocá cualquiera.';}
+  },
+  onNota(n,src){
+    if(!J||!J.vivo||this.bloq)return;
+    if(base(n)===this.obj){
+      this.bloq=true;J.aciertos++;marcarRonda();A.acierto();
+      if(this.kb.k[n])this.kb.mostrar(n,pjNota(this.obj));
+      const fb=$('eFb');fb.className='fb ok';
+      fb.textContent=this.nPista?'¡Lo encontraste! La pista te ayudó a orientarte.':this.err?'¡Ahí estaba! Seguiste buscando y lo lograste.':azar(['¡Lo encontraste a la primera!','¡Bien! Usaste las teclas negras para orientarte.','¡Qué rápido!']);
+      if(src==='micro')fb.textContent+=' (te escuché en el piano 🎹)';
+      setTimeout(()=>J&&J.vivo&&this.ronda(),1500);
+    }else{
+      this.err++;anima($('eEsc'),'tiembla');
+      $('eFb').className='fb';$('eFb').textContent=this.err===1?'Ese es '+base(n)+'. ¡Probá otra tecla!':'Ese es '+base(n)+'. ¿Querés una pista?';
+      if(this.err===3&&!this.nPista)this.darPista();
+    }
+  },
+  resumen(J){return 'Encontraste '+J.aciertos+' notas escondidas'+(J.pistas?' y usaste '+J.pistas+' pista'+(J.pistas>1?'s':'')+'.':' sin ninguna pista.');},
+};
+
+/* ============ JUEGO 2: Eco rítmico (Renata) ============ */
+// Patrones en pulsos (1 = negra, .5 = corchea, 2 = blanca). Último valor = duración del último golpe.
+const PATRONES=[[1,1,1,1],[1,1,2],[2,1,1],[1,.5,.5,1,1],[.5,.5,1,.5,.5,1],[1,1,.5,.5,1],[2,.5,.5,1],[.5,.5,.5,.5,2]];
+const Eco={
+  titulo:'Eco rítmico',pj:'renata',rondas:5,BPM:92,
+  iniciar(J){
+    $('jCont').innerHTML='<div class="escena" id="rEsc"></div><div class="consigna" id="rCon"></div><div class="patron" id="rPat"></div><button id="tambor" class="apagado">¡PUM!</button><div class="fb" id="rFb"></div><div style="display:flex;gap:10px"><button class="btn sec" id="rOtra">🔁 Escuchar otra vez</button></div><small style="opacity:.6;text-align:center">Tocá el tambor'+(E.prefs.micro?', aplaudí':'')+' o cualquier tecla del piano MIDI</small>';
+    $('rEsc').appendChild(pjEl(pjId('renata'),110));
+    const t=$('tambor');t.onpointerdown=e=>{e.preventDefault();A.golpe();anima(t,'golpe');setTimeout(()=>t.classList.remove('golpe'),90);Entrada.golpe(performance.now(),'pantalla');};
+    $('rOtra').onclick=()=>{if(!this.escuchando&&!this.sonando){J.pistas++;this.tocar();}};
+    this.niv=Math.min(J.st.nivel||0,PATRONES.length-3);this.ronda();
+  },
+  ronda(){
+    if(J.ronda>=this.rondas){J.st.nivel=Math.max(J.st.nivel||0,this.niv);return terminar();}
+    this.pat=PATRONES[Math.min(this.niv,PATRONES.length-1)];this.int=0;
+    $('rFb').textContent='';$('rFb').className='fb';this.dibujar();this.tocar();
+  },
+  dibujar(ok){const pp=$('rPat');pp.innerHTML='';this.pat.forEach((d,i)=>{const b=document.createElement('b');b.style.width=(d*34)+'px';if(ok!=null&&i<ok)b.className='ok';pp.appendChild(b);});pp.style.opacity=this.int>0?1:.25;},
+  async tocar(){
+    this.sonando=true;this.escuchando=false;$('tambor').classList.add('apagado');$('rCon').textContent='Escuchá a Renata…';
+    const pulso=60/this.BPM;let t=.25;
+    const ren=$('rEsc').firstChild;
+    this.pat.forEach((d,i)=>{A.golpe({cuando:t,acento:i===0});setTimeout(()=>anima(ren,'salta'),t*1000);t+=d*pulso;});
+    A.silenciarMic(t*1000+200);
+    await espera(t*1000+150);if(!J||!J.vivo)return;
+    this.sonando=false;this.escuchando=true;this.golpes=[];$('tambor').classList.remove('apagado');$('rCon').textContent='¡Tu turno! Repetilo';
+  },
+  onGolpe(t){
+    if(!J||!J.vivo||!this.escuchando)return;
+    this.golpes.push(t);this.dibujar(this.golpes.length);
+    clearTimeout(this.tFin);
+    if(this.golpes.length>=this.pat.length)this.tFin=setTimeout(()=>this.evaluar(),250);
+    else this.tFin=setTimeout(()=>this.evaluar(),2600);
+  },
+  evaluar(){
+    this.escuchando=false;$('tambor').classList.add('apagado');
+    const g=this.golpes,p=this.pat,fb=$('rFb');
+    let ok=g.length===p.length;
+    if(ok&&g.length>1){
+      const pul=(g[g.length-1]-g[0])/p.slice(0,-1).reduce((a,b)=>a+b,0); // tempo de ella, no el nuestro
+      for(let i=1;i<g.length;i++){const esp=p[i-1]*pul,real=g[i]-g[i-1];if(Math.abs(real-esp)/esp>.38){ok=false;break;}}
+    }
+    if(ok){J.aciertos++;marcarRonda();A.acierto();fb.className='fb ok';fb.textContent=azar(['¡Igualito a Renata!','¡Qué buen ritmo!','¡Perfecto, mantuviste el pulso!']);this.niv++;setTimeout(()=>J&&J.vivo&&this.ronda(),1400);return;}
+    this.int++;fb.className='fb';
+    if(g.length!==p.length)fb.textContent=g.length<p.length?'Te faltaron golpes: eran '+p.length+'. Mirá las barras.':'Eran '+p.length+' golpes. Escuchá de nuevo.';
+    else fb.textContent='¡Casi! Fijate cuáles son largos y cuáles cortos.';
+    if(this.int>=3){ // no frustrar: bajar dificultad y seguir
+      J.pistas++;marcarRonda();fb.textContent='Lo practicamos. ¡Vamos con uno más fácil!';this.niv=Math.max(0,this.niv-1);setTimeout(()=>J&&J.vivo&&this.ronda(),1600);return;}
+    this.dibujar();setTimeout(()=>J&&J.vivo&&this.tocar(),1300);
+  },
+  resumen(J){return 'Repetiste '+J.aciertos+' ritmos de Renata. ¡Tu pulso es cada vez más firme!';},
+};
+
+/* ============ JUEGO 3: ¿Sube o baja? (Miranda) ============ */
+const SALTOS=[12,9,7,5,4,3,2];
+const SubeBaja={
+  titulo:'¿Sube o baja?',pj:'miranda',rondas:6,micro:false,
+  iniciar(J){
+    $('jCont').innerHTML='<div class="consigna" id="mCon">Escuchá a Miranda…</div><div style="display:flex;align-items:center;gap:30px"><div id="miraEsc"></div><div class="flechas" style="flex-direction:column"><button class="flecha" id="mSube">⬆️</button><button class="flecha" id="mBaja">⬇️</button></div></div><div class="fb" id="mFb"></div><button class="btn sec" id="mOtra">🔁 Otra vez</button>';
+    $('miraEsc').appendChild(pjEl(pjId('miranda'),120));
+    $('mSube').onclick=()=>this.resp(1);$('mBaja').onclick=()=>this.resp(-1);
+    $('mOtra').onclick=()=>{if(!this.sonando){this.tocar();}};
+    this.niv=Math.min(J.st.nivel||0,SALTOS.length-2);this.ronda();
+  },
+  ronda(){
+    if(J.ronda>=this.rondas){J.st.nivel=Math.max(J.st.nivel||0,this.niv-1);return terminar();}
+    const s=SALTOS[Math.min(this.niv,SALTOS.length-1)];this.dir=Math.random()<.5?1:-1;
+    this.a=60+Math.floor(Math.random()*8);this.b=this.a+this.dir*s;this.err=0;this.bloq=false;
+    $('mFb').textContent='';$('mFb').className='fb';this.pos(0);setTimeout(()=>this.tocar(),400);
+  },
+  pos(d){const p=$('miraEsc').firstChild;p.style.top=(50-d*45)+'px';},
+  async tocar(){this.sonando=true;this.pos(0);$('mCon').textContent='Escuchá a Miranda…';A.nota(this.a,{dur:.8});await espera(800);A.nota(this.b,{dur:.9});await espera(700);this.sonando=false;$('mCon').textContent='¿Miranda subió o bajó?';},
+  resp(d){
+    if(this.sonando||this.bloq||!J||!J.vivo)return;
+    const fb=$('mFb');
+    if(d===this.dir){this.bloq=true;J.aciertos++;marcarRonda();this.pos(d);A.acierto();fb.className='fb ok';fb.textContent=d>0?'¡Subió! Las notas agudas flotan arriba.':'¡Bajó! Las notas graves se hunden.';this.niv++;setTimeout(()=>J&&J.vivo&&this.ronda(),1500);}
+    else{this.err++;fb.className='fb';
+      if(this.err===1){fb.textContent='Escuchalo otra vez: ¿la segunda es más aguda (finita) o más grave (gorda)?';setTimeout(()=>this.tocar(),900);}
+      else{J.pistas++;this.bloq=true;this.pos(this.dir);fb.textContent=this.dir>0?'Mirá: Miranda subió. Escuchá cómo suena subir.':'Mirá: Miranda bajó. Escuchá cómo suena bajar.';this.tocar().then(()=>{this.pos(this.dir);});this.niv=Math.max(0,this.niv-1);marcarRonda();setTimeout(()=>J&&J.vivo&&this.ronda(),3200);}
+    }
+  },
+  resumen(J){return 'Adivinaste '+J.aciertos+' de '+J.def.rondas+' viajes de Miranda.';},
+};
+const JUEGOS={escondite:Escondite,eco:Eco,subebaja:SubeBaja};
+
+/* ============ AJUSTES ============ */
+function pintarAjustes(){
+  $('ajMic').textContent=E.prefs.micro?(Mic.on?'Escuchando':'Activado'):'Apagado';$('ajMic').className='est '+(E.prefs.micro?'ok':'');
+  $('bAjMic').textContent=E.prefs.micro?'Apagar':'Activar';
+  const mn=Midi.nombres.length;$('ajMidi').textContent=Midi.acc?(mn?Midi.nombres.join(', '):'Sin teclado'):(navigator.requestMIDIAccess?'Sin conectar':'No disponible aquí');
+  $('ajMidi').className='est '+(mn?'ok':'');
+  $('ajSync').textContent=CONFIG.API?(cola().length?cola().length+' pendientes':'Al día'):'Sin configurar';
+  $('ajSyncTxt').textContent=CONFIG.API?'Google Sheet':'Falta la URL del Apps Script';
+}
+$('bAjustes').onclick=()=>{A.ctx();pintarAjustes();ir('s-ajustes');};
+$('bVolverAj').onclick=()=>{Mic.parar();ir('s-inicio');pintarInicio();};
+$('bAjMic').onclick=async()=>{
+  if(E.prefs.micro){E.prefs.micro=false;Mic.parar();guardar();pintarAjustes();return;}
+  try{await Mic.iniciar();E.prefs.micro=true;guardar();toast('Tocá una nota en el piano: la barrita de abajo se mueve');}catch(e){toast('El navegador no dejó usar el micrófono');}
+  pintarAjustes();
+};
+$('bAjMidi').onclick=async()=>{try{await Midi.conectar();E.prefs.midi=true;guardar();}catch(e){toast(e.message);}pintarAjustes();};
+$('bTodos').onclick=()=>{PJ.forEach(p=>{if(!E.despiertos.includes(p.id))E.despiertos.push(p.id);});guardar();toast('Todos despiertos');};
+$('bReset').onclick=()=>{if(confirm('¿Borrar todo el progreso en este dispositivo?')){E=estadoNuevo();guardar();toast('Progreso borrado');}};
+$('bSalir').onclick=salirJuego;
+
+/* ============ ARRANQUE ============ */
+// Desbloqueo de audio en iOS al primer toque
+document.addEventListener('pointerdown',function un(){A.ctx();if(E.prefs.midi&&!Midi.acc&&navigator.requestMIDIAccess)Midi.conectar().catch(()=>{});document.removeEventListener('pointerdown',un);},{once:true});
+pintarInicio();bajarEstado();vaciar();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
