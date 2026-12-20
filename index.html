@@ -123,6 +123,8 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 .ver{opacity:.4;font-size:12px;text-align:center;padding:8px}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:contain}
 .redondo .ic{width:28px;height:28px}
+.spot .accion .icj{width:1.6em;height:1.6em;margin:-4px 0}
+.barra h2 .icj{width:40px;height:40px;vertical-align:-10px}
 .btn .ic{margin-right:4px}
 .caras .ic{width:46px;height:46px}
 /* casa */
@@ -211,7 +213,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 
 <script>
 'use strict';
-const APP_VERSION='0.5.1';
+const APP_VERSION='0.5.2';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -253,9 +255,12 @@ const IC=(()=>{
   };
   // iconos dibujados (lámina A): reemplazan a los SVG provisorios
   const im=n=>'<img class="ic" src="img/ic/'+n+'.webp" alt="" draggable="false">';
-  ['ajustes','cerrar','volver','otra','pista','sol','play','mic','sonido'].forEach(n=>r[n]=im(n));
+  ['ajustes','cerrar','volver','otra','pista','sol','play','mic','sonido','casa','estrella','libreta','notas','teclado','auriculares','medalla','regalo','candado'].forEach(n=>r[n]=im(n));
   return r;
 })();
+
+// icono redondo de cada juego (lámina C); si falta, usa play
+const icJuego=id=>'<img class="ic icj" src="img/ic/juego-'+id+'.webp" alt="" draggable="false" onerror="this.onerror=null;this.src=\'img/ic/play.webp\'">';
 
 /* ============ UTIL ============ */
 const $=id=>document.getElementById(id);
@@ -445,7 +450,7 @@ function pintarInicio(){
     const c=document.createElement('button');c.className='spot '+(!conoce?'nueva':desp?'despierta':'dormida');
     c.style.left=x+'%';c.style.bottom=(desp?3:y-9)+'%';c.style.width=(desp?11.5:!conoce?8:12.5)+'%';
     const el=pjEl(p,100,false,!conoce?'feliz':desp?'3d':'duerme3d');el.style.width='100%';el.style.height='auto';c.appendChild(el);
-    c.insertAdjacentHTML('beforeend','<div class="accion">'+(!conoce?'?':desp?(p.juego?IC.play+p.nombre.split(' ')[0]:'Pronto'):IC.sol+'Despertar')+'</div>');
+    c.insertAdjacentHTML('beforeend','<div class="accion">'+(!conoce?IC.candado:desp?(p.juego?icJuego(p.juego)+p.nombre.split(' ')[0]:'Pronto'):IC.sol+'Despertar')+'</div>');
     c.onclick=()=>{A.ctx();
       if(!conoce){toast('Todavía no conocés a este amigo. ¡Jugá con los demás y aparecerá!');return;}
       if(!desp){const v=varianteHoy(p.id);if(!v){toast(p.nombre+' se despierta solito por ahora');E.hoy.despiertos.push(p.id);guardar();pintarInicio();setTimeout(avisosPendientes,300);return;}empezar(v,{mini:true,pj:p.id});return;}
@@ -495,7 +500,7 @@ async function empezar(id,op={}){
   const def=JUEGOS[id];const st=E.juegos[id]||(E.juegos[id]={veces:0,nivel:0});
   const mini=!!op.mini,total=mini?(def.rondasMini||3):def.rondas;
   J={id,def,st,ronda:0,aciertos:0,pistas:0,t0:Date.now(),vivo:true,mini,pj:op.pj||def.pj,total,sid:Date.now()+Math.random()};def.sid=J.sid;
-  $('jTit').textContent=mini?'Despertá a '+pjId(J.pj).nombre:def.titulo;$('jCont').innerHTML='';
+  $('jTit').innerHTML=icJuego(id)+' '+(mini?'Despertá a '+pjId(J.pj).nombre:def.titulo);$('jCont').innerHTML='';
   $('jProg').innerHTML='<i></i>'.repeat(total);
   ir('s-juego');Entrada.juego=def;
   if(def.micro!==false)await micSiPref();

@@ -53,3 +53,11 @@ App icon, square format. The attached 3D vinyl toy cat DOMINIC, head and shoulde
 
 ## Pendientes de personajes (para la casa)
 3D durmiendo de **Fanny, MariSOL, Lautaro y Simón**, con el mismo prompt que usaste para Dominic, Renata y Miranda (`PENDIENTES.md`, punto 5B), adjuntando su 3D.
+
+---
+
+## F · Icono que faltó: juego de Lautaro (uno solo)
+**Adjuntá:** `iconos_c.png` (en `diseno/originales/`), para que salga igual que los otros.
+```
+Create ONE more round game badge exactly in the same style, size and format as the attached sheet: perfect circle, thick dark navy outline, cream background inside and a VIOLET ring (#7E57C2) just inside the outline. Inside: a small treasure map unrolled, with a five-line music staff drawn on it and two music notes on the lines. Plain flat white background outside the circle, no text, no letters.
+```
