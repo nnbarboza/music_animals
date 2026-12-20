@@ -29,7 +29,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 .cont{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 18px 24px;gap:16px}
 /* personajes */
 .pj{position:relative;display:grid;place-items:center}
-.pj img{width:100%;height:100%;object-fit:contain}
+.pj img{width:100%;height:100%;object-fit:contain;-webkit-user-drag:none}
 .pj .ph{width:100%;height:100%;border-radius:50%;border:3px solid var(--mid);display:grid;place-items:center;font-family:'Lilita One';color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
 .dormido{filter:grayscale(1) opacity(.55)}
 .zzz{position:absolute;top:-6px;right:-4px;font-family:'Lilita One';font-size:20px;color:var(--mid);animation:zz 2s infinite}
@@ -68,7 +68,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 .kb .pista.b{box-shadow:0 0 0 5px var(--ele)}
 .kb .brilla.w{background:#FFE48A;animation:pul 1s infinite}
 @keyframes pul{50%{background:#fff}}
-.kb .aqui{position:absolute;bottom:42px;width:70%;aspect-ratio:1;z-index:3;pointer-events:none}
+.kb .aqui{position:absolute;bottom:38px;width:170%;aspect-ratio:1;z-index:3;pointer-events:none}
 /* eco */
 #tambor{width:min(60vw,260px);aspect-ratio:1;border-radius:50%;border:4px solid var(--mid);background:radial-gradient(circle at 50% 40%,#FFC98A,#FB8C00);box-shadow:0 6px 0 var(--mid);display:grid;place-items:center;font-family:'Lilita One';font-size:26px;color:var(--mid);touch-action:none}
 #tambor.golpe{transform:scale(.94);box-shadow:0 2px 0 var(--mid)}
@@ -138,7 +138,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 
 <script>
 'use strict';
-const APP_VERSION='0.1.1';
+const APP_VERSION='0.2.0';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -163,14 +163,24 @@ const espera=ms=>new Promise(r=>setTimeout(r,ms));
 const azar=a=>a[Math.floor(Math.random()*a.length)];
 const base=n=>NOTAS[((n%12)+12)%12];
 function toast(t,ms=2200){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms);}
-function pjEl(p,size,dormido){
-  const d=document.createElement('div');d.className='pj'+(dormido?' dormido':'');if(size){d.style.width=d.style.height=size+'px';}
-  const img=new Image();img.alt=p.nombre;img.src='img/pj/'+p.id+'.webp';
-  img.onerror=()=>{const ph=document.createElement('div');ph.className='ph';ph.style.background=p.color;ph.style.fontSize=Math.round((size||96)*0.28)+'px';ph.textContent=p.nota;img.replaceWith(ph);};
-  d.appendChild(img);
-  if(dormido){const z=document.createElement('span');z.className='zzz';z.textContent='z z';d.appendChild(z);}
+// Stickers: img/pj/<id>/<cara>.webp  (feliz, risa, sorpresa, piensa, ups, festejo, piano, escucha, duerme)
+const CARAS={}; // id -> true si tiene stickers (se descubre al cargar)
+function pjEl(p,size,dormido,cara){
+  const d=document.createElement('div');d.className='pj';d.dataset.id=p.id;d._size=size||96;if(size){d.style.width=d.style.height=size+'px';}
+  ponerCara(d,dormido?'duerme':(cara||'feliz'),dormido);
   return d;
 }
+function ponerCara(d,cara,dormido){
+  const p=pjId(d.dataset.id),size=d._size;d.innerHTML='';d.classList.toggle('dormido',false);
+  const ph=()=>{const x=document.createElement('div');x.className='ph';x.style.background=p.color;x.style.fontSize=Math.round(size*0.28)+'px';x.textContent=p.nota;d.innerHTML='';d.appendChild(x);
+    if(dormido){d.classList.add('dormido');const z=document.createElement('span');z.className='zzz';z.textContent='z z';d.appendChild(z);}};
+  if(CARAS[p.id]===false)return ph();
+  const img=new Image();img.alt=p.nombre;img.draggable=false;
+  img.onload=()=>{CARAS[p.id]=true;};
+  img.onerror=()=>{if(cara!=='feliz'&&CARAS[p.id]){img.onerror=ph;img.src='img/pj/'+p.id+'/feliz.webp';}else{CARAS[p.id]=false;ph();}};
+  img.src='img/pj/'+p.id+'/'+cara+'.webp';d.appendChild(img);
+}
+function cara(el,c){if(el&&el.dataset&&el.dataset.id)ponerCara(el,c);}
 function anima(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 
 /* ============ ESTADO (local-first) ============ */
@@ -303,7 +313,7 @@ function teclado(el,{desde=60,hasta=83,etiquetas=true,colores=true}={}){
     limpiar(){Object.values(k).forEach(t=>t.classList.remove('pista','brilla'));el.querySelectorAll('.aqui').forEach(x=>x.remove());},
     pistaNegras(){for(let n=desde;n<=hasta;n++)if(['DO#','RE#'].includes(base(n)))k[n].classList.add('pista');},
     brillar(nota){for(let n=desde;n<=hasta;n++)if(base(n)===nota)k[n].classList.add('brilla');},
-    mostrar(n,p){const t=k[n];if(!t)return;const x=pjEl(p);x.classList.add('aqui','salta');x.style.left='15%';t.appendChild(x);},
+    mostrar(n,p){const t=k[n];if(!t)return;const x=pjEl(p);x.classList.add('aqui','salta');x.style.left='-35%';x.style.width=x.style.height='';t.appendChild(x);},
   };
 }
 
@@ -318,7 +328,7 @@ function pintarInicio(){
     c.onclick=()=>{A.ctx();if(!desp){toast(p.nombre+' todavía duerme. ¡Jugá con sus amigos para despertarle!');return;}if(!p.juego){toast('El juego de '+p.nombre+' llega pronto');return;}empezar(p.juego);};
     g.appendChild(c);
   });
-  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(PJ[0],110));
+  const h=$('holaPj');h.innerHTML='';h.appendChild(pjEl(PJ[0],110,false,E.despiertos.length<=1?'piensa':'feliz'));
   const n=E.despiertos.length;
   $('holaTxt').textContent=n<=1?'¡Hola '+CONFIG.NOMBRE+'! Soy Dominic. Mis amigos están dormidos… ¿me ayudás a despertarlos con música?':
     '¡Hola '+CONFIG.NOMBRE+'! Ya despertamos a '+n+' de 7. ¿A qué jugamos hoy?';
@@ -327,7 +337,7 @@ function pintarInicio(){
 function avisosPendientes(){
   if(!E.porAvisar.length)return;
   const id=E.porAvisar.shift();guardar();const p=pjId(id);
-  modal([pjEl(p,150)],'¡'+p.nombre+' se despertó!',p.nombre+' es '+p.nota+'. '+(p.juego?'Ya podés jugar a «'+p.jn+'».':'Su juego llega pronto.'),
+  modal([pjEl(p,150,false,'sorpresa')],'¡'+p.nombre+' se despertó!',p.nombre+' es '+p.nota+'. '+(p.juego?'Ya podés jugar a «'+p.jn+'».':'Su juego llega pronto.'),
     [{t:'¡Genial!',f:()=>{cerrarModal();setTimeout(avisosPendientes,300);}}]);
   [60,64,67,72].forEach((n,i)=>A.nota(n,{cuando:i*.12,dur:.6,vel:.5}));
 }
@@ -364,7 +374,7 @@ function terminar(){
   [['😄','genial'],['🙂','bien'],['😕','difícil']].forEach(([e,v])=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{ses.animo=v;caras.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));};caras.appendChild(b);});
   const pre=document.createElement('div');pre.style.fontWeight='700';pre.textContent='¿Cómo te fue?';
   const resumen=def.resumen(J);
-  modal([pjEl(p,150)],'¡Lo lograste!',resumen,[{t:'Volver',f:()=>{encolar(ses);cerrarModal();Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);}}]);
+  modal([pjEl(p,150,false,'festejo')],'¡Lo lograste!',resumen,[{t:'Volver',f:()=>{encolar(ses);cerrarModal();Mic.parar();ir('s-inicio');pintarInicio();setTimeout(avisosPendientes,400);}}]);
   const m=$('modal');m.insertBefore(caras,m.lastChild);m.insertBefore(pre,caras);
 }
 
@@ -383,12 +393,12 @@ const Escondite={
   ronda(){
     if(J.ronda>=this.rondas)return terminar();
     this.obj=J.ronda<2?'DO':azar(this.pool);this.err=0;this.nPista=0;this.bloq=false;this.kb.limpiar();
-    const p=pjNota(this.obj);const e=$('eEsc');e.innerHTML='';const x=pjEl(p,110);e.appendChild(x);anima(x,'salta');
+    const p=pjNota(this.obj);const e=$('eEsc');e.innerHTML='';const x=pjEl(p,130,false,'feliz');e.appendChild(x);anima(x,'salta');
     $('eCon').innerHTML=this.obj==='DO'?'¿Dónde se escondió Dominic? Tocá un <span style="color:'+p.color+'">DO</span>':'Buscá a '+p.nombre+': tocá un <span style="color:'+p.color+'">'+p.nota+'</span>';
     $('eFb').textContent='';$('eFb').className='fb';
   },
   darPista(){
-    if(this.bloq)return;this.nPista++;J.pistas++;A.pista();
+    if(this.bloq)return;this.nPista++;J.pistas++;A.pista();cara($('eEsc').firstChild,'piensa');
     if(this.nPista===1){this.kb.pistaNegras();
       $('eFb').textContent=this.obj==='DO'?'Mirá los grupos de DOS teclas negras: Dominic se esconde justo a su izquierda.':
         this.obj==='RE'?'Renata vive entre las dos teclas negras juntas.':'Miranda está a la derecha de las dos teclas negras.';}
@@ -397,14 +407,14 @@ const Escondite={
   onNota(n,src){
     if(!J||!J.vivo||this.bloq)return;
     if(base(n)===this.obj){
-      this.bloq=true;J.aciertos++;marcarRonda();A.acierto();
+      this.bloq=true;J.aciertos++;marcarRonda();A.acierto();cara($('eEsc').firstChild,azar(['festejo','risa']));
       if(this.kb.k[n])this.kb.mostrar(n,pjNota(this.obj));
       const fb=$('eFb');fb.className='fb ok';
       fb.textContent=this.nPista?'¡Lo encontraste! La pista te ayudó a orientarte.':this.err?'¡Ahí estaba! Seguiste buscando y lo lograste.':azar(['¡Lo encontraste a la primera!','¡Bien! Usaste las teclas negras para orientarte.','¡Qué rápido!']);
       if(src==='micro')fb.textContent+=' (te escuché en el piano 🎹)';
       setTimeout(()=>J&&J.vivo&&this.ronda(),1500);
     }else{
-      this.err++;anima($('eEsc'),'tiembla');
+      this.err++;anima($('eEsc'),'tiembla');cara($('eEsc').firstChild,this.err>1?'piensa':'ups');
       $('eFb').className='fb';$('eFb').textContent=this.err===1?'Ese es '+base(n)+'. ¡Probá otra tecla!':'Ese es '+base(n)+'. ¿Querés una pista?';
       if(this.err===3&&!this.nPista)this.darPista();
     }
@@ -419,7 +429,7 @@ const Eco={
   titulo:'Eco rítmico',pj:'renata',rondas:5,BPM:92,
   iniciar(J){
     $('jCont').innerHTML='<div class="escena" id="rEsc"></div><div class="consigna" id="rCon"></div><div class="patron" id="rPat"></div><button id="tambor" class="apagado">¡PUM!</button><div class="fb" id="rFb"></div><div style="display:flex;gap:10px"><button class="btn sec" id="rOtra">🔁 Escuchar otra vez</button></div><small style="opacity:.6;text-align:center">Tocá el tambor'+(E.prefs.micro?', aplaudí':'')+' o cualquier tecla del piano MIDI</small>';
-    $('rEsc').appendChild(pjEl(pjId('renata'),110));
+    $('rEsc').appendChild(pjEl(pjId('renata'),130));
     const t=$('tambor');t.onpointerdown=e=>{e.preventDefault();A.golpe();anima(t,'golpe');setTimeout(()=>t.classList.remove('golpe'),90);Entrada.golpe(performance.now(),'pantalla');};
     $('rOtra').onclick=()=>{if(!this.escuchando&&!this.sonando){J.pistas++;this.tocar();}};
     this.niv=Math.min(J.st.nivel||0,PATRONES.length-3);this.ronda();
@@ -431,13 +441,13 @@ const Eco={
   },
   dibujar(ok){const pp=$('rPat');pp.innerHTML='';this.pat.forEach((d,i)=>{const b=document.createElement('b');b.style.width=(d*34)+'px';if(ok!=null&&i<ok)b.className='ok';pp.appendChild(b);});pp.style.opacity=this.int>0?1:.25;},
   async tocar(){
-    this.sonando=true;this.escuchando=false;$('tambor').classList.add('apagado');$('rCon').textContent='Escuchá a Renata…';
+    this.sonando=true;this.escuchando=false;$('tambor').classList.add('apagado');$('rCon').textContent='Escuchá a Renata…';cara($('rEsc').firstChild,'piano');
     const pulso=60/this.BPM;let t=.25;
     const ren=$('rEsc').firstChild;
     this.pat.forEach((d,i)=>{A.golpe({cuando:t,acento:i===0});setTimeout(()=>anima(ren,'salta'),t*1000);t+=d*pulso;});
     A.silenciarMic(t*1000+200);
     await espera(t*1000+150);if(!J||!J.vivo)return;
-    this.sonando=false;this.escuchando=true;this.golpes=[];$('tambor').classList.remove('apagado');$('rCon').textContent='¡Tu turno! Repetilo';
+    this.sonando=false;this.escuchando=true;this.golpes=[];$('tambor').classList.remove('apagado');$('rCon').textContent='¡Tu turno! Repetilo';cara($('rEsc').firstChild,'escucha');
   },
   onGolpe(t){
     if(!J||!J.vivo||!this.escuchando)return;
@@ -454,8 +464,8 @@ const Eco={
       const pul=(g[g.length-1]-g[0])/p.slice(0,-1).reduce((a,b)=>a+b,0); // tempo de ella, no el nuestro
       for(let i=1;i<g.length;i++){const esp=p[i-1]*pul,real=g[i]-g[i-1];if(Math.abs(real-esp)/esp>.38){ok=false;break;}}
     }
-    if(ok){J.aciertos++;marcarRonda();A.acierto();fb.className='fb ok';fb.textContent=azar(['¡Igualito a Renata!','¡Qué buen ritmo!','¡Perfecto, mantuviste el pulso!']);this.niv++;setTimeout(()=>J&&J.vivo&&this.ronda(),1400);return;}
-    this.int++;fb.className='fb';
+    if(ok){J.aciertos++;marcarRonda();A.acierto();cara($('rEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=azar(['¡Igualito a Renata!','¡Qué buen ritmo!','¡Perfecto, mantuviste el pulso!']);this.niv++;setTimeout(()=>J&&J.vivo&&this.ronda(),1400);return;}
+    this.int++;fb.className='fb';cara($('rEsc').firstChild,'piensa');
     if(g.length!==p.length)fb.textContent=g.length<p.length?'Te faltaron golpes: eran '+p.length+'. Mirá las barras.':'Eran '+p.length+' golpes. Escuchá de nuevo.';
     else fb.textContent='¡Casi! Fijate cuáles son largos y cuáles cortos.';
     if(this.int>=3){ // no frustrar: bajar dificultad y seguir
@@ -471,7 +481,7 @@ const SubeBaja={
   titulo:'¿Sube o baja?',pj:'miranda',rondas:6,micro:false,
   iniciar(J){
     $('jCont').innerHTML='<div class="consigna" id="mCon">Escuchá a Miranda…</div><div style="display:flex;align-items:center;gap:30px"><div id="miraEsc"></div><div class="flechas" style="flex-direction:column"><button class="flecha" id="mSube">⬆️</button><button class="flecha" id="mBaja">⬇️</button></div></div><div class="fb" id="mFb"></div><button class="btn sec" id="mOtra">🔁 Otra vez</button>';
-    $('miraEsc').appendChild(pjEl(pjId('miranda'),120));
+    $('miraEsc').appendChild(pjEl(pjId('miranda'),120,false,'escucha'));
     $('mSube').onclick=()=>this.resp(1);$('mBaja').onclick=()=>this.resp(-1);
     $('mOtra').onclick=()=>{if(!this.sonando){this.tocar();}};
     this.niv=Math.min(J.st.nivel||0,SALTOS.length-2);this.ronda();
@@ -480,15 +490,15 @@ const SubeBaja={
     if(J.ronda>=this.rondas){J.st.nivel=Math.max(J.st.nivel||0,this.niv-1);return terminar();}
     const s=SALTOS[Math.min(this.niv,SALTOS.length-1)];this.dir=Math.random()<.5?1:-1;
     this.a=60+Math.floor(Math.random()*8);this.b=this.a+this.dir*s;this.err=0;this.bloq=false;
-    $('mFb').textContent='';$('mFb').className='fb';this.pos(0);setTimeout(()=>this.tocar(),400);
+    $('mFb').textContent='';$('mFb').className='fb';cara($('miraEsc').firstChild,'escucha');this.pos(0);setTimeout(()=>this.tocar(),400);
   },
   pos(d){const p=$('miraEsc').firstChild;p.style.top=(50-d*45)+'px';},
   async tocar(){this.sonando=true;this.pos(0);$('mCon').textContent='Escuchá a Miranda…';A.nota(this.a,{dur:.8});await espera(800);A.nota(this.b,{dur:.9});await espera(700);this.sonando=false;$('mCon').textContent='¿Miranda subió o bajó?';},
   resp(d){
     if(this.sonando||this.bloq||!J||!J.vivo)return;
     const fb=$('mFb');
-    if(d===this.dir){this.bloq=true;J.aciertos++;marcarRonda();this.pos(d);A.acierto();fb.className='fb ok';fb.textContent=d>0?'¡Subió! Las notas agudas flotan arriba.':'¡Bajó! Las notas graves se hunden.';this.niv++;setTimeout(()=>J&&J.vivo&&this.ronda(),1500);}
-    else{this.err++;fb.className='fb';
+    if(d===this.dir){this.bloq=true;J.aciertos++;marcarRonda();this.pos(d);A.acierto();cara($('miraEsc').firstChild,'festejo');fb.className='fb ok';fb.textContent=d>0?'¡Subió! Las notas agudas flotan arriba.':'¡Bajó! Las notas graves se hunden.';this.niv++;setTimeout(()=>J&&J.vivo&&this.ronda(),1500);}
+    else{this.err++;fb.className='fb';cara($('miraEsc').firstChild,'piensa');
       if(this.err===1){fb.textContent='Escuchalo otra vez: ¿la segunda es más aguda (finita) o más grave (gorda)?';setTimeout(()=>this.tocar(),900);}
       else{J.pistas++;this.bloq=true;this.pos(this.dir);fb.textContent=this.dir>0?'Mirá: Miranda subió. Escuchá cómo suena subir.':'Mirá: Miranda bajó. Escuchá cómo suena bajar.';this.tocar().then(()=>{this.pos(this.dir);});this.niv=Math.max(0,this.niv-1);marcarRonda();setTimeout(()=>J&&J.vivo&&this.ronda(),3200);}
     }
