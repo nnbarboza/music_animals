@@ -498,7 +498,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 
 <script>
 'use strict';
-const APP_VERSION='0.7.0';
+const APP_VERSION='0.7.1';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -617,6 +617,7 @@ function unirEstado(a,b){
   r.unidad=Math.max(a.unidad||1,b.unidad||1);r.ensayos=Math.max(a.ensayos||0,b.ensayos||0);
   r.xp={};new Set([...Object.keys(a.xp||{}),...Object.keys(b.xp||{})]).forEach(k=>r.xp[k]=Math.max((a.xp||{})[k]||0,(b.xp||{})[k]||0));
   r.vistos=[...new Set([...(a.vistos||[]),...(b.vistos||[])])];r.cancionero=[...new Set([...(a.cancionero||[]),...(b.cancionero||[])])];
+  r.spotify=Object.assign({},a.spotify||{},b.spotify||{},(a.act>=b.act?a:b).spotify||{});r.como={};new Set([...Object.keys(a.como||{}),...Object.keys(b.como||{})]).forEach(k=>r.como[k]=Math.max((a.como||{})[k]||0,(b.como||{})[k]||0));
   r.hist=((a.hist||[]).length>=(b.hist||[]).length?a.hist:b.hist)||[];
   r.unid={};new Set([...Object.keys(a.unid||{}),...Object.keys(b.unid||{})]).forEach(k=>{const x=(a.unid||{})[k]||{},y=(b.unid||{})[k]||{};
     r.unid[k]={ensayos:Math.max(x.ensayos||0,y.ensayos||0),partes:[...Array(8).keys()].map(i=>!!((x.partes||[])[i]||(y.partes||[])[i])),cancion:!!(x.cancion||y.cancion),historia:!!(x.historia||y.historia),hecha:!!(x.hecha||y.hecha)};});
