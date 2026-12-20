@@ -126,7 +126,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 .spot .accion .icj{width:1.6em;height:1.6em;margin:-4px 0}
 .barra h2 .icj{width:40px;height:40px;vertical-align:-10px}
 .btn .ic{margin-right:4px}
-.caras .ic{width:46px;height:46px}
+.caras .ic{width:56px;height:56px}
 /* casa */
 #casaWrap{width:100%;display:flex;justify-content:center}
 #casa{position:relative;width:min(100%,calc((100vh - 190px)*2));aspect-ratio:2/1;border:3px solid var(--mid);border-radius:22px;overflow:hidden;background:#F2D9B8 url(img/casa.webp) center/cover no-repeat;box-shadow:0 5px 0 var(--mid)}
@@ -213,7 +213,7 @@ button{font-family:inherit;font-weight:800;color:var(--mid);cursor:pointer}
 
 <script>
 'use strict';
-const APP_VERSION='0.5.2';
+const APP_VERSION='0.5.3';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -256,6 +256,7 @@ const IC=(()=>{
   // iconos dibujados (lámina A): reemplazan a los SVG provisorios
   const im=n=>'<img class="ic" src="img/ic/'+n+'.webp" alt="" draggable="false">';
   ['ajustes','cerrar','volver','otra','pista','sol','play','mic','sonido','casa','estrella','libreta','notas','teclado','auriculares','medalla','regalo','candado'].forEach(n=>r[n]=im(n));
+  r.genial=im('cara-genial');r.bien=im('cara-bien');r.dificil=im('cara-dificil');
   return r;
 })();
 

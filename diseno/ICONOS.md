@@ -43,11 +43,8 @@ Using the attached image ONLY as a style reference (do not draw its characters),
 3 coral face (#EE6658) with a wobbly unsure mouth and a small sweat drop, cute, not sad.
 ```
 
-## E · Icono de la app (para la pantalla de inicio del iPad)
-**Adjuntá:** `dominic_3d.png`
-```
-App icon, square format. The attached 3D vinyl toy cat DOMINIC, head and shoulders only, big happy smile, centered and large, on a flat warm yellow background (#F4B942) with a few small white music notes floating around him. Same 3D vinyl style as the attached image, soft studio lighting. No text, no letters, no border, no rounded corners.
-```
+## E · Icono de la app
+Ahora está en `LOGO.md` (punto 3).
 
 ---
 
