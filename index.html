@@ -498,7 +498,7 @@ body.connav .scr.on{padding-bottom:calc(var(--navH,60px) + 6px)}
 
 <script>
 'use strict';
-const APP_VERSION='0.7.1';
+const APP_VERSION='0.7.2';
 const CONFIG={API:'https://script.google.com/macros/s/AKfycbx0pn7benjEXMaGUt0qRwfts2v-7bPxi7robYM7IcBxf649V9M6Z0cLJdnU8BgHzTZy/exec',NOMBRE:'Gina'}; // API = URL /exec del Apps Script
 
 /* ============ DATOS ============ */
@@ -1467,15 +1467,9 @@ const Quiz={
     if(this.intro.length){const pan=this.intro.shift();$('jCont').innerHTML='<div id="vCont"></div><button class="btn grande" id="vSig">Siguiente '+IC.play+'</button>';
       vineta($('vCont'),pan,0,1);$('vCont').querySelector('.vnum').remove();$('vSig').onclick=()=>this.paso();return;}
     if(this.yt){const q=this.yt;this.yt=null;$('jCont').innerHTML='';
-      const pieza=J.op.pieza,z=marco(this.pjq,'escucha','¡A escuchar! Ponete cómoda y escuchá toda la pieza.');
-      const pintar=()=>{const sp=spotifyEmbed((E.spotify||{})[pieza]);
-        z.innerHTML=(sp?'<div class="spfy">'+sp+'</div>':'<div class="spotVacio"><b>Falta la música (para papá)</b><p>Abrí Spotify, buscá la pieza, tocá ··· › Compartir › Copiar enlace y pegalo acá. Queda guardado.</p>'+
-          '<a class="btn sec" target="_blank" rel="noopener" href="https://open.spotify.com/search/'+encodeURIComponent(q)+'">Buscar en Spotify</a><div class="spotPeg"><input id="qSpIn" placeholder="https://open.spotify.com/track/…"><button class="btn" id="qSpOk">Guardar</button></div></div>')+
-          '<button class="btn grande" id="qYa">Ya la escuché '+IC.play+'</button>'+(sp?'<button class="lnk" id="qSpCam">Cambiar canción</button>':'');
-        $('qYa').onclick=()=>this.paso();
-        if(sp)$('qSpCam').onclick=()=>{delete E.spotify[pieza];guardar();pintar();};
-        else $('qSpOk').onclick=()=>{const v=$('qSpIn').value.trim();if(!spotifyEmbed(v)){$('qSpIn').classList.add('mal');return;}(E.spotify||(E.spotify={}))[pieza]=v;guardar();pintar();};};
-      pintar();return;}
+      const c=T.escucha[J.op.pieza],sp=spotifyEmbed(c.spotify),z=marco(this.pjq,'escucha','¡A escuchar! Ponete cómoda y escuchá toda la pieza.');
+      z.innerHTML=(sp?'<div class="spfy">'+sp+'</div>':'')+'<button class="btn grande" id="qYa">Ya la escuché '+IC.play+'</button>';
+      $('qYa').onclick=()=>this.paso();return;}
     this.k++;if(this.k>=this.items.length){E.vistos.push(this.marca);return terminar();}
     const it=this.items[this.k];this.err=0;this.bloq=false;
     const z=marco(this.pjq,it.son?'escucha':'piensa',it.q);
